@@ -196,7 +196,7 @@ public class PlayerSystem : Singleton<PlayerSystem>
 
         if (playerRetrieveExhaustedGA.cardTargets != null && playerRetrieveExhaustedGA.cardTargets.Count > 0)
         {
-            RetrieveExhaustedGA retrieveExhaustedGA = new RetrieveExhaustedGA(playerRetrieveExhaustedGA.cardTargets);
+            RetrieveExhaustedGA retrieveExhaustedGA = new RetrieveExhaustedGA(playerRetrieveExhaustedGA.cardTargets, playerRetrieveExhaustedGA.InHand);
             retrieveExhaustedGA.SourceEffect = playerRetrieveExhaustedGA.SourceEffect;
             retrieveExhaustedGA.Actionner = playerRetrieveExhaustedGA.Actionner;
             retrieveExhaustedGA.ActivateToolTip = false;
@@ -523,7 +523,7 @@ public class PlayerSystem : Singleton<PlayerSystem>
         if (playerDisableGA.Actionner != null)
         {
             PermanentView Attacker = playerDisableGA.Actionner.GetComponent<PermanentView>();
-            Tween tween = Attacker.WrapperGM.transform.DOPunchScale(Vector3.one * 0.2f, 0.5f, 10, 1f);
+            Tween tween = Attacker.transform.DOMoveY(Attacker.transform.position.y + 1f, 0.25f);
             yield return tween.WaitForCompletion();
             Attacker.transform.DOMoveY(Attacker.InitialPosition.y, 0.35f);
 
@@ -551,7 +551,7 @@ public class PlayerSystem : Singleton<PlayerSystem>
         if (playerEnableGA.Actionner != null)
         {
             PermanentView Attacker = playerEnableGA.Actionner.GetComponent<PermanentView>();
-            Tween tween = Attacker.WrapperGM.transform.DOPunchScale(Vector3.one * 0.2f, 0.5f, 10, 1f);
+            Tween tween = Attacker.transform.DOMoveY(Attacker.transform.position.y + 1f, 0.25f);
             yield return tween.WaitForCompletion();
             Attacker.transform.DOMoveY(Attacker.InitialPosition.y, 0.35f);
 

@@ -330,6 +330,7 @@ MonoBehaviour:
   Description: {fileID: 137460298197194781}
   ImageUI: {fileID: 6015263431623500897}
   BackGroundImage: {fileID: 4607058679234653461}
+  IsReward: 0
 --- !u!210 &8913936644941493630
 SortingGroup:
   m_ObjectHideFlags: 0

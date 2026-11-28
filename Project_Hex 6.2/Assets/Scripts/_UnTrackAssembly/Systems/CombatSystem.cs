@@ -133,6 +133,7 @@ public class CombatSystem : Singleton<CombatSystem>
         CurrentPowerGrid = 0;
 
         UpdatePowerGridText();
+        CoreView.MaxLife = dataBase.MaxCoreLife;
         CoreView.currentLife = dataBase.CoreLife;
         CoreView.UpdateLifeText();
 
@@ -167,7 +168,7 @@ public class CombatSystem : Singleton<CombatSystem>
             {
                 foreach (CardData cardData in currentEnemy.EnemyRewardCardPool.CardDataList)
                 {
-                    RewardSystem.Instance.PotentialRewards.Add(cardData.Clone());
+                    RewardSystem.Instance.AllCards.Add(cardData.Clone());
                 }
             }
         }

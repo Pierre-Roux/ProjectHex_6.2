@@ -18,6 +18,7 @@ public class EnemySlotView : MonoBehaviour
     [SerializeField] public SpriteRenderer DownLogo;
     [SerializeField] public SpriteRenderer LockLogo;
     [SerializeField] public SpriteRenderer spriteRenderer;
+    [SerializeField] public UniversalVisualEffects UniVisualEffect;
     [SerializeField] SpriteRenderer AuraSpriteRenderer;
     [SerializeField] public GameObject ShieldVisual;
     [SerializeField] public bool UnShieldable;
@@ -57,6 +58,7 @@ public class EnemySlotView : MonoBehaviour
     [HideInInspector] public Vector3 InitialPosition { get; set; }
     [HideInInspector] public int BonusPower { get; set; }
     [HideInInspector] public int BonusLife { get; set; }
+    [HideInInspector] public bool Banish;
 
     [HideInInspector] public List<PermanentView> PlayerShielder = new();
     [HideInInspector] public List<EnemySlotView> EnemyShielder = new();
@@ -84,7 +86,11 @@ public class EnemySlotView : MonoBehaviour
         KeyWords = new List<KeyWord>(PermanentData.KeyWords);
         InternCounters.ClearAll();
         PossibleIntent = PermanentData.PossibleIntent;
+
+        Banish = PermanentData.Banish;
+
         spriteRenderer.sprite = PermanentData.PermanentImage;
+        UniVisualEffect.spriteRenderer = spriteRenderer;
         UpdatePower();
         currentLife = PermanentData.Life;
         UpdateMaxLife();
@@ -123,6 +129,7 @@ public class EnemySlotView : MonoBehaviour
         }
 
         UpdateLockLogo(false);
+        UpdateInertVisual();
 
         // Gestion de l'affichage des textes
         bool HasPower = false;
@@ -194,6 +201,19 @@ public class EnemySlotView : MonoBehaviour
         if (AudioManager.Instance.IsValid(PermanentData.UnSelectedSound)) UnSelectedSound = PermanentData.UnSelectedSound;
 
         UpdateIntent();
+    }
+
+    public void UpdateInertVisual()
+    {
+        var InertKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Inert);
+        if (InertKeyword != null)
+        {
+            UniVisualEffect.SetInert(0.3f);
+        }
+        else
+        {
+            UniVisualEffect.SetInert(0f);
+        }
     }
 
     private bool ContainsPowerBasedDamage(Effect effect)
@@ -1156,13 +1176,13 @@ public class EnemySlotView : MonoBehaviour
 
     public void ActiveSelectEffect()
     {
-        spriteRenderer.color = Color.red;
+        UniVisualEffect.SetSelected(1f);
         RuntimeManager.PlayOneShot(SelectedSound);
     }
 
     public void RemoveSelectEffect(bool SoundUp = true)
     {
-        spriteRenderer.color = Color.white;
+        UniVisualEffect.SetSelected(0f);
         if (SoundUp)
         {
             RuntimeManager.PlayOneShot(UnSelectedSound);

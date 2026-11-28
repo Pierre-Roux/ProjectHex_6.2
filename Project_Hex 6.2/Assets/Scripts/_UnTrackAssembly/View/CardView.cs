@@ -34,6 +34,7 @@ public class CardView : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
     [SerializeField] public EventReference CardUnSelectedSound;
 
     [HideInInspector] public bool IsReward;
+    [HideInInspector] public bool IsRemoveReward;
     [HideInInspector] public bool IsShopCard;
     [HideInInspector] public bool IsInfoCard;
     [HideInInspector] public bool IsDeckViewCard;
@@ -322,7 +323,14 @@ public class CardView : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
             }
             else
             {
-                RewardSystem.Instance.PickCardFromRewardPanel(this);
+                if (IsRemoveReward)
+                {
+                    RewardSystem.Instance.PickCardFromRewardPanel(this,null,true);
+                }
+                else
+                {
+                    RewardSystem.Instance.PickCardFromRewardPanel(this);
+                }
             }
         }
     }

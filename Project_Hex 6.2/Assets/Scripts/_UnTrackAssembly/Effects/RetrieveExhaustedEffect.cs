@@ -7,6 +7,7 @@ using SerializeReferenceEditor;
 public class RetrieveExhaustedEffect : Effect
 {
     [Header("Effect Param")]
+    [SerializeField] public bool InHand = true;
     [SerializeField] public TargetModeInfo targetModeInfo;
     [SerializeField] public override TargetModeInfo EffectTargetModeInfo => targetModeInfo;
 
@@ -22,7 +23,7 @@ public class RetrieveExhaustedEffect : Effect
 
     public RetrieveExhaustedEffect() { }
 
-    public RetrieveExhaustedEffect(string effectID, bool activateToolTip, int priority, bool hollowEffect, bool payXEffect, int payXValue, int multiHit, int activateNumber, int activateLeft, bool orChoice, List<DynamicConditionInfo> dynamicConditionInfos, TargetModeInfo TargetModeInfo, List<TargetLimitationInfo> TargetLimitations, int TargetNumber, bool targetUpTo, ActionnerType ActionnerType, List<EventInfo> Event, bool cancelOnDeath, GameObject actionner, Card cardActionner, String intent_Title, String Number, int duration, EventInfo durationType, bool triggerOnDurationEnd, Effect linkedEffect, List<PermanentView> targetForLinked_Player, List<EnemySlotView> targetForLinked_Enemy, EventReference sfx,CounterTypeInfo typeOfCounter, int counterValue, bool moduloValue)
+    public RetrieveExhaustedEffect(string effectID, bool activateToolTip, int priority, bool inHand, bool hollowEffect, bool payXEffect, int payXValue, int multiHit, int activateNumber, int activateLeft, bool orChoice, List<DynamicConditionInfo> dynamicConditionInfos, TargetModeInfo TargetModeInfo, List<TargetLimitationInfo> TargetLimitations, int TargetNumber, bool targetUpTo, ActionnerType ActionnerType, List<EventInfo> Event, bool cancelOnDeath, GameObject actionner, Card cardActionner, String intent_Title, String Number, int duration, EventInfo durationType, bool triggerOnDurationEnd, Effect linkedEffect, List<PermanentView> targetForLinked_Player, List<EnemySlotView> targetForLinked_Enemy, EventReference sfx,CounterTypeInfo typeOfCounter, int counterValue, bool moduloValue)
     {
         Priority = priority;
         HollowEffect = hollowEffect;
@@ -56,6 +57,7 @@ public class RetrieveExhaustedEffect : Effect
         TypeOfCounter = typeOfCounter;
         CounterValue = counterValue;
         ModuloValue = moduloValue;
+        InHand = inHand;
     }
 
     public override GameAction GetGameAction()
@@ -86,7 +88,7 @@ public class RetrieveExhaustedEffect : Effect
         {
             if (targetModeInfo.targetMode == TargetMode.Manual)
             {
-                RetrieveExhaustedGA retrieveExhaustedGA = new(null);
+                RetrieveExhaustedGA retrieveExhaustedGA = new(null,InHand);
                 retrieveExhaustedGA.CardActionner = CardActionner;
                 retrieveExhaustedGA.SourceEffect = this;
                 retrieveExhaustedGA.ActivateToolTip = false;
@@ -98,7 +100,7 @@ public class RetrieveExhaustedEffect : Effect
             }
             else if (targetModeInfo.targetMode == TargetMode.EffectParent_Targets)
             {
-                RetrieveExhaustedGA retrieveExhaustedGA = new(ParentEffect.TargetForLinked_Card);
+                RetrieveExhaustedGA retrieveExhaustedGA = new(ParentEffect.TargetForLinked_Card,InHand);
                 retrieveExhaustedGA.CardActionner = CardActionner;
                 retrieveExhaustedGA.SourceEffect = this;
                 retrieveExhaustedGA.ActivateToolTip = ActivateToolTip;
@@ -110,7 +112,7 @@ public class RetrieveExhaustedEffect : Effect
                 var cardsTargets = TargetSystem.GetCardsTargets(targetModeInfo, null, false, true);
                 TargetForLinked_Card = cardsTargets;
 
-                RetrieveExhaustedGA retrieveExhaustedGA = new(cardsTargets);
+                RetrieveExhaustedGA retrieveExhaustedGA = new(cardsTargets,InHand);
                 retrieveExhaustedGA.CardActionner = CardActionner;
                 retrieveExhaustedGA.SourceEffect = this;
                 retrieveExhaustedGA.ActivateToolTip = ActivateToolTip;
@@ -126,7 +128,7 @@ public class RetrieveExhaustedEffect : Effect
             {
                 if (targetModeInfo.targetMode == TargetMode.Manual)
                 {
-                    EnemyRetrieveExhaustedGA enemyRetrieveExhaustedGA = new(null);
+                    EnemyRetrieveExhaustedGA enemyRetrieveExhaustedGA = new(null,InHand);
                     enemyRetrieveExhaustedGA.Actionner = Actionner;
                     enemyRetrieveExhaustedGA.SourceEffect = this;
                     enemyRetrieveExhaustedGA.ActivateToolTip = false;
@@ -151,7 +153,7 @@ public class RetrieveExhaustedEffect : Effect
                         TargetForLinked_Card = cardsTargets;
                     }
 
-                    EnemyRetrieveExhaustedGA enemyRetrieveExhaustedGA = new(cardsTargets);
+                    EnemyRetrieveExhaustedGA enemyRetrieveExhaustedGA = new(cardsTargets,InHand);
                     enemyRetrieveExhaustedGA.Actionner = Actionner;
                     enemyRetrieveExhaustedGA.SourceEffect = this;
                     enemyRetrieveExhaustedGA.ActivateToolTip = ActivateToolTip;
@@ -164,7 +166,7 @@ public class RetrieveExhaustedEffect : Effect
             {
                 if (targetModeInfo.targetMode == TargetMode.Manual)
                 {
-                    PlayerRetrieveExhaustedGA playerRetrieveExhaustedGA = new(null);
+                    PlayerRetrieveExhaustedGA playerRetrieveExhaustedGA = new(null, InHand);
                     playerRetrieveExhaustedGA.Actionner = Actionner;
                     playerRetrieveExhaustedGA.SourceEffect = this;
                     playerRetrieveExhaustedGA.ActivateToolTip = false;
@@ -189,7 +191,7 @@ public class RetrieveExhaustedEffect : Effect
                         TargetForLinked_Card = cardsTargets;
                     }
 
-                    PlayerRetrieveExhaustedGA playerRetrieveExhaustedGA = new(cardsTargets);
+                    PlayerRetrieveExhaustedGA playerRetrieveExhaustedGA = new(cardsTargets, InHand);
                     playerRetrieveExhaustedGA.Actionner = Actionner;
                     playerRetrieveExhaustedGA.SourceEffect = this;
                     playerRetrieveExhaustedGA.ActivateToolTip = ActivateToolTip;
@@ -227,6 +229,7 @@ public class RetrieveExhaustedEffect : Effect
             EffectID,
             ActivateToolTip,
             Priority,
+            InHand,
             HollowEffect,
             PayXEffect,
             PayXValue,

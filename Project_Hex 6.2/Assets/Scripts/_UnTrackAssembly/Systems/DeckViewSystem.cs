@@ -20,7 +20,6 @@ public class DeckViewSystem : Singleton<DeckViewSystem>
             if (DisplayExhaustedCardview)
             {
                 cardView.gameObject.layer = LayerMask.NameToLayer("ExhaustedCardView");
-                // Ici IsReward n'est pas utilisé réellement en tant que Reward mais juste pour bloquer les fonctionalitées de la carte 
             }
             cardView.gameObject.GetComponent<SortingGroup>().sortingLayerName = "UI";
             cardView.IsDeckViewCard = true;

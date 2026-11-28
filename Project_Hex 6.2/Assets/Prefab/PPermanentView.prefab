@@ -444,6 +444,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PermanentSpriteRenderer: {fileID: 5728508307362772071}
+  UniVisualEffect: {fileID: 8042010667029592042}
   WrapperGM: {fileID: 2137741748336007858}
   AuraSpriteRenderer: {fileID: 2924154871817865630}
   HealthText: {fileID: 6262918214128263930}
@@ -579,8 +580,10 @@ MonoBehaviour:
       Data3: -960289106
       Data4: -1360623957
     Path: event:/UI/Unselection
-  IsDisabled: 0
   IsDead: 0
+  IsVirtualDead: 0
+  VirtualAttacker: []
+  VirtualHP: 0
   PlayerShielder: []
   EnemyShielder: []
   PlayerShielded: []
@@ -1179,6 +1182,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2119863221874647245}
   - component: {fileID: 5728508307362772071}
+  - component: {fileID: 8042010667029592042}
   m_Layer: 0
   m_Name: Image
   m_TagString: Untagged
@@ -1226,7 +1230,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d8616bcd7a593524eb526580cef00311, type: 2}
+  - {fileID: 2100000, guid: f3e5c1abc2bf58e4eaae3cf5e65e53cb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1259,3 +1263,15 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &8042010667029592042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8902370146718058708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc223e9dcece7984d819630d04dc53e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: _UnTrackAssembly::UniversalVisualEffects

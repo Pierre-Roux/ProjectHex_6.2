@@ -20,6 +20,7 @@ public class CardData : ScriptableObject
     [field: SerializeField] public Sprite SpriteImage { get; private set; }
     [field: SerializeField] public int Money_Cost { get; private set; } = 20;
     [field: SerializeReference, SR] public List<KeyWord> KeyWords = new List<KeyWord>();
+    [field: SerializeField] public bool Banish { get; private set; }
 
     [field: Header("Permanent")]
     [field: SerializeField] public int Life { get; private set; }
@@ -77,6 +78,8 @@ public class CardData : ScriptableObject
         clone.SpriteImage = SpriteImage;
         clone.Money_Cost = Money_Cost;
         clone.KeyWords = new List<KeyWord>(KeyWords);
+
+        clone.Banish = Banish;
 
         // Permanent
         clone.Life = Life;

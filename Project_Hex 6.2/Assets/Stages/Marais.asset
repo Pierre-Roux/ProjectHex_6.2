@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: _UnTrackAssembly::Stage
   Name: Marais
   Tier: 1
-  StageNavCardPool: {fileID: 11400000, guid: 4d658e19b99f9964c9ea3c6ebdc9e55d, type: 2}
+  StageNavCardPool: {fileID: 11400000, guid: 136ce37b7bf04074bb078488b50eae42, type: 2}
   Enemies:
   - {fileID: 5728494894741626448, guid: 8c6f90f68e3cad64093a6a1b8e1af2e7, type: 3}
   Elite_Enemies:

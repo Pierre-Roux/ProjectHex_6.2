@@ -10,6 +10,7 @@ public class NavigationSystem : Singleton<NavigationSystem>
     [SerializeField] public GameObject NavPanelContent;
     [SerializeField] public GameObject EventSLideParent;
     [SerializeField] public GameObject EndGameDefeatPanel;
+    [SerializeField] public GameObject HidePanelDefeatBtn;
     [SerializeField] public TMP_Text CardCounterText;
     [SerializeField] public TMP_Text StageTitleText;
 

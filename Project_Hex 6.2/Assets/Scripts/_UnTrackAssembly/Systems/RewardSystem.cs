@@ -13,6 +13,7 @@ public class RewardSystem : Singleton<RewardSystem>
     [SerializeField] public Transform NavPilePoint;
     [SerializeField] public Transform PilePoint;
     [SerializeField] public GameObject CardRewardPanel;
+    [SerializeField] public GameObject HidePanelRewardBtn;
     [SerializeField] public GameObject RewardPanelContent;
 
     private List<Card> CardChoice = new List<Card>();
@@ -262,6 +263,7 @@ public class RewardSystem : Singleton<RewardSystem>
         else
         {
             CardRewardPanel.SetActive(false);
+            HidePanelRewardBtn.SetActive(false);
             WaitingForDraft = false;
         }        
     }
@@ -273,6 +275,7 @@ public class RewardSystem : Singleton<RewardSystem>
         yield return tween.WaitForCompletion();
         Destroy(cardView.gameObject);
         CardRewardPanel.SetActive(false);
+        HidePanelRewardBtn.SetActive(false);
         WaitingForDraft = false;
     }
 
@@ -283,6 +286,7 @@ public class RewardSystem : Singleton<RewardSystem>
         yield return tween.WaitForCompletion();
         Destroy(navCardView.gameObject);
         CardRewardPanel.SetActive(false);
+        HidePanelRewardBtn.SetActive(false);
         WaitingForDraft = false;
     }
 
@@ -318,6 +322,7 @@ public class RewardSystem : Singleton<RewardSystem>
         else
         {
             CardRewardPanel.SetActive(false);
+            HidePanelRewardBtn.SetActive(false);
             WaitingForDraft = false;
         }        
     }
@@ -332,6 +337,7 @@ public class RewardSystem : Singleton<RewardSystem>
         if(CardLeftToRemove <= 0)
         {
             CardRewardPanel.SetActive(false);
+            HidePanelRewardBtn.SetActive(false);
             WaitingForDraft = false;            
         }
     }
@@ -346,6 +352,7 @@ public class RewardSystem : Singleton<RewardSystem>
         if(CardLeftToRemove <= 0)
         {
             CardRewardPanel.SetActive(false);
+            HidePanelRewardBtn.SetActive(false);
             WaitingForDraft = false;            
         }
     }
@@ -384,12 +391,14 @@ public class RewardSystem : Singleton<RewardSystem>
     public void OpenCardRewardPanel()
     {
         CardRewardPanel.SetActive(true);
+        HidePanelRewardBtn.SetActive(true);
     }
 
     // Used by button on rewardpanel
     public void CloseCardRewardPanel()
     {
         CardRewardPanel.SetActive(false);
+        HidePanelRewardBtn.SetActive(false);
         WaitingForDraft = false; // draft terminé sans carte
     }
 

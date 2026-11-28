@@ -16,9 +16,11 @@ public class CardSystem : Singleton<CardSystem>
     [SerializeField] private DeckView DiscardDeck;
 
     [SerializeField] public GameObject ScryPanel;
+    [SerializeField] public GameObject HideScryPanelBtn;
     [SerializeField] public GameObject ScryPanelContent;
 
     [SerializeField] public GameObject ChoicePanel;
+    [SerializeField] public GameObject HideChoicePanelBtn;
     [SerializeField] public GameObject ChoicePanelContent;
     [SerializeField] public GameObject MonoChoiceButtons;
 
@@ -565,12 +567,14 @@ public class CardSystem : Singleton<CardSystem>
     {
         DisplayScryCards(cards);
         ScryPanel.SetActive(true);
+        HideScryPanelBtn.SetActive(true);
         CombatSystem.Instance.Interactable = false;
     }
 
     public void HideScryPanel()
     {
         ScryPanel.SetActive(false);
+        HideScryPanelBtn.SetActive(false);
         CombatSystem.Instance.Interactable = true;
     }
 
@@ -594,12 +598,14 @@ public class CardSystem : Singleton<CardSystem>
     {
         DisplayChoiceCards(effects,SelectMode);
         ChoicePanel.SetActive(true);
+        HideChoicePanelBtn.SetActive(true);
         CombatSystem.Instance.Interactable = false;
     }
     
     public void HideChoicePanel()
     {
         ChoicePanel.SetActive(false);
+        HideChoicePanelBtn.SetActive(false);
         CombatSystem.Instance.Interactable = true;
     }
 

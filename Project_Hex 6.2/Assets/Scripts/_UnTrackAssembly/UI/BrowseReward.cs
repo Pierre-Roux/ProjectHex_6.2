@@ -7,6 +7,7 @@ using UnityEngine.Rendering;
 public class BrowseReward : MonoBehaviour
 {
     [SerializeField] public GameObject CardRewardPanel;
+    [SerializeField] public GameObject HidePanelRewardBtn;
     [SerializeField] public GameObject RewardPanelContent;
     
     public void OnClick()
@@ -15,10 +16,12 @@ public class BrowseReward : MonoBehaviour
         {
             RewardSystem.Instance.DraftReward(3);
             CardRewardPanel.SetActive(true);
+            HidePanelRewardBtn.SetActive(true);
         }
         else
         {
             CardRewardPanel.SetActive(true); 
+            HidePanelRewardBtn.SetActive(true);
         }        
     }
 }

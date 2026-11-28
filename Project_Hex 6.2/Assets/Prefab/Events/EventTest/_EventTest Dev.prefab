@@ -336,7 +336,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 4
+          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -702,6 +702,8 @@ MonoBehaviour:
   Enemy: {fileID: 0}
   Enemy1: {fileID: 0}
   EnemyPool: []
+  AlsoGainLifeOnGainMax: 1
+  PercentageofGainLife: 0
 --- !u!1 &6273757995761406574
 GameObject:
   m_ObjectHideFlags: 0

@@ -23,7 +23,9 @@ public class CombatSystem : Singleton<CombatSystem>
     [SerializeField] private Transform EnemySpawn;
 
     [SerializeField] public GameObject EndGameDefeatPanel;
+    [SerializeField] public GameObject HidePanelDefeatBtn;
     [SerializeField] public GameObject EndGameVictoryPanel;
+    [SerializeField] public GameObject HidePanelVictoryBtn;
 
     [SerializeField] public PowerGridUI PowerGridUI;
 
@@ -409,6 +411,7 @@ public class CombatSystem : Singleton<CombatSystem>
         {
             Interactable = false;
             EndGameDefeatPanel.SetActive(true);
+            HidePanelDefeatBtn.SetActive(true);
             AudioManager.Instance.ChangeMusic(AudioManager.Instance.DefeatMusic);
         }
     }
@@ -522,6 +525,7 @@ public class CombatSystem : Singleton<CombatSystem>
         Interactable = false;
         Win = true;
         EndGameVictoryPanel.SetActive(true);
+        HidePanelVictoryBtn.SetActive(true);
         AudioManager.Instance.ChangeMusic(AudioManager.Instance.VictoryMusic);
         yield return null;
     }

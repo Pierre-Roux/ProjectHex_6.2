@@ -35,6 +35,7 @@ public class NavEvent : MonoBehaviour
 
     public void OpenNextSlide(int slideIndex)
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         Exit(() =>
         {
             switch (slideIndex)
@@ -56,6 +57,7 @@ public class NavEvent : MonoBehaviour
 
     public void GainLife(int Amount)
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         bool died = false;
         int HealAmount;
 
@@ -83,6 +85,7 @@ public class NavEvent : MonoBehaviour
         {
             died = true;
             navigationSystem.EndGameDefeatPanel.SetActive(true);
+            navigationSystem.HidePanelDefeatBtn.SetActive(true);
             AudioManager.Instance.ChangeMusic(AudioManager.Instance.DefeatMusic);
         }
 
@@ -94,6 +97,7 @@ public class NavEvent : MonoBehaviour
 
     public void GainMaxLife(int Amount)
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         bool died = false;
 
         if (dataBase.MaxCoreLife + Amount > 0)
@@ -112,6 +116,7 @@ public class NavEvent : MonoBehaviour
         {
             died = true;
             navigationSystem.EndGameDefeatPanel.SetActive(true);
+            navigationSystem.HidePanelDefeatBtn.SetActive(true);
             AudioManager.Instance.ChangeMusic(AudioManager.Instance.DefeatMusic);
         }
 
@@ -123,6 +128,7 @@ public class NavEvent : MonoBehaviour
     
     public void Gain_Money(int Amount)
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         Money_Manager money_Manager = Money_Manager.Instance;
         dataBase.Money += Amount;
         money_Manager.UpdateMoneyText();
@@ -135,30 +141,35 @@ public class NavEvent : MonoBehaviour
 
     public void DraftReward(int Amount)
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         RewardSystem.Instance.OpenCardRewardPanel();
         RewardSystem.Instance.DraftReward(Amount);
     }
 
     public void DraftRewardFromPool(int Amount)
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         RewardSystem.Instance.OpenCardRewardPanel();
         RewardSystem.Instance.DraftReward(Amount,CardDraftPool);
     }
 
     public void RemoveCardsFromDeck(int Amount)
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         RewardSystem.Instance.OpenCardRewardPanel();
         RewardSystem.Instance.RemoveCards(Amount);
     }
 
     public void RemoveNavCardsFromDraw(int Amount)
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         RewardSystem.Instance.OpenCardRewardPanel();
         RewardSystem.Instance.RemoveNavCards(Amount);
     }
 
     public void Gain_CardReward()
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         dataBase.DeckList.Add(CardReward);
 
         if (!navigationSystem.RedrawStarted)
@@ -169,6 +180,7 @@ public class NavEvent : MonoBehaviour
 
     public void Gain_NavCardReward()
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         navigationSystem.NavDeckData.Add(NavCardReward);
         navigationSystem.CardCounter++;
         navigationSystem.UpdateCardCounterText();
@@ -181,12 +193,14 @@ public class NavEvent : MonoBehaviour
 
     public void DraftNavCardRewardFromPool(int amount)
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         RewardSystem.Instance.OpenCardRewardPanel();
         RewardSystem.Instance.DraftNavCard(amount,NavCardDraftPool);
     }
 
     public void StartFight(int amount)
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         NavigationSystem NavSys = NavigationSystem.Instance;
         if (amount == 0)
         {
@@ -200,12 +214,14 @@ public class NavEvent : MonoBehaviour
 
     public void StartFightFromPool()
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         NavigationSystem NavSys = NavigationSystem.Instance;
         StartCoroutine(NavSys.HandleFight(null,EnemyPool));
     }
 
     public void OpenShop()
     {
+        if (RewardSystem.Instance.WaitingForDraft) return;
         NavigationSystem NavSys = NavigationSystem.Instance;
         StartCoroutine(NavSys.HandleShop());
     }
@@ -240,13 +256,8 @@ public class NavEvent : MonoBehaviour
 
     private IEnumerator ExitAfterDraft(Action exitAction)
     {
-        // On attend une frame : tous les listeners du bouton (DraftReward inclus) ont été exécutés,
-        // quel que soit leur ordre dans l'inspecteur.
         yield return null;
-
-        // WaitingForDraft passe à true dans DraftReward, et à false à la fin du draft (carte prise ou panneau fermé).
         yield return new WaitUntil(() => !RewardSystem.Instance.WaitingForDraft);
-
         exitAction();
     }
 }

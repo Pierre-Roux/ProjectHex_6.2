@@ -7,6 +7,7 @@ public class DeckViewSystem : Singleton<DeckViewSystem>
 {
     [SerializeField] public GameObject UIDeckViewPanel;
     [SerializeField] public GameObject UIDeckViewPanelContent;
+    [SerializeField] public GameObject DisplayDeckZone;
     public void DisplayCards(List<Card> CardsToDisplay, bool DisplayExhaustedCardview)
     {
         CleanDisplay();
@@ -31,5 +32,11 @@ public class DeckViewSystem : Singleton<DeckViewSystem>
         // Clean previous
         foreach (Transform child in UIDeckViewPanelContent.transform)
             Destroy(child.gameObject);
+    }
+
+    public void CloseDeckView()
+    {            
+        DisplayDeckZone.SetActive(false);
+        CleanDisplay();
     }
 }

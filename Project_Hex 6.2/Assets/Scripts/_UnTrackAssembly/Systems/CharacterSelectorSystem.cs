@@ -26,10 +26,9 @@ public class CharacterSelectorSystem : Singleton<CharacterSelectorSystem>
 
         dataBase.CurrentPlayer = Characters[CharaIndex];
 
-        dataBase.CoreLife = dataBase.BaseCoreLife = dataBase.CurrentPlayer.Core.Life;
+        dataBase.MaxCoreLife = dataBase.CoreLife = dataBase.BaseCoreLife = dataBase.CurrentPlayer.Core.Life;
 
         // Choose starting level
-
         List<Stage> Level1Stages = new List<Stage>();
         foreach (Stage stage in dataBase.Stages)
         {

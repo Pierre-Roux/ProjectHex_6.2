@@ -25,6 +25,7 @@ public class AudioManager : Singleton<AudioManager>
     [SerializeField] public EventReference DiscardCardSound;
     [SerializeField] public EventReference DrawCardSound;
     [SerializeField] public EventReference TakeCardRewardSound;
+    [SerializeField] public EventReference RemoveCardSound;
     [SerializeField] public EventReference TakeMoneyRewardSound;
     [SerializeField] public EventReference BuyCardSound;
 

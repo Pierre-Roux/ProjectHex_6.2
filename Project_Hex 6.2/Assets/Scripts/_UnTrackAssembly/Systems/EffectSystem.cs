@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 using UnityEngine;
 
 public class EffectSystem : Singleton<EffectSystem>
@@ -649,6 +650,7 @@ public class EffectSystem : Singleton<EffectSystem>
                     }
                     alterStaminaGA.Amount = AlterAmount * alterStaminaGA.multiplyAmount;
                     target.TakeAlterStamina(alterStaminaGA);
+                    target.UpdateHollowVisual();
                     yield return new WaitForSeconds(AnimDelay);
                 }
             }            
@@ -934,6 +936,12 @@ public class EffectSystem : Singleton<EffectSystem>
                     if (!conditionSystem.TestCondition(disableGA.SourceEffect.DynamicConditionInfos, null, null, null, null, null, null, true, null, target, null, disableGA.Actionner)) continue;
                     KeyWord keyWord = new KeyWord(KeyWordType.Inert,0);
                     target.KeyWords.Add(keyWord);
+
+                    target.UpdateInertVisual();
+
+                    Tween tween = target.WrapperGM.transform.DOPunchScale(Vector3.one * 0.2f, 0.5f, 10, 1f);
+                    yield return tween.WaitForCompletion();
+
                     foreach (Effect effect in target.ToggleableEffects)
                     {
                         if (effect.Disabled == false)
@@ -953,6 +961,12 @@ public class EffectSystem : Singleton<EffectSystem>
                     if (!conditionSystem.TestCondition(disableGA.SourceEffect.DynamicConditionInfos, null, null, null, null, null, null, true, null, null, target, disableGA.Actionner)) continue;
                     KeyWord keyWord = new KeyWord(KeyWordType.Inert,0);
                     target.KeyWords.Add(keyWord);
+
+                    target.UpdateInertVisual();
+
+                    Tween tween = target.WrapperGM.transform.DOPunchScale(Vector3.one * 0.2f, 0.5f, 10, 1f);
+                    yield return tween.WaitForCompletion();
+
                     foreach (Effect effect in target.ToggleableEffects)
                     {
                         if (effect.Disabled == false)
@@ -974,6 +988,12 @@ public class EffectSystem : Singleton<EffectSystem>
                 {
                     if (!conditionSystem.TestCondition(enableGA.SourceEffect.DynamicConditionInfos, null, null, null, null, null, null, true, null, target, null, enableGA.Actionner)) continue;
                     target.KeyWords.RemoveAll(k => k.keyWordType == KeyWordType.Inert);
+
+                    target.UpdateInertVisual();
+
+                    Tween tween = target.WrapperGM.transform.DOPunchScale(Vector3.one * 0.2f, 0.5f, 10, 1f);
+                    yield return tween.WaitForCompletion();
+
                     foreach (Effect effect in target.ToggleableEffects)
                     {
                         if (effect.Disabled == true)
@@ -992,6 +1012,12 @@ public class EffectSystem : Singleton<EffectSystem>
                 {
                     if (!conditionSystem.TestCondition(enableGA.SourceEffect.DynamicConditionInfos, null, null, null, null, null, null, true, null, null, target, enableGA.Actionner)) continue;
                     target.KeyWords.RemoveAll(k => k.keyWordType == KeyWordType.Inert);
+
+                    target.UpdateInertVisual();
+
+                    Tween tween = target.WrapperGM.transform.DOPunchScale(Vector3.one * 0.2f, 0.5f, 10, 1f);
+                    yield return tween.WaitForCompletion();
+
                     foreach (Effect effect in target.ToggleableEffects)
                     {             
                         if (effect.Disabled == true)         
@@ -1184,22 +1210,48 @@ public class EffectSystem : Singleton<EffectSystem>
 
     private IEnumerator ExhaustedPerformer(ExhaustGA exhaustGA)
     {
+        CardSystem cardsystem = CardSystem.Instance;
         if (exhaustGA.playerTargets != null)
         {
             foreach (var perm in exhaustGA.playerTargets)
             {
                 if (!conditionSystem.TestCondition(exhaustGA.SourceEffect.DynamicConditionInfos, null, null, null, null, null, null, true, null, perm, null, exhaustGA.Actionner)) continue;
+
+                EventInfo eventInfo = new EventInfo(Events.WhenExaust, Enemy_Player_ENUM.Player, KeyWordType.NULL);
+                TriggerEventGA triggerEventGA = new(eventInfo, null, null, perm, null);
+                ActionSystem.Instance.AddReaction(triggerEventGA);
+
                 DiePermanentGA diePermanentGA = new(perm.IsCore, 0, perm.CardReferenceArchive, perm);
                 ActionSystem.Instance.AddReaction(diePermanentGA);                
             }            
         }
 
+        if (exhaustGA.enemyTargets != null)
+        {
+            foreach (var perm in exhaustGA.enemyTargets)
+            {
+                if (!conditionSystem.TestCondition(exhaustGA.SourceEffect.DynamicConditionInfos, null, null, null, null, null, null, true, null, null, perm, exhaustGA.Actionner)) continue;
+
+                EventInfo eventInfo = new EventInfo(Events.WhenExaust, Enemy_Player_ENUM.Enemy, KeyWordType.NULL);
+                TriggerEventGA triggerEventGA = new(eventInfo, null, null, null, perm);
+                ActionSystem.Instance.AddReaction(triggerEventGA);
+
+                DieEnemySlotGA dieEnemySlotGA = new(perm);
+                ActionSystem.Instance.AddReaction(dieEnemySlotGA);                
+            }            
+        }
+
+
         if (exhaustGA.cardTargets != null)
         {
-            CardSystem cardsystem = CardSystem.Instance;
             foreach (var card in exhaustGA.cardTargets)
             {
                 if (!conditionSystem.TestCondition(exhaustGA.SourceEffect.DynamicConditionInfos, null, null, null, null, null, null, true, card, null, null, exhaustGA.Actionner)) continue;
+
+                EventInfo eventInfo = new EventInfo(Events.WhenExaust, Enemy_Player_ENUM.Player, KeyWordType.NULL);
+                TriggerEventGA triggerEventGA = new(eventInfo, null, card, null, null);
+                ActionSystem.Instance.AddReaction(triggerEventGA);
+
                 if (!card.IsSpell)
                 {
                     card.Durability = 0;
@@ -1219,12 +1271,29 @@ public class EffectSystem : Singleton<EffectSystem>
     {
         if (retrieveExhaustedGA.cardTargets != null)
         {
+            CardSystem cardSystem = CardSystem.Instance;
             foreach (var card in retrieveExhaustedGA.cardTargets)
             {
                 if (!conditionSystem.TestCondition(retrieveExhaustedGA.SourceEffect.DynamicConditionInfos, null, null, null, null, null, null, true, card, null, null, retrieveExhaustedGA.Actionner)) continue;
                 CardSystem.Instance.ExhaustPile.Remove(card);
-                int randomIndex = Random.Range(0, CardSystem.Instance.drawPile.Count + 1);
-                CardSystem.Instance.drawPile.Insert(randomIndex, card);
+
+                if (retrieveExhaustedGA.InHand)
+                {
+                    if (cardSystem.hand.Count < cardSystem.MaxHandCount)
+                    {
+                        StartCoroutine(cardSystem.GainCard(card));
+                    }
+                    else
+                    {
+                        int randomIndex = Random.Range(0, cardSystem.drawPile.Count + 1);
+                        cardSystem.drawPile.Insert(randomIndex, card);                             
+                    }
+                }
+                else
+                {
+                    int randomIndex = Random.Range(0, cardSystem.drawPile.Count + 1);
+                    cardSystem.drawPile.Insert(randomIndex, card);                    
+                }
 
                 if (!card.IsSpell)
                 {

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: Player
   deckData: {fileID: 11400000, guid: a429477e2f9c4ba46940150ad13ad4b7, type: 2}
-  navDeckData: {fileID: 11400000, guid: 6247f90c2a05b584db84981c4d4a8064, type: 2}
+  navDeckData: {fileID: 11400000, guid: 136ce37b7bf04074bb078488b50eae42, type: 2}
   Core: {fileID: 11400000, guid: 776635e20c1789440bbb0b443bc9e8dd, type: 2}

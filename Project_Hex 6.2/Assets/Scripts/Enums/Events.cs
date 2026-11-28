@@ -32,8 +32,8 @@ public enum Events
     WhenDiscard,
     WhenDraw,
     WhenShuffle,
-
-    _WhenEvent1,
+    WhenExaust,
+    
     _WhenEvent2,
     _WhenEvent3,
 

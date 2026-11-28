@@ -226,6 +226,45 @@ public class CardSystem : Singleton<CardSystem>
 
     }
 
+    public IEnumerator GainCard(Card card)
+    {
+        if (hand.Count < MaxHandCount)
+        {
+            TriggerEventGA triggerEventGA;
+            EventInfo eventInfo;
+
+            if (hand.Count == 0)
+            {
+                eventInfo = new EventInfo(Events.HandNoLongerEmpty);
+                triggerEventGA = new(eventInfo, null, null, null);
+                ActionSystem.Instance.AddReaction(triggerEventGA);
+            }
+
+            hand.Add(card);
+
+            if (hand.Count == MaxHandCount)
+            {
+                eventInfo = new EventInfo(Events.HandFull);
+                triggerEventGA = new(eventInfo, null, null, null);
+                ActionSystem.Instance.AddReaction(triggerEventGA);
+            }
+
+            CardView cardView = CardViewCreator.Instance.CreateCardView(card, drawPilePoint.position, drawPilePoint.rotation);        
+
+            if (!AudioManager.Instance.IsValid(card.DrawCardSound))
+            {
+                RuntimeManager.PlayOneShot(AudioManager.Instance.DrawCardSound);
+            }
+            else
+            {
+                RuntimeManager.PlayOneShot(card.DrawCardSound);
+            }
+
+            yield return handView.AddCard(cardView);
+        }
+
+    }
+
     private void RefillDeck()
     {
         drawPile.AddRange(discardPile);
@@ -339,6 +378,76 @@ public class CardSystem : Singleton<CardSystem>
         }
     }
 
+    public IEnumerator BanishCard(CardView cardView, bool countAsBanish_INGAME)
+    {
+        EventInfo eventInfo;
+        CounterTypeInfo counterTypeInfo;
+        TriggerEventGA triggerEventGA;
+
+        if (countAsBanish_INGAME)
+        {
+            counterTypeInfo = new CounterTypeInfo(true, true, Enemy_Player_ENUM.Player, KeyWordType.NULL, CounterType.CardsExhaust);
+            CounterSystem.Instance.Add(counterTypeInfo);
+
+            eventInfo = new EventInfo(Events.WhenGlobalCounter);
+            triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+            ActionSystem.Instance.AddReaction(triggerEventGA);
+
+            eventInfo = new EventInfo(Events.WhenInternCounter);
+            triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+            ActionSystem.Instance.AddReaction(triggerEventGA);
+
+            counterTypeInfo = new CounterTypeInfo(false, true, Enemy_Player_ENUM.Player, KeyWordType.NULL, CounterType.CardsExhaust);
+            CounterSystem.Instance.Add(counterTypeInfo);
+
+            eventInfo = new EventInfo(Events.WhenGlobalCounter);
+            triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+            ActionSystem.Instance.AddReaction(triggerEventGA);
+
+            eventInfo = new EventInfo(Events.WhenInternCounter);
+            triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+            ActionSystem.Instance.AddReaction(triggerEventGA);
+
+            eventInfo = new EventInfo(Events.OnSelfExaust);
+            triggerEventGA = new(eventInfo, null, cardView.Card);
+            ActionSystem.Instance.AddReaction(triggerEventGA);
+
+            eventInfo = new EventInfo(Events.WhenExaust);
+            triggerEventGA = new(eventInfo, null, cardView.Card);
+            ActionSystem.Instance.AddReaction(triggerEventGA);
+        }
+
+        if (cardView != null)
+        {
+            if (cardView.Card != null)
+            {
+                if (!AudioManager.Instance.IsValid(cardView.Card.DiscardCardSound))
+                {
+                    RuntimeManager.PlayOneShot(AudioManager.Instance.DiscardCardSound);
+                }
+                else
+                {
+                    RuntimeManager.PlayOneShot(cardView.Card.DiscardCardSound);
+                }
+
+                cardView.Card.RefCardView = null;
+                Tween tween = cardView.transform.DOScale(Vector3.zero, 0.3f);
+                yield return tween.WaitForCompletion();
+                ExhaustPile.Add(cardView.Card);
+                UpdatePiles();
+                DOTween.Kill(cardView.gameObject);
+                Destroy(cardView.gameObject);
+            }
+        }
+        
+        if (hand.Count == 0)
+        {
+            eventInfo = new EventInfo(Events.EmptyHanded);
+            triggerEventGA = new(eventInfo,null,null,null);
+            ActionSystem.Instance.AddReaction(triggerEventGA);            
+        }
+    }
+
     public IEnumerator DestroyCard(CardView cardView)
     {
         Tween tween = cardView.transform.DOScale(Vector3.zero, 0.15f);
@@ -401,8 +510,15 @@ public class CardSystem : Singleton<CardSystem>
 
         hand.Remove(playCardGA.Card);
         CardView cardView = handView.RemoveCard(playCardGA.Card);
-        yield return DiscardCard(cardView, false);
-
+        if (!playCardGA.Card.Banish)
+        {
+            yield return DiscardCard(cardView, false);
+        }
+        else
+        {
+            yield return BanishCard(cardView, false);
+        }
+        
         SpendManaGA spendManaGA = new(playCardGA.Card.cost + playCardGA.Card.BonusCost);
         ActionSystem.Instance.AddReaction(spendManaGA);
 

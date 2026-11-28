@@ -1124,7 +1124,7 @@ public class EnemySystem : Singleton<EnemySystem>
 
         if (enemyRetrieveExhaustedGA.cardTargets != null && enemyRetrieveExhaustedGA.cardTargets.Count > 0)
         {
-            RetrieveExhaustedGA retrieveExhaustedGA = new RetrieveExhaustedGA(enemyRetrieveExhaustedGA.cardTargets);
+            RetrieveExhaustedGA retrieveExhaustedGA = new RetrieveExhaustedGA(enemyRetrieveExhaustedGA.cardTargets, enemyRetrieveExhaustedGA.InHand);
             retrieveExhaustedGA.SourceEffect = enemyRetrieveExhaustedGA.SourceEffect;
             retrieveExhaustedGA.Actionner = enemyRetrieveExhaustedGA.Actionner;
             retrieveExhaustedGA.ActivateToolTip = false;
@@ -1449,7 +1449,7 @@ public class EnemySystem : Singleton<EnemySystem>
             lifeLossGA.ActivateToolTip = false;
             ActionSystem.Instance.AddReaction(lifeLossGA);
         }
-    }
+    }            
 
     private IEnumerator DisableEnemyPerformer(EnemyDisableGA enemyDisableGA)
     {
@@ -1457,7 +1457,7 @@ public class EnemySystem : Singleton<EnemySystem>
         {
             EnemySlotView Attacker = enemyDisableGA.Actionner.GetComponent<EnemySlotView>();
 
-            Tween tween = Attacker.WrapperGM.transform.DOPunchScale(Vector3.one * 0.2f, 0.5f, 10, 1f);
+            Tween tween = Attacker.transform.DOMoveY(Attacker.transform.position.y + 1f, 0.25f);
             yield return tween.WaitForCompletion();
             Attacker.transform.DOMoveY(Attacker.InitialPosition.y, 0.35f);
 
@@ -1486,7 +1486,7 @@ public class EnemySystem : Singleton<EnemySystem>
         {
             EnemySlotView Attacker = enemyEnableGA.Actionner.GetComponent<EnemySlotView>();
 
-            Tween tween = Attacker.WrapperGM.transform.DOPunchScale(Vector3.one * 0.2f, 0.5f, 10, 1f);
+            Tween tween = Attacker.transform.DOMoveY(Attacker.transform.position.y + 1f, 0.25f);
             yield return tween.WaitForCompletion();
             Attacker.transform.DOMoveY(Attacker.InitialPosition.y, 0.35f);
 

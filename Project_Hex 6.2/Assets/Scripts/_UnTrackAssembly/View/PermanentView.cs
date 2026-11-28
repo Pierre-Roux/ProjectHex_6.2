@@ -8,6 +8,7 @@ using System.Linq;
 public class PermanentView : MonoBehaviour
 {
     [SerializeField] public SpriteRenderer PermanentSpriteRenderer;
+    [SerializeField] public UniversalVisualEffects UniVisualEffect;
     [SerializeField] public GameObject WrapperGM;
     [SerializeField] SpriteRenderer AuraSpriteRenderer;
     [SerializeField] TMP_Text HealthText;
@@ -48,6 +49,7 @@ public class PermanentView : MonoBehaviour
     [HideInInspector] public int Durability { get; set; }
     [HideInInspector] public int BaseMaxDurability { get; set; }
     [HideInInspector] public int CurrentHPBonus { get; set; }
+    [HideInInspector] public bool Banish;
     [HideInInspector] public Card CardReferenceArchive;
     [HideInInspector] public bool IsDead = false;
     [SerializeField] public bool IsVirtualDead = false;
@@ -77,7 +79,10 @@ public class PermanentView : MonoBehaviour
         IsCore = false;
         CardReferenceArchive = cardReference;
 
+        Banish = cardReference.Banish;
+
         PermanentSpriteRenderer.sprite = cardReference.data.PermanentImage;
+        UniVisualEffect.spriteRenderer = PermanentSpriteRenderer;
         UpdatePower();
         currentLife = CardReferenceArchive.Life;
         UpdateMaxLife();
@@ -171,6 +176,8 @@ public class PermanentView : MonoBehaviour
         }
 
         ShieldVisual.SetActive(false);
+        UpdateHollowVisual();
+        UpdateInertVisual();
 
         //Audio
         if (AudioManager.Instance.IsValid(cardReference.DieSound)) DieSound = cardReference.DieSound;
@@ -277,17 +284,27 @@ public class PermanentView : MonoBehaviour
         var HollowKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Hollow);
         if (HollowKeyword != null)
         {
-            Color c = PermanentSpriteRenderer.color;
-            c.a = 0.3f;
-            PermanentSpriteRenderer.color = c;
+            UniVisualEffect.SetHollow(0.1f);
         }
         else
         {
-            Color c = PermanentSpriteRenderer.color;
-            c.a = 1f;
-            PermanentSpriteRenderer.color = c;
+            UniVisualEffect.SetHollow(0f);
         }
     }
+
+    public void UpdateInertVisual()
+    {
+        var InertKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Inert);
+        if (InertKeyword != null)
+        {
+            UniVisualEffect.SetInert(0.3f);
+        }
+        else
+        {
+            UniVisualEffect.SetInert(0f);
+        }
+    }
+
 
     public void ActivateAuraVisual()
     {
@@ -1042,27 +1059,13 @@ public class PermanentView : MonoBehaviour
 
     public void ActiveSelectEffect()
     {
-        PermanentSpriteRenderer.color = Color.red;
+        UniVisualEffect.SetSelected(1f);
         RuntimeManager.PlayOneShot(SelectedSound);
     }
 
     public void RemoveSelectEffect(bool SoundUp = true)
     {
-        PermanentSpriteRenderer.color = Color.white;
-
-        var HollowKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Hollow);
-        if (HollowKeyword != null)
-        {
-            Color c = PermanentSpriteRenderer.color;
-            c.a = 0.3f;
-            PermanentSpriteRenderer.color = c;
-        }
-        else
-        {
-            Color c = PermanentSpriteRenderer.color;
-            c.a = 1f;
-            PermanentSpriteRenderer.color = c;
-        }
+        UniVisualEffect.SetSelected(0f);
 
         if (SoundUp)
         {

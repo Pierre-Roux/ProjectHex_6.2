@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using TMPro;
+using UnityEngine.EventSystems;
 
 public class TargetSystem : Singleton<TargetSystem>
 {
@@ -167,7 +168,7 @@ public class TargetSystem : Singleton<TargetSystem>
             CurrentLimitations = null;
         }
 
-        // Pour les cas ou on Target l'Exhaust
+        // Pour les cas ou on Target l'Exhaust 
         if (startCardTargetingGA.TargetExhaust)
         {
             TargetExhaust = true;
@@ -1433,21 +1434,28 @@ public class TargetSystem : Singleton<TargetSystem>
             {
                 if (Input.GetMouseButtonDown(0)) // 0 = clic gauche 1 = clic droit
                 {
-                    Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-                    RaycastHit[] hits = Physics.RaycastAll(ray, 15f, CardviewExhaustTargetingLayerMask);
-
-                    bool hitTargetingLayerMask = false;
-                    RaycastHit raycastHit = new RaycastHit();
-
-                    foreach (var hit in hits)
+                    CardView cardView = null;
+                    PointerEventData pointerData = new PointerEventData(EventSystem.current)
                     {
-                        if (hit.collider != null)
+                        position = Input.mousePosition
+                    };
+
+                    List<RaycastResult> results = new List<RaycastResult>();
+                    EventSystem.current.RaycastAll(pointerData, results);
+
+                    foreach (RaycastResult result in results)
+                    {
+                        CardView candidate = result.gameObject.GetComponentInParent<CardView>();
+                        if (candidate == null) continue;
+
+                        if (IsInLayerMask(result.gameObject, CardviewExhaustTargetingLayerMask) || IsInLayerMask(candidate.gameObject, CardviewExhaustTargetingLayerMask))
                         {
-                            hitTargetingLayerMask = true;
-                            raycastHit = hit;
+                            cardView = candidate;
+                            break;
                         }
                     }
-                    if (hitTargetingLayerMask && raycastHit.collider != null && raycastHit.transform.TryGetComponent(out CardView cardView))
+
+                    if (cardView != null)
                     {
                         if (PassesAllLimitations(CurrentLimitations, cardView.Card, null, null))
                         {
@@ -1723,6 +1731,11 @@ public class TargetSystem : Singleton<TargetSystem>
         targetArrowView.Setup(attacker.transform,target.transform);
 
         return arrow;
+    }
+
+    private static bool IsInLayerMask(GameObject go, LayerMask mask)
+    {
+        return (mask.value & (1 << go.layer)) != 0;
     }
 
     public int GetDynamicAmount(DynamicAmountInfo dynamicAmountInfo, PermanentView permanentView = null, EnemySlotView enemySlotView = null, Card CardActionner = null)

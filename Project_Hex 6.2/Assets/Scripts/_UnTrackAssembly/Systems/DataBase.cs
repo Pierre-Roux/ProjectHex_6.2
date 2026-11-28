@@ -30,6 +30,8 @@ public class DataBase : Singleton<DataBase>
     [HideInInspector] public List<NavCardData> INITIALNavDeckList;
     [HideInInspector] public List<CardData> DeckList;
     [HideInInspector] public List<NavCardData> NavDeckList;
+    [HideInInspector] public List<NavCardData> TemporaryNavDeckList;
+    [HideInInspector] public List<NavCardData> TemporaryNavDeckListToRemove;
 
     [HideInInspector] public Stage CurrentStage;
 
@@ -41,6 +43,7 @@ public class DataBase : Singleton<DataBase>
 
     //For fight
     [HideInInspector] public int CoreLife;
+    [HideInInspector] public int MaxCoreLife;
     [HideInInspector] public int BaseCoreLife;
     [HideInInspector] public bool BossFight;
 

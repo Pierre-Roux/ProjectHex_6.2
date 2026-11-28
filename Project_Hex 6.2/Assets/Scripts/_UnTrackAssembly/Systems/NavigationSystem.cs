@@ -29,6 +29,17 @@ public class NavigationSystem : Singleton<NavigationSystem>
         RedrawStarted = false;
         dataBase = DataBase.Instance;
         NavDeckData = dataBase.NavDeckList;
+        foreach (NavCardData item in dataBase.TemporaryNavDeckList)
+        {
+            NavDeckData.Add(item);
+        }
+        foreach (NavCardData item in dataBase.TemporaryNavDeckListToRemove)
+        {
+            NavDeckData.Remove(item);
+        }
+        dataBase.TemporaryNavDeckList.Clear();
+        dataBase.TemporaryNavDeckListToRemove.Clear();
+
         CardCounter = NavDeckData.Count;
 
         UpdateCardCounterText();
@@ -72,7 +83,7 @@ public class NavigationSystem : Singleton<NavigationSystem>
 
         for (int i = 0; i < NavCardChoice.Count; i++)
         {
-            NavCardView navCardView = NavCardViewCreator.Instance.CreateNavCardView(NavCardChoice[i], Vector3.zero, Quaternion.identity, NavPanelContent.transform);
+            NavCardViewCreator.Instance.CreateNavCardView(NavCardChoice[i], Vector3.zero, Quaternion.identity, NavPanelContent.transform);
             CardCounter--;
             UpdateCardCounterText();
             yield return new WaitForSeconds(0.2f);
@@ -118,17 +129,37 @@ public class NavigationSystem : Singleton<NavigationSystem>
         yield break;
     }
 
-    public IEnumerator HandleFight()
+    public IEnumerator HandleFight(GameObject Enemy = null, List<GameObject> Pool = null)
     {
         Interractable = false;
         yield return null;
-        List<GameObject> EnemyPool = dataBase.CurrentStage.Enemies;
-        if (EnemyPool.Count > 0)
+        if (Enemy != null)
         {
             dataBase.NavDeckList = NavDeckData;
-            dataBase.SelectedEnemy = EnemyPool[0];
+            dataBase.SelectedEnemy = Enemy;
             yield return null;
-            SceneManager.LoadScene("CombatScene");
+            SceneManager.LoadScene("CombatScene");            
+        }
+        else if (Pool != null)
+        {
+            if (Pool.Count > 0)
+            {
+                dataBase.NavDeckList = NavDeckData;
+                dataBase.SelectedEnemy = Pool[0];
+                yield return null;
+                SceneManager.LoadScene("CombatScene");
+            }             
+        }
+        else
+        {
+            List<GameObject> EnemyPool = dataBase.CurrentStage.Enemies;
+            if (EnemyPool.Count > 0)
+            {
+                dataBase.NavDeckList = NavDeckData;
+                dataBase.SelectedEnemy = EnemyPool[0];
+                yield return null;
+                SceneManager.LoadScene("CombatScene");
+            }            
         }
     }
 

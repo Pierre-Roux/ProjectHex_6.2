@@ -18,6 +18,8 @@ public class NavCardView : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     [SerializeField] public Image BackGroundImage;
 
     [HideInInspector] public NavCardData NavCard { get; private set; }
+    [HideInInspector] public bool IsReward;
+    [HideInInspector] public bool IsRemoveReward;
 
     public void Setup(NavCardData navCard)
     {
@@ -43,27 +45,44 @@ public class NavCardView : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         NavigationSystem NavSys = NavigationSystem.Instance;
 
-        if (NavSys.Interractable == false) return;
+        if (IsReward)
+        {
+            if (IsRemoveReward)
+            {
+                NavSys.Interractable = false;
+                RewardSystem.Instance.PickCardFromRewardPanel(null,this,true);                
+            }
+            else
+            {
+                NavSys.Interractable = false;
+                RewardSystem.Instance.PickCardFromRewardPanel(null,this);               
+            }
+        }
+        else
+        {
+            
+            if (NavSys.Interractable == false) return;
 
-        if (NavCard.navCardType == NavCardType.fight)
-        {
-            NavSys.Interractable = false;
-            StartCoroutine(NavSys.HandleFight());
-        }
-        else if (NavCard.navCardType == NavCardType.eliteFight)
-        {
-            NavSys.Interractable = false;
-            StartCoroutine(NavSys.HandleEliteFight());
-        }
-        else if (NavCard.navCardType == NavCardType.shop)
-        {
-            NavSys.Interractable = false;
-            StartCoroutine(NavSys.HandleShop());
-        }
-        else if (NavCard.navCardType == NavCardType.events)
-        {
-            NavSys.Interractable = false;
-            StartCoroutine(NavSys.HandleEvent(NavCard));
+            if (NavCard.navCardType == NavCardType.fight)
+            {
+                NavSys.Interractable = false;
+                StartCoroutine(NavSys.HandleFight());
+            }
+            else if (NavCard.navCardType == NavCardType.eliteFight)
+            {
+                NavSys.Interractable = false;
+                StartCoroutine(NavSys.HandleEliteFight());
+            }
+            else if (NavCard.navCardType == NavCardType.shop)
+            {
+                NavSys.Interractable = false;
+                StartCoroutine(NavSys.HandleShop());
+            }
+            else if (NavCard.navCardType == NavCardType.events)
+            {
+                NavSys.Interractable = false;
+                StartCoroutine(NavSys.HandleEvent(NavCard));
+            }            
         }
     }
     

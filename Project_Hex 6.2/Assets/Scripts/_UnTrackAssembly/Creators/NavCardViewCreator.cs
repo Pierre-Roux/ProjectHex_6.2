@@ -5,7 +5,7 @@ public class NavCardViewCreator : Singleton<NavCardViewCreator>
 {
     [SerializeField] private NavCardView navCardViewPrefab;
 
-    public NavCardView CreateNavCardView(NavCardData Card, Vector3 position, Quaternion rotation, Transform Parent = null)
+    public NavCardView CreateNavCardView(NavCardData Card, Vector3 position, Quaternion rotation, Transform Parent = null, bool Reward = false)
     {
         NavCardView cardView = Instantiate(navCardViewPrefab, Parent);
 
@@ -16,7 +16,14 @@ public class NavCardViewCreator : Singleton<NavCardViewCreator>
         cardView.Setup(Card);
 
         rt.localScale = Vector3.zero;
-        rt.DOScale(0.45f, 0.20f);
+        if (Reward)
+        {
+            rt.DOScale(0.38f, 0.24f);
+        }
+        else
+        {
+            rt.DOScale(0.45f, 0.24f);
+        }
         return cardView;
     }
 }

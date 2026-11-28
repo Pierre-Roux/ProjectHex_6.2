@@ -17,6 +17,8 @@ public class EnemyPermanentData : ScriptableObject
     [field: SerializeField] public int NbRiposte = 1;
     [field: SerializeField] public bool IsCore;
     [field: SerializeReference, SR] public List<KeyWord> KeyWords = new();
+    [field: SerializeField] public bool Banish { get; private set; }
+
 
     [field: Header("Effects")]
     [field: SerializeReference, SR] public List<Effect> PossibleIntent { get; private set; }

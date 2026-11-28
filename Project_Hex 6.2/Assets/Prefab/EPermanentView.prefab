@@ -56,6 +56,7 @@ MonoBehaviour:
   DownLogo: {fileID: 792289837516414736}
   LockLogo: {fileID: 1091756400865194546}
   spriteRenderer: {fileID: 3098527496271094151}
+  UniVisualEffect: {fileID: 6234537754137192425}
   AuraSpriteRenderer: {fileID: 921842009740544536}
   ShieldVisual: {fileID: 7187490083757521750}
   UnShieldable: 0
@@ -178,8 +179,11 @@ MonoBehaviour:
       Data3: -960289106
       Data4: -1360623957
     Path: event:/UI/Unselection
-  IsDisabled: 0
   IsDead: 0
+  IsVirtualDead: 0
+  VirtualTarget: {fileID: 0}
+  AsGoodTarget: 0
+  VirtualHP: 0
   TargetLocked: 0
   PlayerShielder: []
   EnemyShielder: []
@@ -192,7 +196,6 @@ MonoBehaviour:
   LoopingSequence: 0
   sequenceIndex: 0
   KeyWords: []
-  PriorityList: []
 --- !u!65 &788764067241680765
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -336,6 +339,7 @@ GameObject:
   m_Component:
   - component: {fileID: 34490552535640191}
   - component: {fileID: 3098527496271094151}
+  - component: {fileID: 6234537754137192425}
   m_Layer: 0
   m_Name: Image
   m_TagString: Untagged
@@ -383,7 +387,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d8616bcd7a593524eb526580cef00311, type: 2}
+  - {fileID: 2100000, guid: f3e5c1abc2bf58e4eaae3cf5e65e53cb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -416,6 +420,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &6234537754137192425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132749580768337592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc223e9dcece7984d819630d04dc53e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: _UnTrackAssembly::UniversalVisualEffects
+  spriteRenderer: {fileID: 0}
 --- !u!1 &2201223450401524330
 GameObject:
   m_ObjectHideFlags: 0

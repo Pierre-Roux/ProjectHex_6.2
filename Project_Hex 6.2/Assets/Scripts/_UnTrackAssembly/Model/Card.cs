@@ -34,6 +34,8 @@ public class Card
     public int Money_Cost { get; set; }
     public List<KeyWord> KeyWords = new List<KeyWord>();
     public bool isInvoc;
+    [HideInInspector] public bool Banish { get; private set; }
+
     public CardView RefCardView = null;
 
     //Audio
@@ -85,6 +87,7 @@ public class Card
         PayX = cardData.PayX;
         IsSpell = cardData.IsSpell;
         Money_Cost = data.Money_Cost;
+        Banish = data.Banish;
         if (!IsSpell)
         {
             InitLife = Life = cardData.Life;

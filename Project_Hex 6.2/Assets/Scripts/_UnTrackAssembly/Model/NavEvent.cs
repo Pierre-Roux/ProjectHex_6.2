@@ -10,7 +10,17 @@ public class NavEvent : MonoBehaviour
     [SerializeField] public GameObject NextSlide2;
 
     [SerializeField] public NavCardData NavCardReward;
+    [SerializeField] public List<NavCardData> NavCardDraftPool;
     [SerializeField] public CardData CardReward;
+    [SerializeField] public List<CardData> CardDraftPool;
+
+    [SerializeField] public GameObject Enemy;
+    [SerializeField] public GameObject Enemy1;
+    [SerializeField] public List<GameObject> EnemyPool;
+
+
+    [SerializeField] public bool AlsoGainLifeOnGainMax = true;
+    [SerializeField] public bool PercentageofGainLife = false;
 
     private NavigationSystem navigationSystem;
     private DataBase dataBase;
@@ -47,9 +57,56 @@ public class NavEvent : MonoBehaviour
     public void GainLife(int Amount)
     {
         bool died = false;
-        if (dataBase.CoreLife + Amount > 0)
+        int HealAmount;
+
+        if (PercentageofGainLife)
         {
-            dataBase.CoreLife += Amount;
+            HealAmount = Mathf.RoundToInt(dataBase.MaxCoreLife * Amount / 100);
+        }
+        else
+        {
+            HealAmount = Amount;
+        }
+
+        if (dataBase.CoreLife + HealAmount > 0)
+        {
+            if (dataBase.CoreLife  + HealAmount > dataBase.MaxCoreLife)
+            {
+                dataBase.CoreLife = dataBase.MaxCoreLife;
+            }
+            else
+            {
+                dataBase.CoreLife += HealAmount;
+            }
+        }
+        else
+        {
+            died = true;
+            navigationSystem.EndGameDefeatPanel.SetActive(true);
+            AudioManager.Instance.ChangeMusic(AudioManager.Instance.DefeatMusic);
+        }
+
+        Life_Manager life_Manager = Life_Manager.Instance;
+        life_Manager.UpdateLifeTextText();
+
+        closeSlide(!died);
+    }
+
+    public void GainMaxLife(int Amount)
+    {
+        bool died = false;
+
+        if (dataBase.MaxCoreLife + Amount > 0)
+        {
+            if (AlsoGainLifeOnGainMax)
+            {
+                dataBase.MaxCoreLife +=Amount;
+                dataBase.CoreLife += Amount;
+            }
+            else
+            {
+                dataBase.MaxCoreLife +=Amount;
+            }
         }
         else
         {
@@ -82,6 +139,24 @@ public class NavEvent : MonoBehaviour
         RewardSystem.Instance.DraftReward(Amount);
     }
 
+    public void DraftRewardFromPool(int Amount)
+    {
+        RewardSystem.Instance.OpenCardRewardPanel();
+        RewardSystem.Instance.DraftReward(Amount,CardDraftPool);
+    }
+
+    public void RemoveCardsFromDeck(int Amount)
+    {
+        RewardSystem.Instance.OpenCardRewardPanel();
+        RewardSystem.Instance.RemoveCards(Amount);
+    }
+
+    public void RemoveNavCardsFromDraw(int Amount)
+    {
+        RewardSystem.Instance.OpenCardRewardPanel();
+        RewardSystem.Instance.RemoveNavCards(Amount);
+    }
+
     public void Gain_CardReward()
     {
         dataBase.DeckList.Add(CardReward);
@@ -102,6 +177,37 @@ public class NavEvent : MonoBehaviour
         {
             closeSlide(true);
         }
+    }
+
+    public void DraftNavCardRewardFromPool(int amount)
+    {
+        RewardSystem.Instance.OpenCardRewardPanel();
+        RewardSystem.Instance.DraftNavCard(amount,NavCardDraftPool);
+    }
+
+    public void StartFight(int amount)
+    {
+        NavigationSystem NavSys = NavigationSystem.Instance;
+        if (amount == 0)
+        {
+            StartCoroutine(NavSys.HandleFight(Enemy));
+        }
+        else if (amount == 1)
+        {
+            StartCoroutine(NavSys.HandleFight(Enemy1));
+        }
+    }
+
+    public void StartFightFromPool()
+    {
+        NavigationSystem NavSys = NavigationSystem.Instance;
+        StartCoroutine(NavSys.HandleFight(null,EnemyPool));
+    }
+
+    public void OpenShop()
+    {
+        NavigationSystem NavSys = NavigationSystem.Instance;
+        StartCoroutine(NavSys.HandleShop());
     }
 
     // Used by buttons in events

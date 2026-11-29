@@ -336,7 +336,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 5
+          m_IntArgument: 20
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -418,9 +418,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Upon a hill lies a decrepit temple which serves as a resting place for
-    the wandering souls. Here you can seek for a respite and cure your core before
-    continuing your journey.
+  m_text: Upon a hill lies the remains of what use to be an important temple in the
+    area. You take advantage of the safeness offered by these decrepit walls to light
+    a fire and rest for the night.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ec154da6d5f858341acbf14d879a0061, type: 2}
   m_sharedMaterial: {fileID: 6167008997650346323, guid: ec154da6d5f858341acbf14d879a0061, type: 2}
@@ -545,4 +545,11 @@ MonoBehaviour:
   NextSlide: {fileID: 0}
   NextSlide2: {fileID: 0}
   NavCardReward: {fileID: 0}
+  NavCardDraftPool: []
   CardReward: {fileID: 0}
+  CardDraftPool: []
+  Enemy: {fileID: 0}
+  Enemy1: {fileID: 0}
+  EnemyPool: []
+  AlsoGainLifeOnGainMax: 0
+  PercentageofGainLife: 1

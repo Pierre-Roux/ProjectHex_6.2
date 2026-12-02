@@ -420,7 +420,20 @@ public class GameEventSystem : Singleton<GameEventSystem>
                     Effect effectToManage = OnSelectEffects[0];
                     if (effectToManage.ActivateLeft > 0)
                     {
+                        PermanentView permanentView = null;
+                        if (effectToManage.Actionner != null)
+                        {
+                            if (effectToManage.Actionner.GetComponent<PermanentView>() != null)
+                            {
+                                permanentView = effectToManage.Actionner.GetComponent<PermanentView>();
+                            }
+                        }
                         effectToManage.ActivateLeft--;
+                        //Update affichage du shader HasActivate
+                        if (permanentView != null)
+                        {
+                            permanentView.UpdateHasActivateVisual();
+                        }
                         //Debug.Log("Reduce ActivateLeft on : " + effectToManage + ", reste : " + effectToManage.ActivateLeft + " Activation");
                         if (effectToManage.EventInfos.Count == 1)
                         {

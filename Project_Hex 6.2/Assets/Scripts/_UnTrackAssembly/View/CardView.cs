@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using FMODUnity;
 using TMPro;
@@ -15,6 +16,8 @@ public class CardView : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
     [SerializeField] public bool IsUI;
     [SerializeField] private float hoverScale = 1.5f;
     [SerializeField] private float HoverScaleAnimationSpeed = 10f;
+
+    [SerializeField] public UniversalVisualEffects CardUniVisualEffect;
 
     [SerializeField] public TMP_Text cost;
     [SerializeField] public TMP_Text Title;
@@ -84,6 +87,10 @@ public class CardView : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
         {
             ImageUI.sprite = Card.SpriteImage;
             ImageUI.SetNativeSize();
+            if (!Card.IsSpell)
+            {
+                UpdateHollowVisual();
+            }
         }
         else
         {
@@ -93,17 +100,22 @@ public class CardView : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
         if (!Card.IsSpell)
         {
             // On cache les Text param inutiles
-            bool HasPower = false;
+            bool HasPower = true;
             Life.gameObject.SetActive(true);
-            foreach (Effect effect in Card.Effects)
+
+            var SupportKeyword = Card.KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support);
+            if (SupportKeyword != null)
+            {
+                HasPower = false;
+            }
+            /*foreach (Effect effect in Card.Effects)
             {
                 if (ContainsPowerBasedDamage(effect))
                 {
                     HasPower = true;
                     break;
                 }
-            }
-
+            }*/
             if (HasPower)
             {
                 Power.gameObject.SetActive(true);
@@ -115,13 +127,12 @@ public class CardView : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
 
             UpdatePower();
             UpdateMaxLife();
+            UpdateHollowVisual();
         }
         else
         {
             Life.gameObject.SetActive(false);
             Power.gameObject.SetActive(false);
-
-
         }
 
         if (AudioManager.Instance.IsValid(card.CardSelectedSound)) CardSelectedSound = card.CardSelectedSound;
@@ -486,7 +497,7 @@ public class CardView : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
         }
         else
         {
-            if (ManaSystem.Instance.HasEnoughMana(Mathf.Max(0, Card.cost + Card.BonusCost)))
+            if (ManaSystem.Instance.HasEnoughMana(Mathf.Max(0, CurrentCost)))
             {
                 Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
                 RaycastHit[] hits = Physics.RaycastAll(ray, 15f, DropAreaLayer);
@@ -519,7 +530,7 @@ public class CardView : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
                         }
 
                         isDragging = false;   
-                        PlayCardGA playCardGA = new(Card);
+                        PlayCardGA playCardGA = new(this);
                         playCardGA.CardActionner = Card;
                         ActionSystem.Instance.Perform(playCardGA);
 
@@ -709,30 +720,45 @@ public class CardView : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
         return Vector3.zero;
     }
 
-    public void ActiveSelectEffect()
-    {
-        if (IsUI)
+    public void UpdateHollowVisual()
+    {         
+        if (Card.Durability <= 0)
         {
-            BackGroundImage.color = Color.red;
+            CardUniVisualEffect.SetHollow(0.1f);
         }
         else
         {
-            BackGroundSpriteRenderer.color = Color.red;
+            CardUniVisualEffect.SetHollow(0f);         
+        }            
+    }
+
+    public void UpdateHandAuraVisual(bool Reset = false)
+    {         
+        if (Reset)
+        {
+            CardUniVisualEffect.SetHandBorder(0f);  
+            return;
         }
+
+        if (ManaSystem.Instance.currentMana >= CurrentCost)
+        {
+            CardUniVisualEffect.SetHandBorder(1f);
+        }
+        else
+        {
+            CardUniVisualEffect.SetHandBorder(0f);         
+        }            
+    }
+
+    public void ActiveSelectEffect()
+    {
+        CardUniVisualEffect.SetSelected(1f);
         RuntimeManager.PlayOneShot(CardSelectedSound);  
     }
 
     public void RemoveSelectEffect(bool SoundUp)
     {
-        if (IsUI)
-        {
-            BackGroundImage.color = Color.white;
-        }
-        else
-        {
-            BackGroundSpriteRenderer.color = Color.white;
-        }
-        
+        CardUniVisualEffect.SetSelected(0f);
         if (SoundUp)
         {
             RuntimeManager.PlayOneShot(CardUnSelectedSound);

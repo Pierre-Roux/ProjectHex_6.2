@@ -14,14 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: _UnTrackAssembly::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Retrieve Banish
-  <Description>k__BackingField: Retrieve 1 banished card
+  <Description>k__BackingField: Retrieve 1 banished card Retain
   <Rarity>k__BackingField: 0
   <cost>k__BackingField: 0
   <GridCost>k__BackingField: 0
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 0}
   <Money_Cost>k__BackingField: 20
-  KeyWords: []
+  KeyWords:
+  - rid: 4187724283755102279
   <Banish>k__BackingField: 0
   <Life>k__BackingField: 0
   <Power>k__BackingField: 0
@@ -283,6 +284,7 @@ MonoBehaviour:
         BypassEntryCondition: 0
         Disabled: 0
         EffectID: 
+        InHand: 1
         targetModeInfo:
           targetMode: 0
           PlayerOrEnemy: 0
@@ -290,3 +292,8 @@ MonoBehaviour:
         TargetUpTo: 1
         targetNumber: 1
         targetLimitations: []
+    - rid: 4187724283755102279
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 4
+        keyWordValue: 0

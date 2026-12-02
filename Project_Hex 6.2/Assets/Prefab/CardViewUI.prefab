@@ -464,6 +464,7 @@ MonoBehaviour:
   IsUI: 1
   hoverScale: 1.8
   HoverScaleAnimationSpeed: 0.2
+  CardUniVisualEffect: {fileID: 8276490402241864643}
   cost: {fileID: 5158344336461492171}
   Title: {fileID: 888148037376074639}
   Description: {fileID: 137460298197194781}
@@ -498,6 +499,7 @@ MonoBehaviour:
       Data4: -1360623957
     Path: event:/UI/Unselection
   IsReward: 0
+  IsRemoveReward: 0
   IsShopCard: 0
   IsInfoCard: 0
   IsDeckViewCard: 0
@@ -901,6 +903,7 @@ GameObject:
   - component: {fileID: 1575151984432032392}
   - component: {fileID: 2307421748815652987}
   - component: {fileID: 4607058679234653461}
+  - component: {fileID: 8276490402241864643}
   m_Layer: 0
   m_Name: CardBackground
   m_TagString: Untagged
@@ -947,7 +950,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 2100000, guid: 830c93859006aa14081556b92dfdc37c, type: 2}
+  m_Material: {fileID: 2100000, guid: 3f19b77e41b02cc48839389183eff806, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 120, y: 140, z: 120, w: 140}
@@ -965,6 +968,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8276490402241864643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7946479678341944231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc223e9dcece7984d819630d04dc53e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: _UnTrackAssembly::UniversalVisualEffects
+  spriteRenderer: {fileID: 0}
+  UIImage: {fileID: 4607058679234653461}
+  uiMaterialTemplate: {fileID: 2100000, guid: 3f19b77e41b02cc48839389183eff806, type: 2}
 --- !u!1 &8685240079796107508
 GameObject:
   m_ObjectHideFlags: 0
@@ -1201,7 +1219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 2100000, guid: 830c93859006aa14081556b92dfdc37c, type: 2}
+  m_Material: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}

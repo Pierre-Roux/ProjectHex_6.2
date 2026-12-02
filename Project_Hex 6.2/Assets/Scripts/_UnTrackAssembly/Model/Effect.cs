@@ -91,6 +91,39 @@ public abstract class Effect
         }
     }
 
+    public bool HasActivationLeft()
+    {
+        Debug.Log("ActivateLeft : " + ActivateLeft);
+        if (ActivateLeft > 0 && EventInfos != null)
+        {
+            foreach (EventInfo eventInfo in EventInfos)
+            {
+                if (eventInfo.Events == Events.OnSelect)
+                    return true;
+            }
+        }
+
+        if (this is EffectGroup group && group.EffectGroups != null)
+        {
+            foreach (Effect child in group.EffectGroups)
+            {
+                if (child != null && child.HasActivationLeft())
+                    return true;
+            }
+        }
+
+        if (this is ChoiceEffect choice && choice.EffectsForPlayerChoice != null)
+        {
+            foreach (Effect child in choice.EffectsForPlayerChoice)
+            {
+                if (child != null && child.HasActivationLeft())
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
     public abstract GameAction GetGameAction();
     public abstract GameAction GetCounterMesure();
     public virtual Effect Clone()

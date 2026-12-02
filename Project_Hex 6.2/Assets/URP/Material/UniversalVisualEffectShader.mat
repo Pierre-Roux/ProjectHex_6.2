@@ -75,6 +75,9 @@ Material:
     m_Ints: []
     m_Floats:
     - _EnableExternalAlpha: 0
+    - _HasActivateIntensity: 0
+    - _HasActivateOutlineThickness: 0.95
+    - _HasActivateSpeed: 5
     - _HollowBlend: 0.5
     - _HollowIntensity: 0
     - _HollowSpeed: 0.5
@@ -89,6 +92,7 @@ Material:
     - _ZWrite: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _HasActivateColor: {r: 0.20705765, g: 0.85147, b: 0.9339623, a: 1}
     - _HollowColor: {r: 0.5803922, g: 0, b: 0.82745105, a: 1}
     - _InertColor: {r: 0.7254902, g: 0.6117647, b: 0.4784314, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}

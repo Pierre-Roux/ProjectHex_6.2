@@ -100,16 +100,20 @@ public class PermanentView : MonoBehaviour
         UpdateNameText(cardReference.Title);
 
         // On cache les Text param inutiles
-        bool HasPower = false;
-
-        foreach (Effect effect in CardReferenceArchive.Effects)
+        bool HasPower = true;
+        var SupportKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support);
+        if (SupportKeyword != null)
+        {
+            HasPower = false;
+        }
+        /*foreach (Effect effect in CardReferenceArchive.Effects)
         {
             if (ContainsPowerBasedDamage(effect))
             {
                 HasPower = true;
                 break;
             }
-        }
+        }*/
         if (HasPower)
         {
             PowerText.gameObject.SetActive(true);
@@ -127,8 +131,6 @@ public class PermanentView : MonoBehaviour
         {
             ArmorText.gameObject.SetActive(false);
         }
-
-
 
         var WardKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Ward);
         if (WardKeyword != null)
@@ -228,6 +230,17 @@ public class PermanentView : MonoBehaviour
         return false;
     }
 
+    public bool HasSelectActivationLeft()
+    {
+        foreach (Effect effect in GameEventSystem.Instance.RetrieveEffectsFor(null, this, null))
+        {
+            if (effect.HasActivationLeft())
+                return true;
+        }
+
+        return false;
+    }
+
     public void SetPosition(Vector3 pos)
     {
         InitialPosition = pos;
@@ -298,10 +311,39 @@ public class PermanentView : MonoBehaviour
         if (InertKeyword != null)
         {
             UniVisualEffect.SetInert(0.3f);
+            UpdateHasActivateVisual(true);
         }
         else
         {
             UniVisualEffect.SetInert(0f);
+            UpdateHasActivateVisual();
+        }
+    }
+
+    public void UpdateHasActivateVisual(bool Reset = false)
+    {
+        if (Reset)
+        {
+            UniVisualEffect.SetHasActivateBorder(0f);
+        }
+        else
+        {
+            var InertKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Inert);
+            if (InertKeyword == null)
+            {
+                if (HasSelectActivationLeft())
+                {
+                    UniVisualEffect.SetHasActivateBorder(1f);
+                }
+                else
+                {
+                    UniVisualEffect.SetHasActivateBorder(0f);
+                }            
+            }
+            else
+            {
+                UniVisualEffect.SetHasActivateBorder(0f);
+            }            
         }
     }
 
@@ -599,7 +641,7 @@ public class PermanentView : MonoBehaviour
             ActionSystem.Instance.AddReaction(triggerEventGA);
         }
 
-        if (!IsDead && currentRiposte > 0 && this.KeyWords.Any(k => k.keyWordType == KeyWordType.Core) == false && this.KeyWords.Any(k => k.keyWordType == KeyWordType.Inert) == false)
+        if (!IsDead && currentRiposte > 0 && this.KeyWords.Any(k => k.keyWordType == KeyWordType.Inert) == false)
         {
             if (Estriker != null && Estriker.KeyWords.Any(k => k.keyWordType == KeyWordType.Range) == false && currentPower > 0)
             {

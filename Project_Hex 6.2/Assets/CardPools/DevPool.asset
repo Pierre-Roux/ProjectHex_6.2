@@ -16,8 +16,7 @@ MonoBehaviour:
   CardDataList:
   - {fileID: 11400000, guid: a7446c604582d33468a94a0941775ae9, type: 2}
   - {fileID: 11400000, guid: 9e2dcda81f9b0ce4dacde30e33f05fcb, type: 2}
-  - {fileID: 11400000, guid: 227085c689740364bba4dbc57de6a53f, type: 2}
   - {fileID: 11400000, guid: d41b72556630acf4ca73a97f0d524d22, type: 2}
   - {fileID: 11400000, guid: e2459df00e501a54da210ec5e99bf601, type: 2}
-  - {fileID: 11400000, guid: d41b72556630acf4ca73a97f0d524d22, type: 2}
-  - {fileID: 11400000, guid: dda18da9cf0fa804b93bc6c4baf4b82d, type: 2}
+  - {fileID: 11400000, guid: e7e27b3fad1f71f45a7fcd511af3e36e, type: 2}
+  - {fileID: 11400000, guid: 36111f633b991ac4caf8e75751e9f327, type: 2}

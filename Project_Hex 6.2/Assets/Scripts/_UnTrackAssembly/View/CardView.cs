@@ -73,6 +73,130 @@ public class CardView : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
 
         Card = card;
 
+        switch (Card.Rarity)
+        {
+            case 0 :
+                if (Card.IsSpell)
+                {
+                    if (IsUI)
+                    {
+                        BackGroundImage.sprite = DataBase.Instance.CardViewSpellCommon;
+                    }
+                    else
+                    {
+                        BackGroundSpriteRenderer.sprite = DataBase.Instance.CardViewSpellCommon;
+                    }
+                }
+                else
+                {
+                    if (IsUI)
+                    {
+                        if (Card.KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support) != null)
+                        {
+                            BackGroundImage.sprite = DataBase.Instance.CardViewSupportCommon;
+                        }
+                        else
+                        {
+                            BackGroundImage.sprite = DataBase.Instance.CardViewVesselCommon;
+                        }
+                    }
+                    else
+                    {
+                        if (Card.KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support) != null)
+                        {
+                            
+                            BackGroundSpriteRenderer.sprite = DataBase.Instance.CardViewSupportCommon;
+                        }
+                        else
+                        {
+                            BackGroundSpriteRenderer.sprite = DataBase.Instance.CardViewVesselCommon;
+                        }
+                    }                       
+                }
+            break;
+
+            case 1 :
+                if (Card.IsSpell)
+                {
+                    if (IsUI)
+                    {
+                        BackGroundImage.sprite = DataBase.Instance.CardViewSpellUnCommon;
+                    }
+                    else
+                    {
+                        BackGroundSpriteRenderer.sprite = DataBase.Instance.CardViewSpellUnCommon;
+                    }
+                }
+                else
+                {
+                    if (IsUI)
+                    {
+                        if (Card.KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support) != null)
+                        {
+                            BackGroundImage.sprite = DataBase.Instance.CardViewSupportUnCommon;
+                        }
+                        else
+                        {
+                            BackGroundImage.sprite = DataBase.Instance.CardViewVesselUnCommon;
+                        }
+                    }
+                    else
+                    {
+                        if (Card.KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support) != null)
+                        {
+                            BackGroundSpriteRenderer.sprite = DataBase.Instance.CardViewSupportUnCommon;
+                        }
+                        else
+                        {
+                            BackGroundSpriteRenderer.sprite = DataBase.Instance.CardViewVesselUnCommon;
+                        }
+                    }                      
+                }
+            break;
+
+            case 2 :
+                if (Card.IsSpell)
+                {
+                    if (IsUI)
+                    {
+                        BackGroundImage.sprite = DataBase.Instance.CardViewSpellRare;
+                    }
+                    else
+                    {
+                        BackGroundSpriteRenderer.sprite = DataBase.Instance.CardViewSpellRare;
+                    }
+                }
+                else
+                {
+                    if (IsUI)
+                    {
+                        if (Card.KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support) != null)
+                        {
+                            BackGroundImage.sprite = DataBase.Instance.CardViewSupportRare;
+                        }
+                        else
+                        {
+                            BackGroundImage.sprite = DataBase.Instance.CardViewVesselRare;
+                        }
+                    }
+                    else
+                    {
+                        if (Card.KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support) != null)
+                        {
+                            BackGroundSpriteRenderer.sprite = DataBase.Instance.CardViewSupportRare;
+                        }
+                        else
+                        {
+                            BackGroundSpriteRenderer.sprite = DataBase.Instance.CardViewVesselRare;
+                        }
+                    }                       
+                }
+            break;
+
+            default:
+            break;
+        }            
+
         if (!IsChoiceCard && !IsScryCard && !IsReward)
         {
             Card.RefCardView = this;

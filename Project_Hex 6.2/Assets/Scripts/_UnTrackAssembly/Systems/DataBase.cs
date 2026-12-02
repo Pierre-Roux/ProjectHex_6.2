@@ -47,6 +47,19 @@ public class DataBase : Singleton<DataBase>
     [HideInInspector] public int BaseCoreLife;
     [HideInInspector] public bool BossFight;
 
+    //CardSprites
+    public Sprite CardViewVesselCommon;
+    public Sprite CardViewVesselUnCommon;
+    public Sprite CardViewVesselRare;
+
+    public Sprite CardViewSupportCommon;
+    public Sprite CardViewSupportUnCommon;
+    public Sprite CardViewSupportRare;
+
+    public Sprite CardViewSpellCommon;
+    public Sprite CardViewSpellUnCommon;
+    public Sprite CardViewSpellRare;
+
     public new void Awake()
     {
         base.Awake();

@@ -482,7 +482,7 @@ MonoBehaviour:
   Stages:
   - {fileID: 11400000, guid: fb53cc78dd6a73846b156480a3d91eb5, type: 2}
   - {fileID: 11400000, guid: 579c7ff612d10e64b9a561db879abf84, type: 2}
-  Money: 0
+  Money: 50
   MaxMana: 3
   MaxHandCount: 10
   MaxPowerGrid: 8
@@ -506,6 +506,15 @@ MonoBehaviour:
   MaxCoreLife: 0
   BaseCoreLife: 30
   BossFight: 0
+  CardViewVesselCommon: {fileID: 21300000, guid: 65b1e01d9accce74b830d89550cac844, type: 3}
+  CardViewVesselUnCommon: {fileID: 21300000, guid: c1d83f260b343934e8d30c98e358ec53, type: 3}
+  CardViewVesselRare: {fileID: 21300000, guid: 7efcc0fcfd94fd941ab3059ef2b62513, type: 3}
+  CardViewSupportCommon: {fileID: 21300000, guid: eb6b48ffa2987b2408a46a8dc3369cc7, type: 3}
+  CardViewSupportUnCommon: {fileID: 21300000, guid: 29b63293b6acdf04b9790ed8ce2c278c, type: 3}
+  CardViewSupportRare: {fileID: 21300000, guid: 9148e75445a824b4b92d646d91022d30, type: 3}
+  CardViewSpellCommon: {fileID: 21300000, guid: 13506fe0423e51a4fb7b67b952888b46, type: 3}
+  CardViewSpellUnCommon: {fileID: 21300000, guid: 19cedd0caf76bcb4cabaffab6e4c65c6, type: 3}
+  CardViewSpellRare: {fileID: 21300000, guid: 27d129be97c15634a88ae9696656f872, type: 3}
 --- !u!1 &115397218
 GameObject:
   m_ObjectHideFlags: 0

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Phoenix Invoc-Weapon
   m_EditorClassIdentifier: 
   Title: Phoenix Invoc-Weapon
-  Description: Inert 1 | Deal 3 DMG | When ~ dies, Invoc it
+  Description: Inert 1 | Deal 4 DMG | When ~ dies, Invoc it
   PermanentImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
   SpriteImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
   Life: 4

@@ -54,6 +54,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 338f1154eff197644a4da725d4827ece, type: 2}
   - {fileID: 11400000, guid: 1907970df4a1376408b52e7b98708164, type: 2}
   - {fileID: 11400000, guid: 1907970df4a1376408b52e7b98708164, type: 2}
+  - {fileID: 11400000, guid: 2f765d986ace16a42b86d7c165f0c8e8, type: 2}
   WeaponZone: {fileID: 0}
   ShieldZone: {fileID: 0}
   SupportZone: {fileID: 0}

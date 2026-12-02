@@ -1055,7 +1055,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -1
-  m_Sprite: {fileID: 21300000, guid: 3e638cdf633b96841924f0d08c30e044, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7efcc0fcfd94fd941ab3059ef2b62513, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1079,6 +1079,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: _UnTrackAssembly::UniversalVisualEffects
   spriteRenderer: {fileID: 3588991809432581948}
+  UIImage: {fileID: 0}
+  uiMaterialTemplate: {fileID: 0}
 --- !u!1 &8802753582544276121
 GameObject:
   m_ObjectHideFlags: 0

@@ -60,7 +60,6 @@ MonoBehaviour:
   <IntentConstructs>k__BackingField:
   - rid: 7417296212487831629
   ConstructSequence:
-  - 
   - A
   LoopingSequence: 1
   sequenceIndex: 0

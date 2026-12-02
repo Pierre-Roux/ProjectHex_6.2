@@ -1675,47 +1675,45 @@ public class TargetSystem : Singleton<TargetSystem>
                     else if (hoveredObject.GetComponent<EnemySlotView>() != null)
                     {
                         EnemySlotView Permanent = hoveredObject.GetComponent<EnemySlotView>();
-                        var InertKeyword = Permanent.KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Inert);
-                        if (InertKeyword == null)
+                        if (!Permanent.IsCore)
                         {
-                            if (!Permanent.IsCore)
+                            Debug.Log("Hover");
+                            hoverCardView = CardViewCreator.Instance.CreateUICardView(null, mousePosition, Quaternion.identity, HoverCardParent, true, Permanent.PermanentData);
+                            // Gestion de la flèche
+                            if (Permanent.IntentAction != null)
                             {
-                                hoverCardView = CardViewCreator.Instance.CreateUICardView(null, mousePosition, Quaternion.identity, HoverCardParent, true, Permanent.PermanentData);
-                                // Gestion de la flèche
-                                if (Permanent.IntentAction != null)
+                                foreach (Effect effect in GetIntentLeafEffects(Permanent))
                                 {
-                                    foreach (Effect effect in GetIntentLeafEffects(Permanent))
+                                    if (effect.IsPassive) continue;
+
+                                    List<PermanentView> arrowPlayers = new();
+                                    List<EnemySlotView> arrowEnemies = new();
+
+                                    if (effect.DynamicTargeting)
                                     {
-                                        if (effect.IsPassive) continue;
+                                        if (effect.PreTargetPermanentView != null) arrowPlayers.AddRange(effect.PreTargetPermanentView);
+                                        if (effect.PreTargetEnemySlotView != null) arrowEnemies.AddRange(effect.PreTargetEnemySlotView);
+                                    }
+                                    else if (effect.EffectTargetModeInfo != null && effect.EffectTargetModeInfo.targetMode != TargetMode.Self)
+                                    {
+                                        (arrowPlayers, arrowEnemies) = GetTargets(effect.EffectTargetModeInfo, Permanent.IntentAction.Actionner, effect);
+                                    }
 
-                                        List<PermanentView> arrowPlayers = new();
-                                        List<EnemySlotView> arrowEnemies = new();
+                                    foreach (PermanentView permanentView in arrowPlayers)
+                                    {
+                                        if (permanentView == null) continue; // détruit
+                                        CurrentArrows.Add(CreateTargetArrow(Permanent.gameObject, permanentView.gameObject));
+                                    }
 
-                                        if (effect.DynamicTargeting)
-                                        {
-                                            if (effect.PreTargetPermanentView != null) arrowPlayers.AddRange(effect.PreTargetPermanentView);
-                                            if (effect.PreTargetEnemySlotView != null) arrowEnemies.AddRange(effect.PreTargetEnemySlotView);
-                                        }
-                                        else if (effect.EffectTargetModeInfo != null && effect.EffectTargetModeInfo.targetMode != TargetMode.Self)
-                                        {
-                                            (arrowPlayers, arrowEnemies) = GetTargets(effect.EffectTargetModeInfo, Permanent.IntentAction.Actionner, effect);
-                                        }
-
-                                        foreach (PermanentView permanentView in arrowPlayers)
-                                        {
-                                            if (permanentView == null) continue; // détruit
-                                            CurrentArrows.Add(CreateTargetArrow(Permanent.gameObject, permanentView.gameObject));
-                                        }
-
-                                        foreach (EnemySlotView enemySlotView in arrowEnemies)
-                                        {
-                                            if (enemySlotView == null) continue; // détruit
-                                            CurrentArrows.Add(CreateTargetArrow(Permanent.gameObject, enemySlotView.gameObject));
-                                        }
+                                    foreach (EnemySlotView enemySlotView in arrowEnemies)
+                                    {
+                                        if (enemySlotView == null) continue; // détruit
+                                        CurrentArrows.Add(CreateTargetArrow(Permanent.gameObject, enemySlotView.gameObject));
                                     }
                                 }
-                            }                            
-                        }
+                            }
+                        }                            
+                        
                     }
                     
                     hoverTriggered = true;

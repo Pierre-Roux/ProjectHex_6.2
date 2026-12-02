@@ -10,25 +10,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7673c6f485dfa54c802241195118466, type: 3}
-  m_Name: Ward Cost More
+  m_Name: Ping Ward
   m_EditorClassIdentifier: 
-  Title: Spells Cost More
-  Description: Spells cost 1 more mana
-  PermanentImage: {fileID: 21300000, guid: 88d9081bc9478c145aff347c037381cb, type: 3}
-  SpriteImage: {fileID: 21300000, guid: 88d9081bc9478c145aff347c037381cb, type: 3}
-  Life: 4
+  Title: Ping Ward
+  Description: 'Ward: Core | On Death Deal 1 DMG to Core'
+  PermanentImage: {fileID: 21300000, guid: 5608e7b1611ec334280ccbaca9cfc61a, type: 3}
+  SpriteImage: {fileID: 21300000, guid: 5608e7b1611ec334280ccbaca9cfc61a, type: 3}
+  Life: 1
   Power: 0
   Armor: 0
-  NbRiposte: 0
+  NbRiposte: 1
   IsCore: 0
   KeyWords:
-  - rid: 4855037132895683281
+  - rid: 3047188320285622364
+  - rid: 1132276668488482897
+  <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
-  - rid: 7417296034411577419
+  - rid: 3047188320285622363
+  - rid: 1132276668488482898
   RDMSequence: 0
   <IntentSequence>k__BackingField:
   - A
-  LoopingSequence: 1
+  LoopingSequence: 0
   SummonEPermanentSound:
     Guid:
       Data1: 0
@@ -160,19 +163,19 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 4855037132895683281
+    - rid: 1132276668488482897
       type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
       data:
-        keyWordType: 18
+        keyWordType: 7
         keyWordValue: 0
-    - rid: 7417296034411577419
-      type: {class: AlterCostEffect, ns: , asm: _UnTrackAssembly}
+    - rid: 1132276668488482898
+      type: {class: DealDamageEffect, ns: , asm: _UnTrackAssembly}
       data:
         ActivateToolTip: 1
         Priority: 0
         actionnerType: 1
         EventInfos:
-        - Events: 0
+        - Events: 5
           TestType: 0
           Owner: 0
           BasicParam: 0
@@ -220,9 +223,9 @@ MonoBehaviour:
         PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
-        EffectID: ffb357bb-0d88-4390-b1fe-a6963f2ce47b
-        CanBeDisable: 1
-        alterAmount: 1
+        EffectID: 3bd263ac-7169-4467-ba7e-911927af6138
+        powerBased: 0
+        damageAmount: 1
         multiplyAmount: 1
         DynamicAmountInfo:
           DynamicAmount: 0
@@ -237,12 +240,79 @@ MonoBehaviour:
           BasicParam: 0
           CardLocation: 0
           CurrentParam: 0
-        IncludeCardsInDeck: 1
         targetModeInfo:
-          targetMode: 3
-          PlayerOrEnemy: 3
-          keyWordType: 14
-        passive: 1
+          targetMode: 2
+          PlayerOrEnemy: 1
+          keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1
         targetLimitations: []
+    - rid: 3047188320285622363
+      type: {class: ShieldEffect, ns: , asm: _UnTrackAssembly}
+      data:
+        ActivateToolTip: 1
+        Priority: 0
+        actionnerType: 1
+        EventInfos:
+        - Events: 0
+          TestType: 0
+          Owner: 0
+          BasicParam: 0
+        TypeOfCounter:
+          CounterType: 0
+          TestType: 0
+          Owner: 0
+          SinceLoad: 0
+          Intern: 0
+        CounterValue: 0
+        ModuloValue: 0
+        HollowEffect: 0
+        PayXEffect: 0
+        MultiHit: 0
+        SFX:
+          Guid:
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
+        ActivateNumber: 1
+        ORChoice: 0
+        Intent_Title: 
+        number: A
+        DynamicTargeting: 0
+        PriorityList: []
+        Duration: 0
+        DurationType:
+          Events: 0
+          TestType: 0
+          Owner: 0
+          BasicParam: 0
+        TriggerOnDurationEnd: 0
+        CancelOnDeath: 1
+        DynamicConditionInfos: []
+        LinkedEffect:
+          rid: -2
+        Actionner: {fileID: 0}
+        TargetForLinked_Player: []
+        TargetForLinked_Enemy: []
+        PayXValue: 0
+        ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
+        BypassEntryCondition: 0
+        Disabled: 0
+        EffectID: 542cc247-cb9d-4fed-a286-5bb4aec3fe27
+        CanBeDisable: 1
+        targetModeInfo:
+          targetMode: 2
+          PlayerOrEnemy: 2
+          keyWordType: 0
+        TargetUpTo: 1
+        targetNumber: 1
+        targetLimitations: []
+    - rid: 3047188320285622364
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 16
+        keyWordValue: 0

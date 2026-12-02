@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Death Ping Support
   m_EditorClassIdentifier: 
   Title: Death Ping Support
-  Description: Whenever an Enemy Object dies, deal 1 DMG
+  Description: Whenever an Enemy Object dies, deal 1 DMG to Player Core
   PermanentImage: {fileID: 21300000, guid: 88d9081bc9478c145aff347c037381cb, type: 3}
   SpriteImage: {fileID: 21300000, guid: 88d9081bc9478c145aff347c037381cb, type: 3}
-  Life: 6
+  Life: 5
   Power: 0
   Armor: 0
   NbRiposte: 0
@@ -24,6 +24,7 @@ MonoBehaviour:
   KeyWords:
   - rid: 3047188320285622364
   - rid: 7417296053948383311
+  <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
   - rid: 46883613396172959
   RDMSequence: 0
@@ -240,7 +241,7 @@ MonoBehaviour:
           CardLocation: 0
           CurrentParam: 0
         targetModeInfo:
-          targetMode: 4
+          targetMode: 2
           PlayerOrEnemy: 1
           keyWordType: 0
         TargetUpTo: 1

@@ -6,8 +6,8 @@ public enum KeyWordType
     Collateral,
     Decay,
     Range,
+    Retain,
     
-    _Mechanickeyword2,
     _Mechanickeyword3,
 
     //type
@@ -32,8 +32,7 @@ public enum KeyWordType
     Ersatz,
     Engram,
     Inert,
-
-    _Attribute2,
+    Warded,
 
     // General
     UnShieldable,

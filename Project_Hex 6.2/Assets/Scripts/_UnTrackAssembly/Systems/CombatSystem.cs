@@ -5,6 +5,7 @@ using DG.Tweening;
 using System.Linq;
 using FMODUnity;
 using System;
+using TMPro;
 
 public class CombatSystem : Singleton<CombatSystem>
 {
@@ -26,6 +27,8 @@ public class CombatSystem : Singleton<CombatSystem>
     [SerializeField] public GameObject HidePanelDefeatBtn;
     [SerializeField] public GameObject EndGameVictoryPanel;
     [SerializeField] public GameObject HidePanelVictoryBtn;
+
+    [SerializeField] public TMP_Text TurnCounter;
 
     [SerializeField] public PowerGridUI PowerGridUI;
 
@@ -138,6 +141,8 @@ public class CombatSystem : Singleton<CombatSystem>
         CoreView.MaxLife = dataBase.MaxCoreLife;
         CoreView.currentLife = dataBase.CoreLife;
         CoreView.UpdateLifeText();
+
+        TurnCounter.text = "Turn 1";
 
         if (dataBase.CurrentStage.Tier <= 1)
         {
@@ -574,6 +579,11 @@ public class CombatSystem : Singleton<CombatSystem>
         EventInfo eventInfo = new EventInfo(Events.StartTurn, Enemy_Player_ENUM.Player, KeyWordType.NULL);
         TriggerEventGA triggerEventGA = new(eventInfo, null, null, null, null);
         ActionSystem.Instance.AddReaction(triggerEventGA);
+
+        foreach (PermanentView perma in Player_Permanents)
+        {
+            perma.UpdateHasActivateVisual();
+        }
     }
 
     private void EndPlayerTurnPostReaction(EndPlayerTurnGA endPlayerTurnGA)
@@ -586,6 +596,18 @@ public class CombatSystem : Singleton<CombatSystem>
         ActionSystem.Instance.AddReaction(globalResetActivationGA);
         EnemyTurnGA enemyTurnGA = new();
         ActionSystem.Instance.AddReaction(enemyTurnGA);
+
+        foreach (Card card in CardSystem.Instance.hand)
+        {
+            if (card.RefCardView != null)
+            {
+                card.RefCardView.UpdateHandAuraVisual(true);
+            }
+        }
+        foreach (PermanentView perma in Player_Permanents)
+        {
+            perma.UpdateHasActivateVisual(true);
+        }
     }
 
     private void EndEnemyTurnPostReaction(EndEnemyTurnGA endEnemyTurnGA)
@@ -629,6 +651,8 @@ public class CombatSystem : Singleton<CombatSystem>
         }
         EnemySystem.Instance.EnemyTurnInProgress = false;
         EnemySystem.Instance.RemapTarget(false);
+
+        TurnCounter.text = "Turn " + (CurrentTurn+1).ToString();
     }
 }
  

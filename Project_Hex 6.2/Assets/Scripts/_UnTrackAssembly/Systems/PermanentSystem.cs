@@ -72,6 +72,8 @@ public class PermanentSystem : Singleton<PermanentSystem>
             //CombatSystem.Instance.RemoveCopyGroup(CopyTokenType.Permanent, Enemy_Player_ENUM.Player, varGroup);
         }
 
+        int cost = cardView.CurrentCost;
+
         yield return cardSystem.DestroyCard(cardView);
 
         EventInfo eventInfo;
@@ -82,7 +84,7 @@ public class PermanentSystem : Singleton<PermanentSystem>
             ActionSystem.Instance.AddReaction(triggerEventGA);
         }
 
-        SpendManaGA spendManaGA = new(summonGA.cardToInvoke.cost + summonGA.cardToInvoke.BonusCost);
+        SpendManaGA spendManaGA = new(cost);
         ActionSystem.Instance.AddReaction(spendManaGA);
 
         eventInfo = new EventInfo(Events.WhenPlayType, Enemy_Player_ENUM.Player, KeyWordType.PermaCard);

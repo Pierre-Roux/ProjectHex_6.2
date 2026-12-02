@@ -5,7 +5,6 @@ using UnityEngine;
 public class SummonGA : GameAction
 {
     public Card cardToInvoke;
-
     public SummonGA(Card card)
     {
         cardToInvoke = card;

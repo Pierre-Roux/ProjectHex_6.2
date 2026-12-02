@@ -69,6 +69,8 @@ public class PermanentViewCreator : Singleton<PermanentViewCreator>
             EnemySystem.Instance.RemapTarget(true,false,PermanentView);
         }      
         
+        PermanentView.UpdateHasActivateVisual();
+
         return PermanentView;
     }
 }

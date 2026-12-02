@@ -25,6 +25,7 @@ MonoBehaviour:
   - rid: 4855037132895683281
   - rid: 7417296053948383309
   - rid: 1132276486417154125
+  <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
   - rid: 1132276486417154128
   - rid: 3047188320285622479
@@ -205,9 +206,9 @@ MonoBehaviour:
         PriorityList: []
         Duration: 1
         DurationType:
-          Events: 0
+          Events: 35
           TestType: 0
-          Owner: 0
+          Owner: 2
           BasicParam: 0
         TriggerOnDurationEnd: 1
         CancelOnDeath: 1

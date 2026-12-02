@@ -19,9 +19,11 @@ MonoBehaviour:
   Life: 5
   Power: 0
   Armor: 0
+  NbRiposte: 1
   IsCore: 0
   KeyWords:
   - rid: 3047188320285622364
+  <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
   - rid: 3047188320285622363
   - rid: 46883613396172959

@@ -807,6 +807,7 @@ MonoBehaviour:
   IsUI: 0
   hoverScale: 1.8
   HoverScaleAnimationSpeed: 0.2
+  CardUniVisualEffect: {fileID: 309182461818147558}
   cost: {fileID: 4090457548789334325}
   Title: {fileID: 8185282891365559721}
   Description: {fileID: 2917328945012194619}
@@ -841,8 +842,10 @@ MonoBehaviour:
       Data4: -1360623957
     Path: event:/UI/Unselection
   IsReward: 0
+  IsRemoveReward: 0
   IsShopCard: 0
   IsInfoCard: 0
+  IsDeckViewCard: 0
   RewardTaken: 0
   shopSlot: {fileID: 0}
   isDragging: 0
@@ -857,6 +860,7 @@ MonoBehaviour:
   CurrentPower: 0
   CurrentLife: 0
   slotView: {fileID: 0}
+  GhostView: {fileID: 0}
 --- !u!210 &8913936644941493630
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -867,7 +871,7 @@ SortingGroup:
   m_Enabled: 1
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_SortAtRoot: 0
 --- !u!65 &4067262638672651143
 BoxCollider:
@@ -981,6 +985,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1575151984432032392}
   - component: {fileID: 3588991809432581948}
+  - component: {fileID: 309182461818147558}
   m_Layer: 0
   m_Name: CardBackground
   m_TagString: Untagged
@@ -1028,7 +1033,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d8616bcd7a593524eb526580cef00311, type: 2}
+  - {fileID: 2100000, guid: 97fde39ad6db19546af82b31f8055202, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1061,6 +1066,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &309182461818147558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7946479678341944231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc223e9dcece7984d819630d04dc53e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: _UnTrackAssembly::UniversalVisualEffects
+  spriteRenderer: {fileID: 3588991809432581948}
 --- !u!1 &8802753582544276121
 GameObject:
   m_ObjectHideFlags: 0
@@ -1476,7 +1494,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d8616bcd7a593524eb526580cef00311, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

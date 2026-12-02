@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: _UnTrackAssembly::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: REDUCE THAT
-  <Description>k__BackingField: reduce all card cost by 1
+  <Description>k__BackingField: up all card cost by 1
   <Rarity>k__BackingField: 0
   <cost>k__BackingField: 1
   <GridCost>k__BackingField: 0
@@ -22,9 +22,11 @@ MonoBehaviour:
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: 6e62f4595d41c4a40b3f894d584f89a0, type: 3}
   <Money_Cost>k__BackingField: 20
   KeyWords: []
+  <Banish>k__BackingField: 0
   <Life>k__BackingField: 1
   <Power>k__BackingField: 0
   <Armor>k__BackingField: 1
+  <NbRiposte>k__BackingField: 1
   <Durability>k__BackingField: 1
   <MaxDurability>k__BackingField: 1
   <PermanentImage>k__BackingField: {fileID: 21300000, guid: 6e62f4595d41c4a40b3f894d584f89a0, type: 3}
@@ -282,7 +284,7 @@ MonoBehaviour:
         Disabled: 0
         EffectID: 7d0b55a0-1f9a-4796-b10e-b3d8505c57af
         CanBeDisable: 1
-        alterAmount: -1
+        alterAmount: 1
         multiplyAmount: 1
         DynamicAmountInfo:
           DynamicAmount: 0

@@ -83,7 +83,13 @@ public class EnemySlotView : MonoBehaviour
     public void setup()
     {
         combatSystem = CombatSystem.Instance;
-        KeyWords = new List<KeyWord>(PermanentData.KeyWords);
+        KeyWords = PermanentData.KeyWords
+            .Select(k => new KeyWord
+            {
+                keyWordType = k.keyWordType,
+                keyWordValue = k.keyWordValue
+            })
+            .ToList();
         InternCounters.ClearAll();
         PossibleIntent = PermanentData.PossibleIntent;
 
@@ -132,15 +138,20 @@ public class EnemySlotView : MonoBehaviour
         UpdateInertVisual();
 
         // Gestion de l'affichage des textes
-        bool HasPower = false;
-        foreach (Effect effect in PossibleIntent)
+        bool HasPower = true;
+        var SupportKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support);
+        if (SupportKeyword != null)
+        {
+            HasPower = false;
+        }
+        /*foreach (Effect effect in PossibleIntent)
         {
             if (ContainsPowerBasedDamage(effect))
             {
                 HasPower = true;
                 break;
             }
-        }
+        }*/
         if (HasPower)
         {
             PowerText.gameObject.SetActive(true);
@@ -411,6 +422,7 @@ public class EnemySlotView : MonoBehaviour
             sequenceIndex++;
         }
 
+        var InertKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Inert);
         if (selectedEffect != null)
         {
             IntentAction = selectedEffect.Clone();
@@ -423,13 +435,27 @@ public class EnemySlotView : MonoBehaviour
                 {
                     Effect.Actionner = this.gameObject;
                 }
-                UpdateIntentLogo(selectedEffect); 
+                if (InertKeyword == null)
+                {
+                    UpdateIntentLogo(selectedEffect); 
+                }
+                else
+                {
+                    UpdateIntentLogo(null); 
+                }
             }
             else
             {
                 IntentAction.Actionner = this.gameObject;
-                UpdateIntentLogo(selectedEffect);                
-            }
+                if (InertKeyword == null)
+                {
+                    UpdateIntentLogo(selectedEffect);      
+                }          
+                else
+                {
+                    UpdateIntentLogo(null); 
+                }
+            }                
         }
     }
 
@@ -460,7 +486,11 @@ public class EnemySlotView : MonoBehaviour
 
     public void UpdateIntentLogo(Effect selectedEffect)
     {
-        if (selectedEffect == null) return;
+        if (selectedEffect == null)
+        {
+            IntentLogo.gameObject.SetActive(false);
+            return;
+        } 
 
         Sprite sprite = null;
         switch (selectedEffect)
@@ -741,7 +771,7 @@ public class EnemySlotView : MonoBehaviour
             ActionSystem.Instance.AddReaction(triggerEventGA);
         }
 
-        if (!IsDead && currentRiposte > 0 && this.KeyWords.Any(k => k.keyWordType == KeyWordType.Core) == false && this.KeyWords.Any(k => k.keyWordType == KeyWordType.Inert) == false)
+        if (!IsDead && currentRiposte > 0 && this.KeyWords.Any(k => k.keyWordType == KeyWordType.Inert) == false)
         {
             if (Pstriker != null && Pstriker.KeyWords.Any(k => k.keyWordType == KeyWordType.Range) == false && currentPower > 0)
             {

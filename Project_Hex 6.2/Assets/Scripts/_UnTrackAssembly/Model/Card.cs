@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using FMODUnity;
 using UnityEngine;
 
@@ -78,7 +79,13 @@ public class Card
         combatSystem = CombatSystem.Instance;
         data = cardData;
         InternCounters.ClearAll();
-        KeyWords = new List<KeyWord>(data.KeyWords);
+        KeyWords = data.KeyWords
+            .Select(k => new KeyWord
+            {
+                keyWordType = k.keyWordType,
+                keyWordValue = k.keyWordValue
+            })
+            .ToList();
         Title = cardData.Title;
         Rarity = cardData.Rarity;
         InitCost = cost = cardData.cost;

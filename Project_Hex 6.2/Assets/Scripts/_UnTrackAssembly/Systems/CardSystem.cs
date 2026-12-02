@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using FMODUnity;
 using TMPro;
@@ -51,6 +52,7 @@ public class CardSystem : Singleton<CardSystem>
         ActionSystem.AttachPerformer<DiscardOnceGA>(DiscardOncePerformer);
         ActionSystem.AttachPerformer<PlayCardGA>(PlayCardPerformer);
         ActionSystem.AttachPerformer<DeckShuffleGA>(DeckShuffleGA);
+        ActionSystem.SubscribeReaction<DrawCardsGA>(UpdateHandAuraVisual, ReactionTiming.POST);
         ActionSystem.SubscribeReaction<EndPlayerTurnGA>(EndPlayerTurnPreReaction, ReactionTiming.PRE);
         
 
@@ -64,6 +66,7 @@ public class CardSystem : Singleton<CardSystem>
         ActionSystem.DetachPerformer<DiscardOnceGA>();
         ActionSystem.DetachPerformer<PlayCardGA>();
         ActionSystem.DetachPerformer<DeckShuffleGA>();
+        ActionSystem.UnsubscribeReaction<DrawCardsGA>(UpdateHandAuraVisual, ReactionTiming.POST);
         ActionSystem.UnsubscribeReaction<EndPlayerTurnGA>(EndPlayerTurnPreReaction, ReactionTiming.PRE);
 
     }
@@ -72,9 +75,6 @@ public class CardSystem : Singleton<CardSystem>
     {
         DOTween.Init();
         DOTween.SetTweensCapacity(200, 10);
-        /*var dummy = CardViewCreator.Instance.CreateCardView(new Card(new CardData()), new Vector3(-1000, -1000, 0), Quaternion.identity);
-        DOTween.Kill(dummy.gameObject);
-        Destroy(dummy.gameObject);*/
     }
 
     // DECK Setup
@@ -280,10 +280,26 @@ public class CardSystem : Singleton<CardSystem>
             yield break;
 
         CardView cv = discardOnceGA.RestCardView[0];
-        yield return DiscardCard(cv, discardOnceGA.CountAsDiscard);
 
-        handView.RemoveCard(cv.Card);
-        hand.Remove(cv.Card);
+        if (!discardOnceGA.CountAsDiscard)
+        {
+            // Test si la carte possède retain pour ne pas la défausser en fin de tour
+            if (cv.Card.KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Retain) == null)
+            {
+                yield return DiscardCard(cv, discardOnceGA.CountAsDiscard);
+
+                handView.RemoveCard(cv.Card);
+                hand.Remove(cv.Card);                 
+            }                
+        }
+        else
+        {
+            yield return DiscardCard(cv, discardOnceGA.CountAsDiscard);
+
+            handView.RemoveCard(cv.Card);
+            hand.Remove(cv.Card);              
+        }
+
         discardOnceGA.RestCardView.RemoveAt(0);
 
         if (discardOnceGA.RestCardView.Count > 0)
@@ -492,27 +508,27 @@ public class CardSystem : Singleton<CardSystem>
         triggerEventGA = new(eventInfo, null, null);
         ActionSystem.Instance.AddReaction(triggerEventGA);
 
-        if (!AudioManager.Instance.IsValid(playCardGA.Card.PlayCardSound))
+        if (!AudioManager.Instance.IsValid(playCardGA.CardView.Card.PlayCardSound))
         {
             RuntimeManager.PlayOneShot(AudioManager.Instance.PlayCardSound);
         }
         else
         {
-            RuntimeManager.PlayOneShot(playCardGA.Card.PlayCardSound);
+            RuntimeManager.PlayOneShot(playCardGA.CardView.Card.PlayCardSound);
         }
 
-        if (!AudioManager.Instance.IsValid(playCardGA.Card.PlaySpellSound))
+        if (!AudioManager.Instance.IsValid(playCardGA.CardView.Card.PlaySpellSound))
         {
             RuntimeManager.PlayOneShot(AudioManager.Instance.PlaySpellSound);
         }
         else
         {
-            RuntimeManager.PlayOneShot(playCardGA.Card.PlaySpellSound);
+            RuntimeManager.PlayOneShot(playCardGA.CardView.Card.PlaySpellSound);
         }
 
-        hand.Remove(playCardGA.Card);
-        CardView cardView = handView.RemoveCard(playCardGA.Card);
-        if (!playCardGA.Card.Banish)
+        hand.Remove(playCardGA.CardView.Card);
+        CardView cardView = handView.RemoveCard(playCardGA.CardView.Card);
+        if (!playCardGA.CardView.Card.Banish)
         {
             yield return DiscardCard(cardView, false);
         }
@@ -521,7 +537,7 @@ public class CardSystem : Singleton<CardSystem>
             yield return BanishCard(cardView, false);
         }
         
-        SpendManaGA spendManaGA = new(playCardGA.Card.cost + playCardGA.Card.BonusCost);
+        SpendManaGA spendManaGA = new(playCardGA.CardView.CurrentCost);
         ActionSystem.Instance.AddReaction(spendManaGA);
 
         List<CopyVarGroup> copyVarGroup = null;
@@ -538,7 +554,7 @@ public class CardSystem : Singleton<CardSystem>
                 }
                 else
                 {
-                    if (ConditionSystem.Instance.TestCondition(SubVarGroup.Conditions, playCardGA.Card, null, null, playCardGA.Card))
+                    if (ConditionSystem.Instance.TestCondition(SubVarGroup.Conditions, playCardGA.CardView.Card, null, null, playCardGA.CardView.Card))
                     {
                         nbCopie += SubVarGroup.value;
                         copyVarGroupUsed.Add(SubVarGroup);
@@ -549,7 +565,7 @@ public class CardSystem : Singleton<CardSystem>
         
         for (int i = 0; i < nbCopie; i++)
         {
-            GameEventSystem.Instance.ManageEffects(playCardGA.Card, null, null);
+            GameEventSystem.Instance.ManageEffects(playCardGA.CardView.Card, null, null);
         }
 
         foreach (CopyVarGroup varGroup in copyVarGroupUsed)
@@ -805,6 +821,16 @@ public class CardSystem : Singleton<CardSystem>
     
 
     // REACTIONS
+    private void UpdateHandAuraVisual(DrawCardsGA drawCardsGA)
+    {
+        foreach (Card card in hand)
+        {
+            if (card.RefCardView != null)
+            {
+                card.RefCardView.UpdateHandAuraVisual();
+            }
+        }        
+    }
 
     private void EndPlayerTurnPreReaction(EndPlayerTurnGA endPlayerTurnGA)
     {

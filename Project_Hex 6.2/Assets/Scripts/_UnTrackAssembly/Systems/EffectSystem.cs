@@ -562,8 +562,9 @@ public class EffectSystem : Singleton<EffectSystem>
         {
             if (alterPowerGA.playerTargets != null)
             {
-                foreach (var target in alterPowerGA.playerTargets)
+                foreach (PermanentView target in alterPowerGA.playerTargets)
                 {
+                    if (target.KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support) != null) continue;
                     if (!conditionSystem.TestCondition(alterPowerGA.SourceEffect.DynamicConditionInfos, null, null, null, null, null, null, true, null, target, null, alterPowerGA.Actionner)) continue;
                     if (alterPowerGA.DynamicAmountInfo.DynamicAmount == DynamicAmount.TargetParam)
                     {
@@ -577,8 +578,9 @@ public class EffectSystem : Singleton<EffectSystem>
 
             if (alterPowerGA.enemyTargets != null)
             {
-                foreach (var target in alterPowerGA.enemyTargets)
+                foreach (EnemySlotView target in alterPowerGA.enemyTargets)
                 {
+                    if (target.KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support) != null) continue;
                     if (!conditionSystem.TestCondition(alterPowerGA.SourceEffect.DynamicConditionInfos, null, null, null, null, null, null, true, null, null, target, alterPowerGA.Actionner)) continue;
                     if (alterPowerGA.DynamicAmountInfo.DynamicAmount == DynamicAmount.TargetParam)
                     {
@@ -592,8 +594,9 @@ public class EffectSystem : Singleton<EffectSystem>
 
             if (alterPowerGA.cardTargets != null)
             {
-                foreach (var target in alterPowerGA.cardTargets)
+                foreach (Card target in alterPowerGA.cardTargets)
                 {
+                    if (target.KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support) != null) continue;
                     if (!conditionSystem.TestCondition(alterPowerGA.SourceEffect.DynamicConditionInfos, null, null, null, null, null, null, true, target, null, null, alterPowerGA.Actionner)) continue;
                     if (alterPowerGA.DynamicAmountInfo.DynamicAmount == DynamicAmount.TargetParam)
                     {
@@ -664,6 +667,8 @@ public class EffectSystem : Singleton<EffectSystem>
                         AlterAmount = TargetSystem.Instance.GetDynamicAmount(alterStaminaGA.DynamicAmountInfo, null, null, target);
                     }
                     target.TakeAlterStamina(AlterAmount * alterStaminaGA.multiplyAmount);
+                    target.RefCardView.UpdateHollowVisual();
+                    
                     yield return new WaitForSeconds(AnimDelay);
                 }                
             }
@@ -963,6 +968,8 @@ public class EffectSystem : Singleton<EffectSystem>
                     target.KeyWords.Add(keyWord);
 
                     target.UpdateInertVisual();
+                    target.UpdateIntentLogo(null);
+                    target.UpdateLockLogo(false);
 
                     Tween tween = target.WrapperGM.transform.DOPunchScale(Vector3.one * 0.2f, 0.5f, 10, 1f);
                     yield return tween.WaitForCompletion();
@@ -1014,6 +1021,8 @@ public class EffectSystem : Singleton<EffectSystem>
                     target.KeyWords.RemoveAll(k => k.keyWordType == KeyWordType.Inert);
 
                     target.UpdateInertVisual();
+                    target.UpdateIntentLogo(target.IntentAction);
+                    target.UpdateLockLogo(target.TargetLocked);
 
                     Tween tween = target.WrapperGM.transform.DOPunchScale(Vector3.one * 0.2f, 0.5f, 10, 1f);
                     yield return tween.WaitForCompletion();
@@ -1110,6 +1119,13 @@ public class EffectSystem : Singleton<EffectSystem>
             }
         }
 
+        // permanent mort et plus de place : on invoque après quand son slot est libéré
+        if (ShouldDeferUntilSlotFree(invocGA))
+        {
+            StartCoroutine(PerformWhenIdle(CreateDeferredCopy(invocGA, InvocAmount)));
+            yield break;
+        }
+
         if (invocGA.CardsToInvoc != null)
         {
             if (invocGA.CardsToInvoc.Count != 0)
@@ -1159,6 +1175,31 @@ public class EffectSystem : Singleton<EffectSystem>
         }
 
         yield return null;
+    }
+
+    private static bool ShouldDeferUntilSlotFree(InvocGA invocGA)
+    {
+        if (invocGA.Actionner == null) return false;
+
+        PermanentView permanent = invocGA.Actionner.GetComponent<PermanentView>();
+        if (permanent != null)
+            return permanent.IsDead && SlotSystem.Instance.GetFreeSlot(Enemy_Player_ENUM.Player) == null;
+
+        EnemySlotView enemy = invocGA.Actionner.GetComponent<EnemySlotView>();
+        return enemy != null && enemy.IsDead && SlotSystem.Instance.GetFreeSlot(Enemy_Player_ENUM.Enemy) == null;
+    }
+
+    private static InvocGA CreateDeferredCopy(InvocGA source, int resolvedAmount)
+    {
+        CounterTypeInfo counterTypeInfo = new();
+        DynamicAmountInfo noDynamicAmount = new(DynamicAmount.NULL, Enemy_Player_ENUM.NULL, KeyWordType.NULL, counterTypeInfo, BasicParam.NULL, false, CardLocation.NULL);
+
+        InvocGA copy = new(resolvedAmount, source.multiplyAmount, noDynamicAmount, source.CardsToInvoc, source.EnemyToInvoc);
+        copy.SourceEffect = source.SourceEffect;
+        copy.CardActionner = source.CardActionner;
+        copy.ActivateToolTip = source.ActivateToolTip;
+        copy.SFX = source.SFX;
+        return copy;
     }
 
     private IEnumerator SacPerformer(SacGA sacGA)
@@ -1358,6 +1399,11 @@ public class EffectSystem : Singleton<EffectSystem>
         if (letChoiceGA.OnSelectMode && EffectToManage.ActivateLeft != 999 && EffectToManage.ActivateLeft > 0)
         {
             EffectToManage.ActivateLeft--;
+            //Update affichage du shader HasActivate
+            if (permanentView != null)
+            {
+                permanentView.UpdateHasActivateVisual();
+            }
         }
 
         if (letChoiceGA.OnSelectMode)
@@ -1413,4 +1459,13 @@ public class EffectSystem : Singleton<EffectSystem>
             }
         }
     } 
+
+    private IEnumerator PerformWhenIdle(GameAction gameAction)
+    {
+        yield return null;
+        while (ActionSystem.Instance.IsPerforming)
+            yield return null;
+
+        ActionSystem.Instance.Perform(gameAction);
+    }
 }

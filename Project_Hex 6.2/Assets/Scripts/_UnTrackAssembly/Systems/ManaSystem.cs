@@ -40,6 +40,7 @@ public class ManaSystem : Singleton<ManaSystem>
         }
         currentMana += gainManaGA.GainAmount;
         UpdateManaText();
+        UpdateHandAuraVisual();
         yield return null;
     }
 
@@ -48,6 +49,7 @@ public class ManaSystem : Singleton<ManaSystem>
         currentMana -= spendManaGA.Amount;
         Mana_Spent_Count += spendManaGA.Amount;
         UpdateManaText();
+        UpdateHandAuraVisual();
         yield return null;
     }
 
@@ -56,6 +58,7 @@ public class ManaSystem : Singleton<ManaSystem>
         currentMana = MAX_MANA;
         Mana_Spent_Count = 0;
         UpdateManaText();
+        UpdateHandAuraVisual();
         yield return null;
     }
 
@@ -81,5 +84,16 @@ public class ManaSystem : Singleton<ManaSystem>
         currentMana -= Amount;
         Mana_Spent_Count -= Amount;
         UpdateManaText();
+    }
+
+    public void UpdateHandAuraVisual()
+    {
+        foreach (Card card in CardSystem.Instance.hand)
+        {
+            if (card.RefCardView != null)
+            {
+                card.RefCardView.UpdateHandAuraVisual();
+            }
+        }
     }
 }

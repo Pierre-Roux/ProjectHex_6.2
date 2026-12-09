@@ -14,12 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardPool
   PoolName: 
   CardDataList:
-  - {fileID: 11400000, guid: 21e7a7ab792dc8849acefb7ca337d6ab, type: 2}
+  - {fileID: 11400000, guid: 412bcf7f3fd43e1478fdd4c1392ede15, type: 2}
   - {fileID: 11400000, guid: a8f00c84be9e23d479b25e1299ad1ab2, type: 2}
-  - {fileID: 11400000, guid: a2429e58f7b5b8b44ad7ec156c0efafe, type: 2}
   - {fileID: 11400000, guid: a9b1e36c4687fd0419cb1236ee01d1a1, type: 2}
   - {fileID: 11400000, guid: a3acb0eaa36acd04bbe868ce51a902de, type: 2}
-  - {fileID: 11400000, guid: d70950d3e9a60a34aa4a7893bb49c62e, type: 2}
-  - {fileID: 11400000, guid: 607dc63e9acb06f419e5fd49ea3dff69, type: 2}
-  - {fileID: 11400000, guid: f4af776eb28e28343b68f05a92274157, type: 2}
   - {fileID: 11400000, guid: 1a9fa10267cd94148b51616b2ca8bf3e, type: 2}
+  - {fileID: 11400000, guid: 17d4b1f1f6e523947973a600692ad2b9, type: 2}
+  - {fileID: 11400000, guid: 7d18d1fb90e3aff48bf573174194e7ef, type: 2}
+  - {fileID: 11400000, guid: 21e7a7ab792dc8849acefb7ca337d6ab, type: 2}
+  - {fileID: 11400000, guid: ddab836bd96f6444f9ac498106d3cce7, type: 2}
+  - {fileID: 11400000, guid: a2429e58f7b5b8b44ad7ec156c0efafe, type: 2}
+  - {fileID: 11400000, guid: ce13c93ab9f65544c82497e84cb2d64b, type: 2}
+  - {fileID: 11400000, guid: 5e2c47848d011f449a63694302b63f3c, type: 2}
+  - {fileID: 11400000, guid: 4496555ddeab9ef4488a65b57f1dfbdc, type: 2}
+  - {fileID: 11400000, guid: 607dc63e9acb06f419e5fd49ea3dff69, type: 2}
+  - {fileID: 11400000, guid: 3f4c9ccdc49ee274493a7f82e8e13671, type: 2}
+  - {fileID: 11400000, guid: b5ff08c72542fec45bfb0e9d807c08e2, type: 2}
+  - {fileID: 11400000, guid: aaacc57bf0186ce47a494f285ec0dd7e, type: 2}
+  - {fileID: 11400000, guid: 506202706f6fd51429f7917c2119a78d, type: 2}
+  - {fileID: 11400000, guid: d5f5098091c20544db1591724e4280ed, type: 2}
+  - {fileID: 11400000, guid: f4af776eb28e28343b68f05a92274157, type: 2}
+  - {fileID: 11400000, guid: a9b9bd46d0374644e9195268d2adcc86, type: 2}

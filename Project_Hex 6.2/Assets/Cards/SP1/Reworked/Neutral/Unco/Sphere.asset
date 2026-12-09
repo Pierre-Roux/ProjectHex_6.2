@@ -23,6 +23,7 @@ MonoBehaviour:
   <Money_Cost>k__BackingField: 20
   KeyWords:
   - rid: 8634821267124912344
+  - rid: 8634821267124912351
   <Banish>k__BackingField: 0
   <Life>k__BackingField: 2
   <Power>k__BackingField: 0
@@ -354,7 +355,8 @@ MonoBehaviour:
           keyWordType: 0
         TargetUpTo: 0
         targetNumber: 1
-        targetLimitations: []
+        targetLimitations:
+        - rid: 8634821267124912350
     - rid: 8634821267124912349
       type: {class: DealDamageEffect, ns: , asm: _UnTrackAssembly}
       data:
@@ -434,3 +436,17 @@ MonoBehaviour:
         TargetUpTo: 1
         targetNumber: 1
         targetLimitations: []
+    - rid: 8634821267124912350
+      type: {class: TargetLimitationInfo, ns: , asm: Enums}
+      data:
+        targetLimitations: 1
+        Owner: 1
+        keyWordType: 0
+        Param: 0
+        ParamValue: -1
+        MandatoryLimitation: 0
+    - rid: 8634821267124912351
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 3
+        keyWordValue: 0

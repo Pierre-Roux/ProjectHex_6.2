@@ -21,14 +21,16 @@ MonoBehaviour:
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: c19246b2cd83c09409e2a3ca326c7582, type: 3}
   <Money_Cost>k__BackingField: 20
-  KeyWords: []
+  KeyWords:
+  - rid: 8634821267124912294
+  <Banish>k__BackingField: 0
   <Life>k__BackingField: 0
   <Power>k__BackingField: 0
   <Armor>k__BackingField: 0
+  <NbRiposte>k__BackingField: 1
   <Durability>k__BackingField: 0
   <MaxDurability>k__BackingField: 1
   <PermanentImage>k__BackingField: {fileID: 0}
-  <permanentArea>k__BackingField: 0
   <IsSpell>k__BackingField: 1
   <Effects>k__BackingField:
   - rid: 3878124350565777521
@@ -259,6 +261,8 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: 
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
         DurationType:
           Events: 0
@@ -275,13 +279,14 @@ MonoBehaviour:
         TargetForLinked_Enemy: []
         PayXValue: 0
         ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
         EffectID: 
         targetModeInfo:
           targetMode: 0
           PlayerOrEnemy: 0
-          permanentArea: 0
           keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1
@@ -320,6 +325,8 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: 
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 1
         DurationType:
           Events: 35
@@ -336,13 +343,14 @@ MonoBehaviour:
         TargetForLinked_Enemy: []
         PayXValue: 0
         ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
         EffectID: 
         targetModeInfo:
           targetMode: 9
           PlayerOrEnemy: 0
-          permanentArea: 0
           keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1
@@ -356,3 +364,8 @@ MonoBehaviour:
         Param: 0
         ParamValue: -1
         MandatoryLimitation: 1
+    - rid: 8634821267124912294
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 14
+        keyWordValue: 0

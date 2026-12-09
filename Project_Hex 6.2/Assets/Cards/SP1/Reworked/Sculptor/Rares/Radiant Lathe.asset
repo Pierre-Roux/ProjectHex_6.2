@@ -13,25 +13,29 @@ MonoBehaviour:
   m_Name: Radiant Lathe
   m_EditorClassIdentifier: _UnTrackAssembly::CardData
   <ID_Code>k__BackingField: 
-  <Title>k__BackingField: 
-  <Description>k__BackingField: 
-  <Rarity>k__BackingField: 0
-  <cost>k__BackingField: 0
+  <Title>k__BackingField: Radiant Lathe
+  <Description>k__BackingField: 'When EtB: Ward up to two Objects you control | Riposte
+    2'
+  <Rarity>k__BackingField: 2
+  <cost>k__BackingField: 2
   <GridCost>k__BackingField: 0
   <PayX>k__BackingField: 0
-  <SpriteImage>k__BackingField: {fileID: 0}
+  <SpriteImage>k__BackingField: {fileID: 21300000, guid: 409d24fc0898ed64497bb3ef366576e0, type: 3}
   <Money_Cost>k__BackingField: 20
-  KeyWords: []
+  KeyWords:
+  - rid: 8634821267124912335
+  - rid: 8634821267124912336
   <Banish>k__BackingField: 0
-  <Life>k__BackingField: 0
-  <Power>k__BackingField: 0
+  <Life>k__BackingField: 8
+  <Power>k__BackingField: 2
   <Armor>k__BackingField: 0
-  <NbRiposte>k__BackingField: 1
-  <Durability>k__BackingField: 0
-  <MaxDurability>k__BackingField: 1
-  <PermanentImage>k__BackingField: {fileID: 0}
+  <NbRiposte>k__BackingField: 2
+  <Durability>k__BackingField: 2
+  <MaxDurability>k__BackingField: 2
+  <PermanentImage>k__BackingField: {fileID: 21300000, guid: 409d24fc0898ed64497bb3ef366576e0, type: 3}
   <IsSpell>k__BackingField: 0
-  <Effects>k__BackingField: []
+  <Effects>k__BackingField:
+  - rid: 8634821267124912337
   PlayCardSound:
     Guid:
       Data1: 0
@@ -223,4 +227,80 @@ MonoBehaviour:
     Path: 
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 8634821267124912335
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 19
+        keyWordValue: 0
+    - rid: 8634821267124912336
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 16
+        keyWordValue: 0
+    - rid: 8634821267124912337
+      type: {class: ShieldEffect, ns: , asm: _UnTrackAssembly}
+      data:
+        ActivateToolTip: 1
+        Priority: 0
+        actionnerType: 0
+        EventInfos:
+        - Events: 0
+          TestType: 0
+          Owner: 0
+          BasicParam: 0
+        TypeOfCounter:
+          CounterType: 0
+          TestType: 0
+          Owner: 0
+          SinceLoad: 0
+          Intern: 0
+        CounterValue: 0
+        ModuloValue: 0
+        HollowEffect: 0
+        PayXEffect: 0
+        MultiHit: 0
+        SFX:
+          Guid:
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
+        ActivateNumber: 1
+        ORChoice: 0
+        Intent_Title: 
+        number: 
+        DynamicTargeting: 0
+        PriorityList: []
+        Duration: 0
+        DurationType:
+          Events: 0
+          TestType: 0
+          Owner: 0
+          BasicParam: 0
+        TriggerOnDurationEnd: 0
+        CancelOnDeath: 1
+        DynamicConditionInfos: []
+        LinkedEffect:
+          rid: -2
+        Actionner: {fileID: 0}
+        TargetForLinked_Player: []
+        TargetForLinked_Enemy: []
+        PayXValue: 0
+        ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
+        BypassEntryCondition: 0
+        Disabled: 0
+        EffectID: ddf444f4-57dc-447b-88b5-d32704f81bb8
+        CanBeDisable: 1
+        targetModeInfo:
+          targetMode: 0
+          PlayerOrEnemy: 1
+          keyWordType: 0
+        TargetUpTo: 1
+        targetNumber: 2
+        targetLimitations: []

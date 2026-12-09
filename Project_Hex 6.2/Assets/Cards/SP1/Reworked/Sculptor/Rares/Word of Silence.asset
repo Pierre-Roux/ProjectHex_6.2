@@ -21,7 +21,8 @@ MonoBehaviour:
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: eeae6e620c49fd1449d6c8043182fa14, type: 3}
   <Money_Cost>k__BackingField: 20
-  KeyWords: []
+  KeyWords:
+  - rid: 8634821267124912295
   <Banish>k__BackingField: 0
   <Life>k__BackingField: 0
   <Power>k__BackingField: 0
@@ -363,3 +364,8 @@ MonoBehaviour:
         Param: 0
         ParamValue: -1
         MandatoryLimitation: 0
+    - rid: 8634821267124912295
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 14
+        keyWordValue: 0

@@ -12,26 +12,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d085891afe8800f40a7640c0f75f8972, type: 3}
   m_Name: Fragmentation
   m_EditorClassIdentifier: Assembly-CSharp::CardData
+  <ID_Code>k__BackingField: 
   <Title>k__BackingField: Fragmentation
-  <Description>k__BackingField: 'Whenever you Sac a Vessel: Deal 1 DMG | A: Sacrifice
-    Fragmentation: Invoke a [Splinter]'
+  <Description>k__BackingField: 'Whenever you Sac an Object: Deal 1 DMG | A: Sacrifice
+    Fragmentation: Invoke a Splinter'
   <Rarity>k__BackingField: 1
   <cost>k__BackingField: 2
   <GridCost>k__BackingField: 1
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: 7e612236957d81c4a8f4c03ea65cbfb4, type: 3}
   <Money_Cost>k__BackingField: 20
-  KeyWords: []
-  <life>k__BackingField: 3
+  KeyWords:
+  - rid: 8634821267124912338
+  - rid: 8634821267124912352
+  <Banish>k__BackingField: 0
+  <Life>k__BackingField: 3
+  <Power>k__BackingField: 0
+  <Armor>k__BackingField: 0
+  <NbRiposte>k__BackingField: 0
   <Durability>k__BackingField: 3
   <MaxDurability>k__BackingField: 3
   <PermanentImage>k__BackingField: {fileID: 21300000, guid: 7e612236957d81c4a8f4c03ea65cbfb4, type: 3}
-  <permanentArea>k__BackingField: 3
   <IsSpell>k__BackingField: 0
   <Effects>k__BackingField:
-  - rid: 7119592267123523721
-  - rid: 7119592267123523723
-  - rid: 7119592267123523724
+  - rid: 8634821267124912339
+  - rid: 8634821267124912341
   PlayCardSound:
     Guid:
       Data1: 0
@@ -102,6 +107,20 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  BeingDamageOnArmorSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  ArmorBreakSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   CollateralSound:
     Guid:
       Data1: 0
@@ -110,6 +129,13 @@ MonoBehaviour:
       Data4: 0
     Path: 
   BeingHealSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  BeingArmorSound:
     Guid:
       Data1: 0
       Data2: 0
@@ -205,14 +231,28 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 7119592267123523721
-      type: {class: DealDamageEffect, ns: , asm: Assembly-CSharp}
+    - rid: 8634821267124912338
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 18
+        keyWordValue: 0
+    - rid: 8634821267124912339
+      type: {class: DealDamageEffect, ns: , asm: _UnTrackAssembly}
       data:
         ActivateToolTip: 1
         Priority: 0
         actionnerType: 0
-        Events: 11000000
-        TypeOfCounter: 0
+        EventInfos:
+        - Events: 16
+          TestType: 0
+          Owner: 1
+          BasicParam: 0
+        TypeOfCounter:
+          CounterType: 0
+          TestType: 0
+          Owner: 0
+          SinceLoad: 0
+          Intern: 0
         CounterValue: 0
         ModuloValue: 0
         HollowEffect: 0
@@ -229,13 +269,17 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: 
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
-        DurationType: 0
+        DurationType:
+          Events: 0
+          TestType: 0
+          Owner: 0
+          BasicParam: 0
         TriggerOnDurationEnd: 0
         CancelOnDeath: 1
-        DynamicConditionInfos:
-        - rid: 7119592267123524000
-        - rid: 7119592402115363081
+        DynamicConditionInfos: []
         LinkedEffect:
           rid: -2
         Actionner: {fileID: 0}
@@ -243,29 +287,51 @@ MonoBehaviour:
         TargetForLinked_Enemy: []
         PayXValue: 0
         ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
-        EffectID: 9fd7b657-b6b1-4765-8e55-ec3bcff408f7
+        EffectID: edf133ce-cebe-4183-a405-ac1d811487ab
+        powerBased: 0
         damageAmount: 1
         multiplyAmount: 1
-        DynamicAmount: 0
+        DynamicAmountInfo:
+          DynamicAmount: 0
+          CounterType:
+            CounterType: 0
+            TestType: 0
+            Owner: 0
+            SinceLoad: 0
+            Intern: 0
+          TestType: 0
+          Enemy_Player: 0
+          BasicParam: 0
+          CardLocation: 0
+          CurrentParam: 0
         targetModeInfo:
           targetMode: 0
           PlayerOrEnemy: 0
-          permanentArea: 0
           keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1
-        Description: '@ConditionsDeal @Amount@Multiply damage@TargetDuration@TargetNumber@TargetActivate'
         targetLimitations: []
-    - rid: 7119592267123523723
-      type: {class: SacEffect, ns: , asm: Assembly-CSharp}
+    - rid: 8634821267124912341
+      type: {class: EffectGroup, ns: , asm: _UnTrackAssembly}
       data:
         ActivateToolTip: 1
         Priority: 0
         actionnerType: 0
-        Events: 09000000
-        TypeOfCounter: 0
+        EventInfos:
+        - Events: 4
+          TestType: 0
+          Owner: 0
+          BasicParam: 0
+        TypeOfCounter:
+          CounterType: 0
+          TestType: 0
+          Owner: 0
+          SinceLoad: 0
+          Intern: 0
         CounterValue: 0
         ModuloValue: 0
         HollowEffect: 0
@@ -282,8 +348,14 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: 
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
-        DurationType: 0
+        DurationType:
+          Events: 0
+          TestType: 0
+          Owner: 0
+          BasicParam: 0
         TriggerOnDurationEnd: 0
         CancelOnDeath: 1
         DynamicConditionInfos: []
@@ -294,25 +366,94 @@ MonoBehaviour:
         TargetForLinked_Enemy: []
         PayXValue: 0
         ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
-        EffectID: f22e7886-db78-4c23-bb4f-f834f3c8b50d
+        EffectID: 464b1273-ec81-4476-8f89-2606318fdcc2
+        EffectGroups:
+        - rid: 8634821267124912343
+        - rid: 8634821267124912342
+    - rid: 8634821267124912342
+      type: {class: SacEffect, ns: , asm: _UnTrackAssembly}
+      data:
+        ActivateToolTip: 1
+        Priority: 0
+        actionnerType: 0
+        EventInfos:
+        - Events: 0
+          TestType: 0
+          Owner: 0
+          BasicParam: 0
+        TypeOfCounter:
+          CounterType: 0
+          TestType: 0
+          Owner: 0
+          SinceLoad: 0
+          Intern: 0
+        CounterValue: 0
+        ModuloValue: 0
+        HollowEffect: 0
+        PayXEffect: 0
+        MultiHit: 0
+        SFX:
+          Guid:
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
+        ActivateNumber: 1
+        ORChoice: 0
+        Intent_Title: 
+        number: 
+        DynamicTargeting: 0
+        PriorityList: []
+        Duration: 0
+        DurationType:
+          Events: 0
+          TestType: 0
+          Owner: 0
+          BasicParam: 0
+        TriggerOnDurationEnd: 0
+        CancelOnDeath: 1
+        DynamicConditionInfos: []
+        LinkedEffect:
+          rid: -2
+        Actionner: {fileID: 0}
+        TargetForLinked_Player: []
+        TargetForLinked_Enemy: []
+        PayXValue: 0
+        ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
+        BypassEntryCondition: 0
+        Disabled: 0
+        EffectID: 7377f253-67f1-44d7-bb3d-17aa80df75f2
         targetModeInfo:
           targetMode: 1
           PlayerOrEnemy: 0
-          permanentArea: 0
           keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1
         targetLimitations: []
-    - rid: 7119592267123523724
-      type: {class: InvocEffect, ns: , asm: Assembly-CSharp}
+    - rid: 8634821267124912343
+      type: {class: InvocEffect, ns: , asm: _UnTrackAssembly}
       data:
         ActivateToolTip: 1
         Priority: 0
         actionnerType: 0
-        Events: 08000000
-        TypeOfCounter: 0
+        EventInfos:
+        - Events: 0
+          TestType: 0
+          Owner: 0
+          BasicParam: 0
+        TypeOfCounter:
+          CounterType: 0
+          TestType: 0
+          Owner: 0
+          SinceLoad: 0
+          Intern: 0
         CounterValue: 0
         ModuloValue: 0
         HollowEffect: 0
@@ -329,8 +470,14 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: 
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
-        DurationType: 0
+        DurationType:
+          Events: 0
+          TestType: 0
+          Owner: 0
+          BasicParam: 0
         TriggerOnDurationEnd: 0
         CancelOnDeath: 1
         DynamicConditionInfos: []
@@ -341,28 +488,31 @@ MonoBehaviour:
         TargetForLinked_Enemy: []
         PayXValue: 0
         ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
-        EffectID: d1e6d7be-f55f-4d08-b8a2-620d2ef3ece7
+        EffectID: 4b5e997e-1e91-4dfd-b4d6-5364cc0b35db
         amount: 1
         multiplyAmount: 1
-        DynamicAmount: 0
+        DynamicAmountInfo:
+          DynamicAmount: 0
+          CounterType:
+            CounterType: 0
+            TestType: 0
+            Owner: 0
+            SinceLoad: 0
+            Intern: 0
+          TestType: 0
+          Enemy_Player: 0
+          BasicParam: 0
+          CardLocation: 0
+          CurrentParam: 0
         CardsToInvoc:
         - {fileID: 11400000, guid: 10df42c71af818b42acca5302cdbb755, type: 2}
         EnemyToInvoc: []
-    - rid: 7119592267123524000
-      type: {class: DynamicConditionInfo, ns: , asm: Assembly-CSharp}
+    - rid: 8634821267124912352
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
       data:
-        DynamicCondition: 14
-        CounterType: 0
-        TestType: 0
-        TestValue: 0
-        TestDynamicAmount: 0
-    - rid: 7119592402115363081
-      type: {class: DynamicConditionInfo, ns: , asm: Assembly-CSharp}
-      data:
-        DynamicCondition: 16
-        CounterType: 0
-        TestType: 0
-        TestValue: 0
-        TestDynamicAmount: 0
+        keyWordType: 3
+        keyWordValue: 0

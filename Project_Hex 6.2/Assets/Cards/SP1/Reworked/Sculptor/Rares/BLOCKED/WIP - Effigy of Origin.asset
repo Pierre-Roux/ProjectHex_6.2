@@ -430,7 +430,7 @@ MonoBehaviour:
         DynamicConditionInfos:
         - rid: 8634821267124912227
         LinkedEffect:
-          rid: 8634821267124912223
+          rid: -2
         Actionner: {fileID: 0}
         TargetForLinked_Player: []
         TargetForLinked_Enemy: []
@@ -462,87 +462,6 @@ MonoBehaviour:
         targetModeInfo:
           targetMode: 3
           PlayerOrEnemy: 1
-          keyWordType: 0
-        TargetUpTo: 1
-        targetNumber: 1
-        targetLimitations: []
-    - rid: 8634821267124912223
-      type: {class: AlterPowerEffect, ns: , asm: _UnTrackAssembly}
-      data:
-        ActivateToolTip: 1
-        Priority: 0
-        actionnerType: 0
-        EventInfos:
-        - Events: 5
-          TestType: 0
-          Owner: 0
-          BasicParam: 0
-        TypeOfCounter:
-          CounterType: 0
-          TestType: 0
-          Owner: 0
-          SinceLoad: 0
-          Intern: 0
-        CounterValue: 0
-        ModuloValue: 0
-        HollowEffect: 0
-        PayXEffect: 0
-        MultiHit: 0
-        SFX:
-          Guid:
-            Data1: 0
-            Data2: 0
-            Data3: 0
-            Data4: 0
-          Path: 
-        ActivateNumber: 1
-        ORChoice: 0
-        Intent_Title: 
-        number: 
-        DynamicTargeting: 0
-        PriorityList: []
-        Duration: 0
-        DurationType:
-          Events: 0
-          TestType: 0
-          Owner: 0
-          BasicParam: 0
-        TriggerOnDurationEnd: 0
-        CancelOnDeath: 1
-        DynamicConditionInfos: []
-        LinkedEffect:
-          rid: -2
-        Actionner: {fileID: 0}
-        TargetForLinked_Player: []
-        TargetForLinked_Enemy: []
-        PayXValue: 0
-        ActivateLeft: 0
-        PreTargetPermanentView: []
-        PreTargetEnemySlotView: []
-        BypassEntryCondition: 0
-        Disabled: 0
-        EffectID: 
-        CanBeDisable: 1
-        alterAmount: -1
-        multiplyAmount: 1
-        DynamicAmountInfo:
-          DynamicAmount: 0
-          CounterType:
-            CounterType: 0
-            TestType: 0
-            Owner: 0
-            SinceLoad: 0
-            Intern: 0
-          TestType: 0
-          Enemy_Player: 0
-          BasicParam: 0
-          CardLocation: 0
-          CurrentParam: 0
-        aditive: 1
-        passive: 1
-        targetModeInfo:
-          targetMode: 9
-          PlayerOrEnemy: 0
           keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1
@@ -593,7 +512,7 @@ MonoBehaviour:
         DynamicConditionInfos:
         - rid: 8634821267124912231
         LinkedEffect:
-          rid: 8634821267124912226
+          rid: -2
         Actionner: {fileID: 0}
         TargetForLinked_Player: []
         TargetForLinked_Enemy: []
@@ -628,88 +547,8 @@ MonoBehaviour:
           keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1
-        targetLimitations: []
-    - rid: 8634821267124912226
-      type: {class: GainHPEffect, ns: , asm: _UnTrackAssembly}
-      data:
-        ActivateToolTip: 1
-        Priority: 0
-        actionnerType: 0
-        EventInfos:
-        - Events: 5
-          TestType: 0
-          Owner: 0
-          BasicParam: 0
-        TypeOfCounter:
-          CounterType: 0
-          TestType: 0
-          Owner: 0
-          SinceLoad: 0
-          Intern: 0
-        CounterValue: 0
-        ModuloValue: 0
-        HollowEffect: 0
-        PayXEffect: 0
-        MultiHit: 0
-        SFX:
-          Guid:
-            Data1: 0
-            Data2: 0
-            Data3: 0
-            Data4: 0
-          Path: 
-        ActivateNumber: 1
-        ORChoice: 0
-        Intent_Title: 
-        number: 
-        DynamicTargeting: 0
-        PriorityList: []
-        Duration: 0
-        DurationType:
-          Events: 0
-          TestType: 0
-          Owner: 0
-          BasicParam: 0
-        TriggerOnDurationEnd: 0
-        CancelOnDeath: 1
-        DynamicConditionInfos: []
-        LinkedEffect:
-          rid: -2
-        Actionner: {fileID: 0}
-        TargetForLinked_Player: []
-        TargetForLinked_Enemy: []
-        PayXValue: 0
-        ActivateLeft: 0
-        PreTargetPermanentView: []
-        PreTargetEnemySlotView: []
-        BypassEntryCondition: 0
-        Disabled: 0
-        EffectID: 
-        CanBeDisable: 1
-        GainAmount: -1
-        multiplyAmount: 1
-        DynamicAmountInfo:
-          DynamicAmount: 0
-          CounterType:
-            CounterType: 0
-            TestType: 0
-            Owner: 0
-            SinceLoad: 0
-            Intern: 0
-          TestType: 0
-          Enemy_Player: 0
-          BasicParam: 0
-          CardLocation: 0
-          CurrentParam: 0
-        aditive: 1
-        passive: 1
-        targetModeInfo:
-          targetMode: 9
-          PlayerOrEnemy: 0
-          keyWordType: 0
-        TargetUpTo: 1
-        targetNumber: 1
-        targetLimitations: []
+        targetLimitations:
+        - rid: 8634821267124912300
     - rid: 8634821267124912227
       type: {class: DynamicConditionInfo, ns: , asm: Enums}
       data:
@@ -764,3 +603,12 @@ MonoBehaviour:
           CurrentParam: 0
         basicParam: 0
         currentParam: 0
+    - rid: 8634821267124912300
+      type: {class: TargetLimitationInfo, ns: , asm: Enums}
+      data:
+        targetLimitations: 1
+        Owner: 1
+        keyWordType: 9
+        Param: 0
+        ParamValue: -1
+        MandatoryLimitation: 0

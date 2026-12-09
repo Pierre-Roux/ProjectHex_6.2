@@ -17,12 +17,13 @@ MonoBehaviour:
   <Description>k__BackingField: Ward Core | Spells and Objects that cost 4 or more
     cost 1 less
   <Rarity>k__BackingField: 1
-  <cost>k__BackingField: 4
+  <cost>k__BackingField: 3
   <GridCost>k__BackingField: 3
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: a417aadf22939fc448801274e4cd8664, type: 3}
   <Money_Cost>k__BackingField: 20
   KeyWords:
+  - rid: 8634821267124912293
   - rid: 4855037130939564430
   <Banish>k__BackingField: 0
   <Life>k__BackingField: 8
@@ -528,3 +529,8 @@ MonoBehaviour:
           CurrentParam: 0
         basicParam: 2
         currentParam: 0
+    - rid: 8634821267124912293
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 19
+        keyWordValue: 0

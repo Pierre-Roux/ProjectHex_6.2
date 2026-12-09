@@ -24,8 +24,8 @@ MonoBehaviour:
   KeyWords:
   - rid: 2787020254359322700
   <Banish>k__BackingField: 0
-  <Life>k__BackingField: 2
-  <Power>k__BackingField: 3
+  <Life>k__BackingField: 3
+  <Power>k__BackingField: 2
   <Armor>k__BackingField: 0
   <NbRiposte>k__BackingField: 1
   <Durability>k__BackingField: 2

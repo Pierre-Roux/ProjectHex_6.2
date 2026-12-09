@@ -238,7 +238,7 @@ MonoBehaviour:
       data:
         ActivateToolTip: 1
         Priority: 0
-        actionnerType: 0
+        actionnerType: 2
         EventInfos:
         - Events: 0
           TestType: 0

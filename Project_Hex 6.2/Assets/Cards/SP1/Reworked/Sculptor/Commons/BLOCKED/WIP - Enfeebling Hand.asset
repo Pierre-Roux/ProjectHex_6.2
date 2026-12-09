@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: _UnTrackAssembly::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Enfeebling Hand
-  <Description>k__BackingField: 'A: Deal 1 Damage, if an Enemy Weapon was damaged,
+  <Description>k__BackingField: 'A: Deal 1 Damage, if an Enemy Vessel was damaged,
     it loses 2 PWR next turn'
   <Rarity>k__BackingField: 0
   <cost>k__BackingField: 1

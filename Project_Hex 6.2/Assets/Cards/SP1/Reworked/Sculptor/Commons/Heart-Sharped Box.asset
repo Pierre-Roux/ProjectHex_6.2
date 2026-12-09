@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Heart-Sharped Box
   m_EditorClassIdentifier: _UnTrackAssembly::CardData
   <ID_Code>k__BackingField: 
-  <Title>k__BackingField: Heart-Shaped Box
+  <Title>k__BackingField: Heart-Sharped Box
   <Description>k__BackingField: 'A: Deal DMG equal to Armor | Armored 3'
   <Rarity>k__BackingField: 0
   <cost>k__BackingField: 1

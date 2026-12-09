@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Essence Warder
-  <Description>k__BackingField: Shield Core | All your Weapons gain +1 PWR
+  <Description>k__BackingField: Shield Core | All your Vessels gain +1 PWR
   <Rarity>k__BackingField: 1
   <cost>k__BackingField: 2
   <GridCost>k__BackingField: 2
@@ -25,7 +25,7 @@ MonoBehaviour:
   - rid: 8634821250838429799
   - rid: 8634821250838429800
   <Banish>k__BackingField: 0
-  <Life>k__BackingField: 6
+  <Life>k__BackingField: 4
   <Power>k__BackingField: 0
   <Armor>k__BackingField: 0
   <NbRiposte>k__BackingField: 1

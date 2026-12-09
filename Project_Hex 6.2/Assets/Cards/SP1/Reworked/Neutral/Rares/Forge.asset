@@ -291,8 +291,8 @@ MonoBehaviour:
         EffectID: 7ba0380b-836c-461b-9a17-cd38714280c6
         EffectGroups:
         - rid: 8634821267124912241
-        - rid: 8634821267124912248
-        - rid: 8634821267124912249
+        - rid: 8634821267124912282
+        - rid: 8634821267124912283
     - rid: 8634821267124912241
       type: {class: SacEffect, ns: , asm: _UnTrackAssembly}
       data:
@@ -353,16 +353,20 @@ MonoBehaviour:
           targetMode: 0
           PlayerOrEnemy: 1
           keyWordType: 0
-        TargetUpTo: 0
+        TargetUpTo: 1
         targetNumber: 1
         targetLimitations: []
-    - rid: 8634821267124912248
+    - rid: 8634821267124912282
       type: {class: ManaGainEffect, ns: , asm: _UnTrackAssembly}
       data:
         ActivateToolTip: 1
         Priority: 0
         actionnerType: 0
-        EventInfos: []
+        EventInfos:
+        - Events: 0
+          TestType: 0
+          Owner: 0
+          BasicParam: 0
         TypeOfCounter:
           CounterType: 0
           TestType: 0
@@ -423,13 +427,17 @@ MonoBehaviour:
           BasicParam: 0
           CardLocation: 0
           CurrentParam: 0
-    - rid: 8634821267124912249
+    - rid: 8634821267124912283
       type: {class: DrawCardsEffect, ns: , asm: _UnTrackAssembly}
       data:
         ActivateToolTip: 1
         Priority: 0
         actionnerType: 0
-        EventInfos: []
+        EventInfos:
+        - Events: 0
+          TestType: 0
+          Owner: 0
+          BasicParam: 0
         TypeOfCounter:
           CounterType: 0
           TestType: 0

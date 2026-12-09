@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: _UnTrackAssembly::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Mystical Punch
-  <Description>k__BackingField: Choose a Weapon you control, Deal Damage equal to
+  <Description>k__BackingField: Choose a Vessel you control, Deal Damage equal to
     its power to an Object
   <Rarity>k__BackingField: 1
   <cost>k__BackingField: 1

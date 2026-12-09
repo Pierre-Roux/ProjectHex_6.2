@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Greatsword
-  <Description>k__BackingField: 'A: Deal 7 DMG | Other Weapons gain +1 Power | Whenever
+  <Description>k__BackingField: 'A: Deal 7 DMG | Other Vessels gain +1 Power | Whenever
     Greatsword destroys a Vessel, Gain 1 Energy'
   <Rarity>k__BackingField: 2
   <cost>k__BackingField: 3

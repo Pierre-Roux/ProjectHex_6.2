@@ -24,13 +24,14 @@ MonoBehaviour:
   <Money_Cost>k__BackingField: 0
   KeyWords:
   - rid: 4855037171066994772
+  <Banish>k__BackingField: 0
   <Life>k__BackingField: 4
   <Power>k__BackingField: 0
   <Armor>k__BackingField: 0
+  <NbRiposte>k__BackingField: 1
   <Durability>k__BackingField: 3
   <MaxDurability>k__BackingField: 3
   <PermanentImage>k__BackingField: {fileID: 21300000, guid: 7e612236957d81c4a8f4c03ea65cbfb4, type: 3}
-  <permanentArea>k__BackingField: 3
   <IsSpell>k__BackingField: 0
   <Effects>k__BackingField:
   - rid: 3878124350565777608
@@ -262,6 +263,8 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: 
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
         DurationType:
           Events: 0
@@ -278,6 +281,8 @@ MonoBehaviour:
         TargetForLinked_Enemy: []
         PayXValue: 0
         ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
         EffectID: 9974ade1-5fcd-443c-ac8b-4b52f2079617
@@ -300,7 +305,6 @@ MonoBehaviour:
         targetModeInfo:
           targetMode: 0
           PlayerOrEnemy: 0
-          permanentArea: 0
           keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1
@@ -338,6 +342,8 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: 
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
         DurationType:
           Events: 0
@@ -346,7 +352,8 @@ MonoBehaviour:
           BasicParam: 0
         TriggerOnDurationEnd: 0
         CancelOnDeath: 1
-        DynamicConditionInfos: []
+        DynamicConditionInfos:
+        - rid: 8634821267124912308
         LinkedEffect:
           rid: -2
         Actionner: {fileID: 0}
@@ -354,6 +361,8 @@ MonoBehaviour:
         TargetForLinked_Enemy: []
         PayXValue: 0
         ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
         EffectID: 2c0e732a-d4e5-4bbd-bd82-9a0229e0ff80
@@ -377,3 +386,30 @@ MonoBehaviour:
       data:
         keyWordType: 18
         keyWordValue: 0
+    - rid: 8634821267124912308
+      type: {class: DynamicConditionInfo, ns: , asm: Enums}
+      data:
+        DynamicCondition: 15
+        CounterTypeInfo:
+          CounterType: 0
+          TestType: 0
+          Owner: 0
+          SinceLoad: 0
+          Intern: 0
+        TestType: 19
+        TestValue: 0
+        TestDynamicAmountInfo:
+          DynamicAmount: 0
+          CounterType:
+            CounterType: 0
+            TestType: 0
+            Owner: 0
+            SinceLoad: 0
+            Intern: 0
+          TestType: 0
+          Enemy_Player: 0
+          BasicParam: 0
+          CardLocation: 0
+          CurrentParam: 0
+        basicParam: 0
+        currentParam: 0

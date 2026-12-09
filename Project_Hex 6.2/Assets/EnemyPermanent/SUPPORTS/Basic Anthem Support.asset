@@ -237,12 +237,12 @@ MonoBehaviour:
           BasicParam: 0
           CardLocation: 0
           CurrentParam: 0
-        aditive: 0
+        aditive: 1
         passive: 1
         targetModeInfo:
           targetMode: 3
           PlayerOrEnemy: 2
-          keyWordType: 0
+          keyWordType: 19
         TargetUpTo: 1
         targetNumber: 1
         targetLimitations: []

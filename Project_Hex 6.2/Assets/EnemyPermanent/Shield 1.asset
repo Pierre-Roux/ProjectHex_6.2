@@ -19,10 +19,12 @@ MonoBehaviour:
   Life: 5
   Power: 0
   Armor: 0
+  NbRiposte: 1
   IsCore: 0
-  permanentArea: 2
   KeyWords:
   - rid: 3047188320285622364
+  - rid: 8634821250838429829
+  <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
   - rid: 3047188320285622363
   RDMSequence: 0
@@ -192,6 +194,8 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: 
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
         DurationType:
           Events: 0
@@ -208,6 +212,8 @@ MonoBehaviour:
         TargetForLinked_Enemy: []
         PayXValue: 0
         ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
         EffectID: 542cc247-cb9d-4fed-a286-5bb4aec3fe27
@@ -215,7 +221,6 @@ MonoBehaviour:
         targetModeInfo:
           targetMode: 2
           PlayerOrEnemy: 2
-          permanentArea: 0
           keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1
@@ -224,4 +229,9 @@ MonoBehaviour:
       type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
       data:
         keyWordType: 16
+        keyWordValue: 0
+    - rid: 8634821250838429829
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 19
         keyWordValue: 0

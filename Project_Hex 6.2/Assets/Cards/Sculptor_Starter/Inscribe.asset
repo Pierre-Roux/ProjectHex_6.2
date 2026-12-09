@@ -21,7 +21,8 @@ MonoBehaviour:
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 0}
   <Money_Cost>k__BackingField: 20
-  KeyWords: []
+  KeyWords:
+  - rid: 8634821250838429791
   <Banish>k__BackingField: 1
   <Life>k__BackingField: 0
   <Power>k__BackingField: 0
@@ -377,3 +378,8 @@ MonoBehaviour:
         TargetUpTo: 1
         targetNumber: 1
         targetLimitations: []
+    - rid: 8634821250838429791
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 14
+        keyWordValue: 0

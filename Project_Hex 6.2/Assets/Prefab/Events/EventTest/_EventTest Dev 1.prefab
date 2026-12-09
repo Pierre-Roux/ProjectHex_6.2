@@ -702,9 +702,10 @@ MonoBehaviour:
   Enemy: {fileID: 0}
   Enemy1: {fileID: 0}
   EnemyPool:
-  - {fileID: 5728494894741626448, guid: 8c6f90f68e3cad64093a6a1b8e1af2e7, type: 3}
-  - {fileID: 5728494894741626448, guid: a5ed0e8721e6d8841b5ea2cee2e83acf, type: 3}
-  - {fileID: 5728494894741626448, guid: fd02ee07742a7754397247496ea5d85d, type: 3}
+  - {fileID: 5728494894741626448, guid: a5b86cfd207b6ec4d9bd70993881f2c9, type: 3}
+  - {fileID: 5728494894741626448, guid: 1cb48e9bd6dc86f4e8125be04f110c53, type: 3}
+  AlsoGainLifeOnGainMax: 1
+  PercentageofGainLife: 0
 --- !u!1 &6273757995761406574
 GameObject:
   m_ObjectHideFlags: 0

@@ -23,6 +23,8 @@ MonoBehaviour:
   IsCore: 0
   KeyWords:
   - rid: 4855037132895683281
+  - rid: 8634821250838429851
+  <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
   - rid: 7417295920407248976
   - rid: 7417295920407248977
@@ -313,3 +315,8 @@ MonoBehaviour:
         Param: 0
         ParamValue: -1
         MandatoryLimitation: 0
+    - rid: 8634821250838429851
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 19
+        keyWordValue: 0

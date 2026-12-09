@@ -19,10 +19,12 @@ MonoBehaviour:
   Life: 5
   Power: 0
   Armor: 0
+  NbRiposte: 1
   IsCore: 0
   KeyWords:
   - rid: 3047188320285622364
-  PriorityList: []
+  - rid: 8634821250838429830
+  <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
   - rid: 3047188320285622363
   - rid: 46883613396172959
@@ -194,6 +196,7 @@ MonoBehaviour:
         Intent_Title: 
         number: 
         DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
         DurationType:
           Events: 0
@@ -272,6 +275,7 @@ MonoBehaviour:
         Intent_Title: 
         number: 
         DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
         DurationType:
           Events: 0
@@ -305,4 +309,9 @@ MonoBehaviour:
       type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
       data:
         keyWordType: 16
+        keyWordValue: 0
+    - rid: 8634821250838429830
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 19
         keyWordValue: 0

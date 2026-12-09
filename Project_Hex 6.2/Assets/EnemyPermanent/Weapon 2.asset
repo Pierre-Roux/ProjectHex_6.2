@@ -19,9 +19,12 @@ MonoBehaviour:
   Life: 6
   Power: 2
   Armor: 0
+  NbRiposte: 1
   IsCore: 0
   KeyWords:
   - rid: 4855037132895683281
+  - rid: 8634821250838429833
+  <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
   - rid: 3047188320285622479
   RDMSequence: 0
@@ -242,4 +245,9 @@ MonoBehaviour:
       type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
       data:
         keyWordType: 17
+        keyWordValue: 0
+    - rid: 8634821250838429833
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 19
         keyWordValue: 0

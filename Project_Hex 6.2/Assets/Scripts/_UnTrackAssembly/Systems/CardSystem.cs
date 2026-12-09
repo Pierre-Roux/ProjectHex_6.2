@@ -504,7 +504,7 @@ public class CardSystem : Singleton<CardSystem>
         triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
         ActionSystem.Instance.AddReaction(triggerEventGA);
 
-        eventInfo = new EventInfo(Events.WhenPlayType);
+        eventInfo = new EventInfo(Events.WhenPlayType, Enemy_Player_ENUM.Player, KeyWordType.SpellCard);
         triggerEventGA = new(eventInfo, null, null);
         ActionSystem.Instance.AddReaction(triggerEventGA);
 

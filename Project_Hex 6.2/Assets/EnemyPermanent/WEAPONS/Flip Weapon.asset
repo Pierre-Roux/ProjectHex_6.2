@@ -23,6 +23,8 @@ MonoBehaviour:
   IsCore: 0
   KeyWords:
   - rid: 4855037132895683281
+  - rid: 8634821250838429840
+  <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
   - rid: 3047188320285622479
   - rid: 7417296053948383308
@@ -319,3 +321,8 @@ MonoBehaviour:
         CardsToInvoc: []
         EnemyToInvoc:
         - {fileID: 11400000, guid: 76dafe7f1ce0a864abb0b594450a7e47, type: 2}
+    - rid: 8634821250838429840
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 19
+        keyWordValue: 0

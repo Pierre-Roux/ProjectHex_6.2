@@ -25,6 +25,8 @@ MonoBehaviour:
   - rid: 4855037132895683281
   - rid: 7417296053948383310
   - rid: 7417296056359059533
+  - rid: 8634821250838429839
+  <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
   - rid: 3047188320285622479
   - rid: 1132276486417154130
@@ -319,4 +321,9 @@ MonoBehaviour:
       type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
       data:
         keyWordType: 2
+        keyWordValue: 0
+    - rid: 8634821250838429839
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 19
         keyWordValue: 0

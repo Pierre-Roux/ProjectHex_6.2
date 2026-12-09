@@ -483,10 +483,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fb53cc78dd6a73846b156480a3d91eb5, type: 2}
   - {fileID: 11400000, guid: 579c7ff612d10e64b9a561db879abf84, type: 2}
   Money: 50
-  MaxMana: 3
+  MaxMana: 10
   MaxHandCount: 10
   MaxPowerGrid: 8
-  NBCardDrawAtStartTurn: 5
+  NBCardDrawAtStartTurn: 10
   NavOptionNumber: 3
   Common_Weigh: 60
   Uncommon_Weigh: 30
@@ -9429,30 +9429,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16f0b0b6d0b7542bfbd20a3e05b04ff1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Coffee.UIParticle::Coffee.UIExtensions.UIParticle
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_IsTrail: 0
-  m_IgnoreCanvasScaler: 0
-  m_AbsoluteMode: 0
-  m_Scale3D: {x: 15, y: 15, z: 15}
-  m_AnimatableProperties: []
-  m_Particles:
-  - {fileID: 1021772635}
-  m_MeshSharing: 0
-  m_GroupId: 0
-  m_GroupMaxId: 0
-  m_PositionMode: 0
-  m_AutoScaling: 0
-  m_AutoScalingMode: 2
-  m_UseCustomView: 0
-  m_CustomViewSize: 10
-  m_TimeScaleMultiplier: 1
 --- !u!222 &1184124640
 CanvasRenderer:
   m_ObjectHideFlags: 0

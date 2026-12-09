@@ -93,7 +93,6 @@ public abstract class Effect
 
     public bool HasActivationLeft()
     {
-        Debug.Log("ActivateLeft : " + ActivateLeft);
         if (ActivateLeft > 0 && EventInfos != null)
         {
             foreach (EventInfo eventInfo in EventInfos)

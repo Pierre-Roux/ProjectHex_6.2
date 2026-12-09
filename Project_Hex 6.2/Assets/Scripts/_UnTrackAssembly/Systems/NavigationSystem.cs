@@ -146,7 +146,7 @@ public class NavigationSystem : Singleton<NavigationSystem>
             if (Pool.Count > 0)
             {
                 dataBase.NavDeckList = NavDeckData;
-                int RDMIndex = Random.Range(0,Pool.Count-1);
+                int RDMIndex = Random.Range(0,Pool.Count);
                 dataBase.SelectedEnemy = Pool[RDMIndex];
                 yield return null;
                 SceneManager.LoadScene("CombatScene");
@@ -158,7 +158,7 @@ public class NavigationSystem : Singleton<NavigationSystem>
             if (EnemyPool.Count > 0)
             {
                 dataBase.NavDeckList = NavDeckData;
-                int RDMIndex = Random.Range(0,dataBase.CurrentStage.Enemies.Count-1);
+                int RDMIndex = Random.Range(0,dataBase.CurrentStage.Enemies.Count);
                 dataBase.SelectedEnemy = EnemyPool[RDMIndex];
                 yield return null;
                 SceneManager.LoadScene("CombatScene");

@@ -76,4 +76,13 @@ public class DataBase : Singleton<DataBase>
             masterBus.setVolume(MasterVolume);            
         }
     }
+
+    void Start()
+{
+    for (int i = 0; i < 2000; i++)
+    {
+        int RDMIndex = Random.Range(0, 2);
+        Debug.Log(RDMIndex);
+    }
+}
 }

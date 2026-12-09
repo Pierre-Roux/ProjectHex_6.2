@@ -23,7 +23,7 @@ public class PermanentSystem : Singleton<PermanentSystem>
 
     private IEnumerator SummonPermanentPerformer(SummonGA summonGA)
     {
-        TriggerEventGA triggerEventGA = null;
+        TriggerEventGA triggerEventGA;
 
         Card cardToSummon = summonGA.cardToInvoke;
         cardSystem.hand.Remove(cardToSummon);
@@ -88,11 +88,7 @@ public class PermanentSystem : Singleton<PermanentSystem>
         ActionSystem.Instance.AddReaction(spendManaGA);
 
         eventInfo = new EventInfo(Events.WhenPlayType, Enemy_Player_ENUM.Player, KeyWordType.PermaCard);
-        triggerEventGA = new(eventInfo, null, null, null, null);
-        ActionSystem.Instance.AddReaction(triggerEventGA);
-
-        eventInfo = new EventInfo(Events.WhenPlayType, Enemy_Player_ENUM.Player, KeyWordType.NULL);
-        triggerEventGA = new(eventInfo, null, null, null, null);
+        triggerEventGA = new(eventInfo, null, cardView.Card, null, null);
         ActionSystem.Instance.AddReaction(triggerEventGA);
 
         eventInfo = new EventInfo(Events.WhenGlobalCounter, Enemy_Player_ENUM.Player, KeyWordType.NULL);

@@ -337,22 +337,22 @@ public class CardSystem : Singleton<CardSystem>
             CounterSystem.Instance.Add(counterTypeInfo);
 
             eventInfo = new EventInfo(Events.WhenGlobalCounter);
-            triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+            triggerEventGA = new(eventInfo, counterTypeInfo, cardView.Card, null, null);
             ActionSystem.Instance.AddReaction(triggerEventGA);
 
             eventInfo = new EventInfo(Events.WhenInternCounter);
-            triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+            triggerEventGA = new(eventInfo, counterTypeInfo, cardView.Card, null, null);
             ActionSystem.Instance.AddReaction(triggerEventGA);
 
             counterTypeInfo = new CounterTypeInfo(false, true, Enemy_Player_ENUM.Player, KeyWordType.NULL, CounterType.CardsDiscard);
             CounterSystem.Instance.Add(counterTypeInfo);
 
             eventInfo = new EventInfo(Events.WhenGlobalCounter);
-            triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+            triggerEventGA = new(eventInfo, counterTypeInfo, cardView.Card, null, null);
             ActionSystem.Instance.AddReaction(triggerEventGA);
 
             eventInfo = new EventInfo(Events.WhenInternCounter);
-            triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+            triggerEventGA = new(eventInfo, counterTypeInfo, cardView.Card, null, null);
             ActionSystem.Instance.AddReaction(triggerEventGA);
 
             eventInfo = new EventInfo(Events.OnSelfDiscard);
@@ -408,22 +408,22 @@ public class CardSystem : Singleton<CardSystem>
             CounterSystem.Instance.Add(counterTypeInfo);
 
             eventInfo = new EventInfo(Events.WhenGlobalCounter);
-            triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+            triggerEventGA = new(eventInfo, counterTypeInfo, cardView.Card, null, null);
             ActionSystem.Instance.AddReaction(triggerEventGA);
 
             eventInfo = new EventInfo(Events.WhenInternCounter);
-            triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+            triggerEventGA = new(eventInfo, counterTypeInfo, cardView.Card, null, null);
             ActionSystem.Instance.AddReaction(triggerEventGA);
 
             counterTypeInfo = new CounterTypeInfo(false, true, Enemy_Player_ENUM.Player, KeyWordType.NULL, CounterType.CardsExhaust);
             CounterSystem.Instance.Add(counterTypeInfo);
 
             eventInfo = new EventInfo(Events.WhenGlobalCounter);
-            triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+            triggerEventGA = new(eventInfo, counterTypeInfo, cardView.Card, null, null);
             ActionSystem.Instance.AddReaction(triggerEventGA);
 
             eventInfo = new EventInfo(Events.WhenInternCounter);
-            triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+            triggerEventGA = new(eventInfo, counterTypeInfo, cardView.Card, null, null);
             ActionSystem.Instance.AddReaction(triggerEventGA);
 
             eventInfo = new EventInfo(Events.OnSelfExaust);
@@ -486,26 +486,27 @@ public class CardSystem : Singleton<CardSystem>
         CounterSystem.Instance.Add(counterTypeInfo);
 
         eventInfo = new EventInfo(Events.WhenGlobalCounter);
-        triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+        triggerEventGA = new(eventInfo, counterTypeInfo, playCardGA.CardView.Card, null, null);
         ActionSystem.Instance.AddReaction(triggerEventGA);
 
         eventInfo = new EventInfo(Events.WhenInternCounter);
-        triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+        triggerEventGA = new(eventInfo, counterTypeInfo, playCardGA.CardView.Card, null, null);
         ActionSystem.Instance.AddReaction(triggerEventGA);
 
         counterTypeInfo = new CounterTypeInfo(false, true, Enemy_Player_ENUM.Player, KeyWordType.NULL, CounterType.SpellCast);
         CounterSystem.Instance.Add(counterTypeInfo);
 
         eventInfo = new EventInfo(Events.WhenGlobalCounter);
-        triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+        triggerEventGA = new(eventInfo, counterTypeInfo, playCardGA.CardView.Card, null, null);
         ActionSystem.Instance.AddReaction(triggerEventGA);
 
         eventInfo = new EventInfo(Events.WhenInternCounter);
-        triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
+        triggerEventGA = new(eventInfo, counterTypeInfo, playCardGA.CardView.Card, null, null);
         ActionSystem.Instance.AddReaction(triggerEventGA);
 
         eventInfo = new EventInfo(Events.WhenPlayType, Enemy_Player_ENUM.Player, KeyWordType.SpellCard);
-        triggerEventGA = new(eventInfo, null, null);
+        triggerEventGA = new(eventInfo, null, playCardGA.CardView.Card);
+
         ActionSystem.Instance.AddReaction(triggerEventGA);
 
         if (!AudioManager.Instance.IsValid(playCardGA.CardView.Card.PlayCardSound))

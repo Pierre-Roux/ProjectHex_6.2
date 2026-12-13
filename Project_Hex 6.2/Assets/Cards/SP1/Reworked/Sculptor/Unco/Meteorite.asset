@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: _UnTrackAssembly::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Meteorite
-  <Description>k__BackingField: 'When Meteorite EtB, give an Enemy Weapon Inert 1
+  <Description>k__BackingField: 'When Meteorite EtB, give an Enemy Vessel Inert 1
     | A: Gain 1 Energy'
-  <Rarity>k__BackingField: 0
+  <Rarity>k__BackingField: 1
   <cost>k__BackingField: 2
   <GridCost>k__BackingField: 1
   <PayX>k__BackingField: 0

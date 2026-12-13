@@ -352,7 +352,7 @@ MonoBehaviour:
           targetMode: 0
           PlayerOrEnemy: 0
           keyWordType: 0
-        TargetUpTo: 1
+        TargetUpTo: 0
         targetNumber: 1
         targetLimitations:
         - rid: 8634821250838429883

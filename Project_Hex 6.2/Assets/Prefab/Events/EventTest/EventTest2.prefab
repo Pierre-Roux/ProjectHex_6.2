@@ -677,7 +677,14 @@ MonoBehaviour:
   NextSlide: {fileID: 5568155388329863433}
   NextSlide2: {fileID: 0}
   NavCardReward: {fileID: 11400000, guid: 5ae3c62743289e9418a393e89bfbf1b5, type: 2}
+  NavCardDraftPool: []
   CardReward: {fileID: 11400000, guid: a8f00c84be9e23d479b25e1299ad1ab2, type: 2}
+  CardDraftPool: []
+  Enemy: {fileID: 0}
+  Enemy1: {fileID: 0}
+  EnemyPool: []
+  AlsoGainLifeOnGainMax: 1
+  PercentageofGainLife: 0
 --- !u!1 &7952318450368495584
 GameObject:
   m_ObjectHideFlags: 0

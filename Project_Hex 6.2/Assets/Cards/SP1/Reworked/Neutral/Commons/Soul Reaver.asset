@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Soul Reaver
-  <Description>k__BackingField: 'A: Deal 3 DMG | Sac another Object: Gain +1PWR'
+  <Description>k__BackingField: 'A: Deal 3 DMG | Sac another Object: Gain +1 PWR'
   <Rarity>k__BackingField: 0
   <cost>k__BackingField: 1
   <GridCost>k__BackingField: 2

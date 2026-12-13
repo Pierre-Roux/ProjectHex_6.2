@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: _UnTrackAssembly::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Ring
-  <Description>k__BackingField: 'A: Gain 1 Energy | On EtB: Gain 2 Life'
+  <Description>k__BackingField: 'A: Gain 1 Energy | On EtB: Invoke a Barrier'
   <Rarity>k__BackingField: 1
   <cost>k__BackingField: 2
   <GridCost>k__BackingField: 1

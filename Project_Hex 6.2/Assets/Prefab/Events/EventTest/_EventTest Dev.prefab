@@ -476,7 +476,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 937528758907772916}
         m_TargetAssemblyTypeName: NavEvent, _UnTrackAssembly
-        m_MethodName: DraftRewardFromPool
+        m_MethodName: DraftReward
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -696,9 +696,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2cce85bb9c467144cb01d5bd30a85811, type: 2}
   CardReward: {fileID: 11400000, guid: a8f00c84be9e23d479b25e1299ad1ab2, type: 2}
   CardDraftPool:
-  - {fileID: 11400000, guid: dda18da9cf0fa804b93bc6c4baf4b82d, type: 2}
-  - {fileID: 11400000, guid: d41b72556630acf4ca73a97f0d524d22, type: 2}
-  - {fileID: 11400000, guid: e2459df00e501a54da210ec5e99bf601, type: 2}
+  - {fileID: 0}
   Enemy: {fileID: 0}
   Enemy1: {fileID: 0}
   EnemyPool: []

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: _UnTrackAssembly::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Shell
-  <Description>k__BackingField: 'Ward: Any'
+  <Description>k__BackingField: 'Ward: Any | Armored 2'
   <Rarity>k__BackingField: 0
   <cost>k__BackingField: 2
   <GridCost>k__BackingField: 1

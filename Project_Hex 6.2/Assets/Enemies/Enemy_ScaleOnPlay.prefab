@@ -50,9 +50,9 @@ MonoBehaviour:
   isBoss: 0
   EnemyRewardCardPool: {fileID: 0}
   EnemyPreset:
-  - {fileID: 11400000, guid: f59ac7f306ad9e7418a002cc4c840213, type: 2}
-  - {fileID: 11400000, guid: f59ac7f306ad9e7418a002cc4c840213, type: 2}
-  - {fileID: 11400000, guid: 478c50b42d2a675408b76f37e2c83787, type: 2}
+  - {fileID: 11400000, guid: ce529dbd6b84a984c988fa2e4e207ea2, type: 2}
+  - {fileID: 11400000, guid: ce529dbd6b84a984c988fa2e4e207ea2, type: 2}
+  - {fileID: 11400000, guid: 9a4f89b6e6a7d094eb6603d52a1d6775, type: 2}
   WeaponZone: {fileID: 0}
   ShieldZone: {fileID: 0}
   SupportZone: {fileID: 0}
@@ -74,14 +74,15 @@ MonoBehaviour:
       data:
         number: A
         EnemyData:
-        - {fileID: 11400000, guid: f59ac7f306ad9e7418a002cc4c840213, type: 2}
-        - {fileID: 11400000, guid: f59ac7f306ad9e7418a002cc4c840213, type: 2}
+        - {fileID: 11400000, guid: ce529dbd6b84a984c988fa2e4e207ea2, type: 2}
+        - {fileID: 11400000, guid: ce529dbd6b84a984c988fa2e4e207ea2, type: 2}
+        - {fileID: 11400000, guid: ce529dbd6b84a984c988fa2e4e207ea2, type: 2}
     - rid: 3047188320285622357
       type: {class: GenericIntentConstruct, ns: , asm: _UnTrackAssembly}
       data:
         number: B
         EnemyData:
-        - {fileID: 11400000, guid: 478c50b42d2a675408b76f37e2c83787, type: 2}
+        - {fileID: 11400000, guid: 9a4f89b6e6a7d094eb6603d52a1d6775, type: 2}
 --- !u!1 &8030731713526826366
 GameObject:
   m_ObjectHideFlags: 0

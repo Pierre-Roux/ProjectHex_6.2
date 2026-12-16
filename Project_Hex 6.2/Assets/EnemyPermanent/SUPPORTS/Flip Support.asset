@@ -10,25 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7673c6f485dfa54c802241195118466, type: 3}
-  m_Name: FORCE WARD SAC 0-2
+  m_Name: Flip Support
   m_EditorClassIdentifier: 
-  Title: Sac Ward
-  Description: 'Ward: Core'
-  PermanentImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
-  SpriteImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
-  Life: 2
+  Title: Flip Support
+  Description: Whenever an Invocation EtB, if it is Inert, it loses Inert
+  PermanentImage: {fileID: 21300000, guid: 88d9081bc9478c145aff347c037381cb, type: 3}
+  SpriteImage: {fileID: 21300000, guid: 88d9081bc9478c145aff347c037381cb, type: 3}
+  Life: 5
   Power: 0
   Armor: 0
-  NbRiposte: 1
+  NbRiposte: 0
   IsCore: 0
   KeyWords:
-  - rid: 4855037132895683281
-  - rid: 8634821250838429851
+  - rid: 3047188320285622364
   <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
-  - rid: 7417295920407248976
-  - rid: 7417295920407248977
-  RDMSequence: 0
+  - rid: 8634821429873868875
+  RDMSequence: 1
   <IntentSequence>k__BackingField:
   - A
   LoopingSequence: 1
@@ -163,21 +161,21 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 4855037132895683281
+    - rid: 3047188320285622364
       type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
       data:
-        keyWordType: 16
+        keyWordType: 18
         keyWordValue: 0
-    - rid: 7417295920407248976
-      type: {class: ShieldEffect, ns: , asm: _UnTrackAssembly}
+    - rid: 8634821429873868875
+      type: {class: EnableEffect, ns: , asm: _UnTrackAssembly}
       data:
         ActivateToolTip: 1
         Priority: 0
         actionnerType: 1
         EventInfos:
-        - Events: 0
-          TestType: 0
-          Owner: 0
+        - Events: 19
+          TestType: 7
+          Owner: 2
           BasicParam: 0
         TypeOfCounter:
           CounterType: 0
@@ -211,7 +209,8 @@ MonoBehaviour:
           BasicParam: 0
         TriggerOnDurationEnd: 0
         CancelOnDeath: 1
-        DynamicConditionInfos: []
+        DynamicConditionInfos:
+        - rid: 8634821429873868876
         LinkedEffect:
           rid: -2
         Actionner: {fileID: 0}
@@ -223,100 +222,38 @@ MonoBehaviour:
         PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
-        EffectID: 1de03a70-461e-45de-aebb-89d9d54e790a
-        CanBeDisable: 1
+        EffectID: 
         targetModeInfo:
-          targetMode: 2
+          targetMode: 3
           PlayerOrEnemy: 2
           keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1
         targetLimitations: []
-    - rid: 7417295920407248977
-      type: {class: SacEffect, ns: , asm: _UnTrackAssembly}
+    - rid: 8634821429873868876
+      type: {class: DynamicConditionInfo, ns: , asm: Enums}
       data:
-        ActivateToolTip: 1
-        Priority: 0
-        actionnerType: 1
-        EventInfos:
-        - Events: 5
-          TestType: 0
-          Owner: 0
-          BasicParam: 0
-        TypeOfCounter:
+        DynamicCondition: 15
+        CounterTypeInfo:
           CounterType: 0
-          TestType: 0
-          Owner: 0
+          TestType: 23
+          Owner: 2
           SinceLoad: 0
           Intern: 0
-        CounterValue: 0
-        ModuloValue: 0
-        HollowEffect: 0
-        PayXEffect: 0
-        MultiHit: 0
-        SFX:
-          Guid:
-            Data1: 0
-            Data2: 0
-            Data3: 0
-            Data4: 0
-          Path: 
-        ActivateNumber: 1
-        ORChoice: 0
-        Intent_Title: 
-        number: 
-        DynamicTargeting: 0
-        PriorityList: []
-        Duration: 0
-        DurationType:
-          Events: 0
+        TestType: 0
+        TestValue: 0
+        TestDynamicAmountInfo:
+          DynamicAmount: 0
+          CounterType:
+            CounterType: 0
+            TestType: 0
+            Owner: 0
+            SinceLoad: 0
+            Intern: 0
           TestType: 0
-          Owner: 0
+          Enemy_Player: 0
           BasicParam: 0
-        TriggerOnDurationEnd: 0
-        CancelOnDeath: 1
-        DynamicConditionInfos: []
-        LinkedEffect:
-          rid: -2
-        Actionner: {fileID: 0}
-        TargetForLinked_Player: []
-        TargetForLinked_Enemy: []
-        PayXValue: 0
-        ActivateLeft: 0
-        PreTargetPermanentView: []
-        PreTargetEnemySlotView: []
-        BypassEntryCondition: 0
-        Disabled: 0
-        EffectID: f57f05fa-dc81-4176-ada3-8f191c10dc09
-        targetModeInfo:
-          targetMode: 0
-          PlayerOrEnemy: 1
-          keyWordType: 0
-        TargetUpTo: 0
-        targetNumber: 1
-        targetLimitations:
-        - rid: 7417295920407248978
-        - rid: 7417295920407248979
-    - rid: 7417295920407248978
-      type: {class: TargetLimitationInfo, ns: , asm: Enums}
-      data:
-        targetLimitations: 1
-        Owner: 1
-        keyWordType: 0
-        Param: 0
-        ParamValue: -1
-        MandatoryLimitation: 1
-    - rid: 7417295920407248979
-      type: {class: TargetLimitationInfo, ns: , asm: Enums}
-      data:
-        targetLimitations: 2
-        Owner: 0
-        keyWordType: 6
-        Param: 0
-        ParamValue: -1
-        MandatoryLimitation: 0
-    - rid: 8634821250838429851
-      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
-      data:
-        keyWordType: 19
-        keyWordValue: 0
+          CardLocation: 0
+          CurrentParam: 0
+        basicParam: 0
+        currentParam: 0

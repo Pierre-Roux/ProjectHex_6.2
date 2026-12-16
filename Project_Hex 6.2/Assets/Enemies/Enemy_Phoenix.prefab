@@ -50,7 +50,8 @@ MonoBehaviour:
   isBoss: 0
   EnemyRewardCardPool: {fileID: 0}
   EnemyPreset:
-  - {fileID: 11400000, guid: d496c49be3764be4b913f9688500e55f, type: 2}
+  - {fileID: 11400000, guid: be776f2f33e54a94ebd9209480f6bc5c, type: 2}
+  - {fileID: 11400000, guid: be776f2f33e54a94ebd9209480f6bc5c, type: 2}
   - {fileID: 11400000, guid: d496c49be3764be4b913f9688500e55f, type: 2}
   WeaponZone: {fileID: 0}
   ShieldZone: {fileID: 0}
@@ -59,8 +60,16 @@ MonoBehaviour:
   EnemySlotGroupsGO: {fileID: 8030731713526826366}
   <IntentConstructs>k__BackingField:
   - rid: 7417296212487831629
+  - rid: 8634821429873868879
+  - rid: 8634821429873868880
+  - rid: 8634821429873868881
   ConstructSequence:
   - A
+  - B
+  - C
+  - D
+  - B
+  - C
   LoopingSequence: 1
   sequenceIndex: 0
   references:
@@ -71,6 +80,29 @@ MonoBehaviour:
       data:
         number: A
         EnemyData:
+        - {fileID: 11400000, guid: d496c49be3764be4b913f9688500e55f, type: 2}
+        - {fileID: 11400000, guid: 19b83f0b469f2eb4289bff5718d8e55b, type: 2}
+        - {fileID: 11400000, guid: 19b83f0b469f2eb4289bff5718d8e55b, type: 2}
+    - rid: 8634821429873868879
+      type: {class: GenericIntentConstruct, ns: , asm: _UnTrackAssembly}
+      data:
+        number: B
+        EnemyData:
+        - {fileID: 11400000, guid: b6946bcdb60c0184bafac81c8c059a65, type: 2}
+    - rid: 8634821429873868880
+      type: {class: GenericIntentConstruct, ns: , asm: _UnTrackAssembly}
+      data:
+        number: C
+        EnemyData:
+        - {fileID: 11400000, guid: be776f2f33e54a94ebd9209480f6bc5c, type: 2}
+        - {fileID: 11400000, guid: be776f2f33e54a94ebd9209480f6bc5c, type: 2}
+        - {fileID: 11400000, guid: be776f2f33e54a94ebd9209480f6bc5c, type: 2}
+    - rid: 8634821429873868881
+      type: {class: GenericIntentConstruct, ns: , asm: _UnTrackAssembly}
+      data:
+        number: D
+        EnemyData:
+        - {fileID: 11400000, guid: d496c49be3764be4b913f9688500e55f, type: 2}
         - {fileID: 11400000, guid: d496c49be3764be4b913f9688500e55f, type: 2}
 --- !u!1 &8030731713526826366
 GameObject:

@@ -16,7 +16,7 @@ MonoBehaviour:
   <Title>k__BackingField: Clear The Mind
   <Description>k__BackingField: Discard Hand, Draw 5, Gain 1 Energy | Banish
   <Rarity>k__BackingField: 2
-  <cost>k__BackingField: 1
+  <cost>k__BackingField: 0
   <GridCost>k__BackingField: 0
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 0}

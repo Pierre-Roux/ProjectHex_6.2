@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7673c6f485dfa54c802241195118466, type: 3}
   m_Name: EXPLOSIVE WARD
   m_EditorClassIdentifier: 
-  Title: Pinger Ward
-  Description: 'Ward: Core | On Death: Deal 1 DMG to Player Core'
+  Title: Explosive Ward
+  Description: 'Ward: Core | On Death: Deal 1 DMG to all Player Objects'
   PermanentImage: {fileID: 21300000, guid: 5608e7b1611ec334280ccbaca9cfc61a, type: 3}
   SpriteImage: {fileID: 21300000, guid: 5608e7b1611ec334280ccbaca9cfc61a, type: 3}
-  Life: 5
+  Life: 3
   Power: 0
   Armor: 0
   NbRiposte: 1
@@ -217,7 +217,7 @@ MonoBehaviour:
         PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
-        EffectID: 
+        EffectID: cf41afde-ad80-497d-99b6-799db2373d31
         powerBased: 0
         damageAmount: 1
         multiplyAmount: 1
@@ -235,7 +235,7 @@ MonoBehaviour:
           CardLocation: 0
           CurrentParam: 0
         targetModeInfo:
-          targetMode: 2
+          targetMode: 3
           PlayerOrEnemy: 1
           keyWordType: 0
         TargetUpTo: 1

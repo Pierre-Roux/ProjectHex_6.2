@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using FMODUnity;
 using SerializeReferenceEditor;
-using Unity.VisualScripting;
+using TMPro;
 using UnityEngine;
 
 public class GameEventSystem : Singleton<GameEventSystem>
 {
     [SerializeReference, SR] public List<Effect> PriorityList = new();
     [SerializeField] public EffectToolTip EffectToolTip;
+    [SerializeField] public TMP_Text MiddlePrompt;
     public Dictionary<EventInfo, List<Effect>> effectsByEvent = new();
 
     void OnEnable()
@@ -418,6 +419,54 @@ public class GameEventSystem : Singleton<GameEventSystem>
                 if (!CheckDisabledState(OnSelectEffects[0]))
                 {
                     Effect effectToManage = OnSelectEffects[0];
+                    // Test pour éviter de ce softlock dans les OnSelect
+                    if (effectToManage is EffectGroup Groupeffect)
+                    {
+                        foreach (Effect effect in Groupeffect.EffectGroups)
+                        {
+                            if (effect?.EffectTargetLimitations != null && effect.EffectTargetLimitations.Count > 0 && !effectToManage.EffectTargetUpTo)
+                            {
+                                if (effect.MultiHit < 1) effect.MultiHit = 1;
+                                if (!TargetSystem.Instance.limitationHasEnoughtTarget(effect.EffectTargetLimitations, effect.EffectTargetNumber, effect.MultiHit, false))
+                                {
+                                    StartCoroutine(ShowMiddlePrompt("No valid target",1));
+                                    yield break;
+                                }
+                            }                            
+                        }
+                    }
+                    else if (effectToManage is ChoiceEffect choiceEffect)
+                    {
+                        int InvalidEffectCount = 0;
+                        foreach (Effect effect in choiceEffect.EffectsForPlayerChoice)
+                        {
+                            if (effect?.EffectTargetLimitations != null && effect.EffectTargetLimitations.Count > 0 && !effect.EffectTargetUpTo)
+                            {
+                                if (effect.MultiHit < 1) effect.MultiHit = 1;
+                                if (!TargetSystem.Instance.limitationHasEnoughtTarget(effect.EffectTargetLimitations, effect.EffectTargetNumber, effect.MultiHit, false))
+                                {
+                                    InvalidEffectCount++;
+                                }
+                            }                              
+                        }
+                        if (InvalidEffectCount == choiceEffect.EffectsForPlayerChoice.Count)
+                        {
+                            StartCoroutine(ShowMiddlePrompt("No valid target",1));
+                            yield break;
+                        }
+                    }
+                    else
+                    {
+                        if (effectToManage?.EffectTargetLimitations != null && effectToManage.EffectTargetLimitations.Count > 0 && !effectToManage.EffectTargetUpTo)
+                        {
+                            if (effectToManage.MultiHit < 1) effectToManage.MultiHit = 1;
+                            if (!TargetSystem.Instance.limitationHasEnoughtTarget(effectToManage.EffectTargetLimitations, effectToManage.EffectTargetNumber, effectToManage.MultiHit,false))
+                            {
+                                StartCoroutine(ShowMiddlePrompt("No valid target",1));
+                                yield break;
+                            }
+                        }                        
+                    }
                     if (effectToManage.ActivateLeft > 0)
                     {
                         PermanentView permanentView = null;
@@ -451,19 +500,7 @@ public class GameEventSystem : Singleton<GameEventSystem>
                             {
                                 DoAction(effectToExecute);
                             }
-                        }
-                        /*else
-                        {
-                            Effect effectToExecute = effectToManage.Clone();
-                            for (int i = 0; i < effectToExecute.EventInfos.Count; i++)
-                            {
-                                if (effectToExecute.EventInfos[i].Events == Events.OnSelect)
-                                {
-                                    effectToExecute.EventInfos.Remove(effectToExecute.EventInfos[i]);
-                                }                                
-                            }
-                            RegisterEffect(effectToExecute);                                
-                        }*/                                
+                        }                              
                     }            
                 }
             }
@@ -487,6 +524,16 @@ public class GameEventSystem : Singleton<GameEventSystem>
         yield return null;
     }
 
+    public IEnumerator ShowMiddlePrompt(string text, float time)
+    {
+        MiddlePrompt.text = text;
+        MiddlePrompt.gameObject.SetActive(true);
+
+        yield return new WaitForSeconds(time);
+
+        MiddlePrompt.text = "";
+        MiddlePrompt.gameObject.SetActive(false);
+    }
     public IEnumerator ShowEffectToolTip(Effect effect)
     {
         PermanentView permanentView_Origin;

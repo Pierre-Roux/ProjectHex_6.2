@@ -98,7 +98,7 @@ public class InvocEffect : Effect
             // SI ENEMY
             if (actionnerType == ActionnerType.ENEMY)
             {
-                InvocEGA invocEGA = new(amount, multiplyAmount, DynamicAmountInfo, EnemyToInvoc);
+                InvocEGA invocEGA = new(amount, multiplyAmount, DynamicAmountInfo, CardsToInvoc, EnemyToInvoc);
                 invocEGA.Actionner = Actionner;
                 invocEGA.SourceEffect = this;
                 invocEGA.ActivateToolTip = ActivateToolTip;
@@ -108,7 +108,7 @@ public class InvocEffect : Effect
             // SI PLAYER
             else if (actionnerType == ActionnerType.PLAYER)
             {
-                InvocPGA invocPGA = new(amount, multiplyAmount, DynamicAmountInfo, CardsToInvoc);
+                InvocPGA invocPGA = new(amount, multiplyAmount, DynamicAmountInfo, CardsToInvoc, EnemyToInvoc);
                 invocPGA.Actionner = Actionner;
                 invocPGA.SourceEffect = this;
                 invocPGA.ActivateToolTip = ActivateToolTip;

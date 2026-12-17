@@ -8996,6 +8996,7 @@ MonoBehaviour:
   - rid: 3047188320285622414
   - rid: 3047188320285622415
   EffectToolTip: {fileID: 1438403741}
+  MiddlePrompt: {fileID: 1667777297}
   references:
     version: 2
     RefIds:

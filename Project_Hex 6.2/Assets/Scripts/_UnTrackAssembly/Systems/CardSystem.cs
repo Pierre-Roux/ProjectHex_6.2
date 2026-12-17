@@ -670,6 +670,15 @@ public class CardSystem : Singleton<CardSystem>
             {
                 cardView.UnvalidChoiceCard();
             }
+
+            if (effect?.EffectTargetLimitations != null && effect.EffectTargetLimitations.Count > 0)
+            {
+                if (effect.MultiHit < 1) effect.MultiHit = 1;
+                if (!TargetSystem.Instance.limitationHasEnoughtTarget(effect.EffectTargetLimitations, effect.EffectTargetNumber, effect.MultiHit, false))
+                {
+                    cardView.UnvalidChoiceCard();
+                }
+            }
         }
     }
 

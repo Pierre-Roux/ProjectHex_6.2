@@ -703,7 +703,6 @@ public class CardView : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
 
                                 if (GhostView != null)
                                 {
-                                    //EnemySystem.Instance.RemoveVisualTargeting();
                                     CombatSystem.Instance.Player_Permanents.Remove(GhostView);
                                     Destroy(GhostView.gameObject);
                                     slotView = null;

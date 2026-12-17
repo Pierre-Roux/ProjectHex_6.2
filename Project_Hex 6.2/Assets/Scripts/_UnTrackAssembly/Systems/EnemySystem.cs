@@ -1562,7 +1562,7 @@ public class EnemySystem : Singleton<EnemySystem>
             Attacker.transform.DOMoveY(Attacker.InitialPosition.y, 0.35f);
         }
 
-        InvocGA invocGA = new(invocEGA.Amount, invocEGA.multiplyAmount, invocEGA.DynamicAmountInfo, null, invocEGA.EnemyToInvoc);
+        InvocGA invocGA = new(invocEGA.Amount, invocEGA.multiplyAmount, invocEGA.DynamicAmountInfo, invocEGA.CardsToInvoc, invocEGA.EnemyToInvoc);
         invocGA.SourceEffect = invocEGA.SourceEffect;
         invocGA.Actionner = invocEGA.Actionner;
         invocGA.ActivateToolTip = false;

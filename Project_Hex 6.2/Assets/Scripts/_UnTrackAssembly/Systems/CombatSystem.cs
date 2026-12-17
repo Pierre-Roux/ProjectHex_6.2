@@ -354,6 +354,8 @@ public class CombatSystem : Singleton<CombatSystem>
 
                     if (InvocKeyword == null)
                     {
+                        Debug.Log("StatReset");
+                        diePermanentGA.PermanentView.CardReferenceArchive.ResetBonusStat();
                         CardSystem.Instance.ExhaustPile.Add(diePermanentGA.PermanentView.CardReferenceArchive);
                     }
                 }
@@ -403,6 +405,9 @@ public class CombatSystem : Singleton<CombatSystem>
                     {
                         RuntimeManager.PlayOneShot(destroyPermanentGA.PermanentView.CardReferenceArchive.DieSound);
                     }
+
+                    Debug.Log("StatReset");
+                    diePermanentGA.PermanentView.CardReferenceArchive.ResetBonusStat();
 
                     newCardView.transform.DOScale(0, 0.01f);
                     Tween tween = newCardView.transform.DOScale(0.4f, 0.2f);

@@ -213,4 +213,12 @@ public class Card
         if (IsSpell) return;
         BonusPower += Amount;
     }
+
+    public void ResetBonusStat()
+    {
+        BonusPower = 0;
+        BonusStam = 0;
+        BonusCost = 0;
+        BonusLife = 0;
+    }
 }

@@ -1677,7 +1677,6 @@ public class TargetSystem : Singleton<TargetSystem>
                         EnemySlotView Permanent = hoveredObject.GetComponent<EnemySlotView>();
                         if (!Permanent.IsCore)
                         {
-                            Debug.Log("Hover");
                             hoverCardView = CardViewCreator.Instance.CreateUICardView(null, mousePosition, Quaternion.identity, HoverCardParent, true, Permanent.PermanentData);
                             // Gestion de la flèche
                             if (Permanent.IntentAction != null)
@@ -2833,7 +2832,7 @@ public class TargetSystem : Singleton<TargetSystem>
         return true;
     }
 
-    public bool limitationHasEnoughtTarget(List<TargetLimitationInfo> limitations, int EffectTargetNumber, int MultiHit)
+    public bool limitationHasEnoughtTarget(List<TargetLimitationInfo> limitations, int EffectTargetNumber, int MultiHit, bool InHand = true)
     {
         List<PermanentView> playerPermanents = CombatSystem.Instance.Player_Permanents;
         List<EnemySlotView> enemyPermanents = CombatSystem.Instance.Enemy_Permanents;
@@ -2843,29 +2842,36 @@ public class TargetSystem : Singleton<TargetSystem>
 
         foreach (var p in playerPermanents)
         {
-            if (PassesAllLimitations(limitations, null, p, null, true))
+            if (PassesAllLimitations(limitations, null, p, null, InHand))
             {
                 validTargets.Add(p);
             }
         }
 
+        Debug.Log(validTargets.Count);
+
         foreach (var e in enemyPermanents)
         {
-            if (PassesAllLimitations(limitations, null, null, e, true))
+            if (PassesAllLimitations(limitations, null, null, e, InHand))
             {
                 validTargets.Add(e);
             }
         }
 
+        Debug.Log(validTargets.Count);
+
         foreach (var c in allCards)
         {
-            if (PassesAllLimitations(limitations, c, null, null, true))
+            if (PassesAllLimitations(limitations, c, null, null, InHand))
                 validTargets.Add(c);
         }
+
+        Debug.Log(validTargets.Count);
 
         //Debug.Log("There is " + validTargets.Count + " valid cible if mandatory limitation");
 
         // On regarde si il y a assez de cibles valide
+        Debug.Log((validTargets.Count * MultiHit)+ " >= " + EffectTargetNumber + " ? ");
         return (validTargets.Count * MultiHit) >= EffectTargetNumber;
     }
 

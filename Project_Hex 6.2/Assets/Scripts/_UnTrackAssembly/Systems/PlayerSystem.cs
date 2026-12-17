@@ -624,7 +624,7 @@ public class PlayerSystem : Singleton<PlayerSystem>
             yield return tween.WaitForCompletion();
             Attacker.transform.DOMoveY(Attacker.InitialPosition.y, 0.35f);
 
-            InvocGA invocGA = new(invocPGA.Amount, invocPGA.multiplyAmount, invocPGA.DynamicAmountInfo, invocPGA.CardsToInvoc);
+            InvocGA invocGA = new(invocPGA.Amount, invocPGA.multiplyAmount, invocPGA.DynamicAmountInfo, invocPGA.CardsToInvoc, invocPGA.EnemyToInvoc);
             invocGA.SourceEffect = invocPGA.SourceEffect;
             invocGA.Actionner = invocPGA.Actionner;
             invocGA.ActivateToolTip = false;

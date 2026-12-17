@@ -10,31 +10,29 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7673c6f485dfa54c802241195118466, type: 3}
-  m_Name: PHNX 5-5
+  m_Name: INVOC WARD 4-4
   m_EditorClassIdentifier: 
-  Title: Phoenix Invoc-Weapon
-  Description: Inert 1 | Deal 4 DMG | When ~ dies, Invoc it
-  PermanentImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
-  SpriteImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
-  Life: 5
-  Power: 5
+  Title: Invoc Ward
+  Description: 'Ward: Core | On Death: Invokes 2 2/2'
+  PermanentImage: {fileID: 21300000, guid: 5608e7b1611ec334280ccbaca9cfc61a, type: 3}
+  SpriteImage: {fileID: 21300000, guid: 5608e7b1611ec334280ccbaca9cfc61a, type: 3}
+  Life: 4
+  Power: 4
   Armor: 0
   NbRiposte: 1
   IsCore: 0
   KeyWords:
-  - rid: 4855037132895683281
-  - rid: 7417296212487831626
-  - rid: 7417296212487831627
-  - rid: 8634821250838429842
+  - rid: 3047188320285622364
+  - rid: 1132276668488482897
+  - rid: 8634821250838429857
   <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
-  - rid: 7417296212487831628
-  - rid: 3047188320285622479
-  - rid: 7417296053948383308
+  - rid: 3047188320285622363
+  - rid: 8634821429873868889
   RDMSequence: 0
   <IntentSequence>k__BackingField:
   - A
-  LoopingSequence: 1
+  LoopingSequence: 0
   SummonEPermanentSound:
     Guid:
       Data1: 0
@@ -166,14 +164,19 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3047188320285622479
-      type: {class: DealDamageEffect, ns: , asm: _UnTrackAssembly}
+    - rid: 1132276668488482897
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 7
+        keyWordValue: 0
+    - rid: 3047188320285622363
+      type: {class: ShieldEffect, ns: , asm: _UnTrackAssembly}
       data:
         ActivateToolTip: 1
         Priority: 0
         actionnerType: 1
         EventInfos:
-        - Events: 37
+        - Events: 0
           TestType: 0
           Owner: 0
           BasicParam: 0
@@ -221,36 +224,26 @@ MonoBehaviour:
         PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
-        EffectID: df9b1d92-e1c7-4350-ac0e-2fd9c3657cd9
-        powerBased: 1
-        damageAmount: 0
-        multiplyAmount: 1
-        DynamicAmountInfo:
-          DynamicAmount: 0
-          CounterType:
-            CounterType: 0
-            TestType: 0
-            Owner: 0
-            SinceLoad: 0
-            Intern: 0
-          TestType: 0
-          Enemy_Player: 0
-          BasicParam: 0
-          CardLocation: 0
-          CurrentParam: 0
+        EffectID: 542cc247-cb9d-4fed-a286-5bb4aec3fe27
+        CanBeDisable: 1
         targetModeInfo:
           targetMode: 2
-          PlayerOrEnemy: 1
+          PlayerOrEnemy: 2
           keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1
         targetLimitations: []
-    - rid: 4855037132895683281
+    - rid: 3047188320285622364
       type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
       data:
-        keyWordType: 17
+        keyWordType: 16
         keyWordValue: 0
-    - rid: 7417296053948383308
+    - rid: 8634821250838429857
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 19
+        keyWordValue: 0
+    - rid: 8634821429873868889
       type: {class: InvocEffect, ns: , asm: _UnTrackAssembly}
       data:
         ActivateToolTip: 1
@@ -305,7 +298,7 @@ MonoBehaviour:
         PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
-        EffectID: bb685bef-28dd-4920-b8ae-8151f15fc16e
+        EffectID: 
         amount: 1
         multiplyAmount: 1
         DynamicAmountInfo:
@@ -323,82 +316,5 @@ MonoBehaviour:
           CurrentParam: 0
         CardsToInvoc: []
         EnemyToInvoc:
-        - {fileID: 11400000}
-    - rid: 7417296212487831626
-      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
-      data:
-        keyWordType: 7
-        keyWordValue: 0
-    - rid: 7417296212487831627
-      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
-      data:
-        keyWordType: 23
-        keyWordValue: 0
-    - rid: 7417296212487831628
-      type: {class: EnableEffect, ns: , asm: _UnTrackAssembly}
-      data:
-        ActivateToolTip: 1
-        Priority: 0
-        actionnerType: 1
-        EventInfos:
-        - Events: 35
-          TestType: 0
-          Owner: 2
-          BasicParam: 0
-        TypeOfCounter:
-          CounterType: 0
-          TestType: 0
-          Owner: 0
-          SinceLoad: 0
-          Intern: 0
-        CounterValue: 0
-        ModuloValue: 0
-        HollowEffect: 0
-        PayXEffect: 0
-        MultiHit: 0
-        SFX:
-          Guid:
-            Data1: 0
-            Data2: 0
-            Data3: 0
-            Data4: 0
-          Path: 
-        ActivateNumber: 1
-        ORChoice: 0
-        Intent_Title: 
-        number: 
-        DynamicTargeting: 0
-        PriorityList: []
-        Duration: 1
-        DurationType:
-          Events: 35
-          TestType: 0
-          Owner: 2
-          BasicParam: 0
-        TriggerOnDurationEnd: 1
-        CancelOnDeath: 1
-        DynamicConditionInfos: []
-        LinkedEffect:
-          rid: -2
-        Actionner: {fileID: 0}
-        TargetForLinked_Player: []
-        TargetForLinked_Enemy: []
-        PayXValue: 0
-        ActivateLeft: 0
-        PreTargetPermanentView: []
-        PreTargetEnemySlotView: []
-        BypassEntryCondition: 0
-        Disabled: 0
-        EffectID: 507546fe-4821-4776-ae16-e1ce7623f4f7
-        targetModeInfo:
-          targetMode: 1
-          PlayerOrEnemy: 0
-          keyWordType: 0
-        TargetUpTo: 1
-        targetNumber: 1
-        targetLimitations: []
-    - rid: 8634821250838429842
-      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
-      data:
-        keyWordType: 19
-        keyWordValue: 0
+        - {fileID: 11400000, guid: 4f2df83f8a432f2449237390b58b194d, type: 2}
+        - {fileID: 11400000, guid: 4f2df83f8a432f2449237390b58b194d, type: 2}

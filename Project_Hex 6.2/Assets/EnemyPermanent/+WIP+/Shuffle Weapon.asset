@@ -256,7 +256,7 @@ MonoBehaviour:
         EventInfos:
         - Events: 22
           TestType: 0
-          Owner: 0
+          Owner: 1
           BasicParam: 0
         TypeOfCounter:
           CounterType: 0

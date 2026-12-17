@@ -26,7 +26,7 @@ MonoBehaviour:
   <Banish>k__BackingField: 0
   <Life>k__BackingField: 1
   <Power>k__BackingField: 0
-  <Armor>k__BackingField: 1
+  <Armor>k__BackingField: 3
   <NbRiposte>k__BackingField: 1
   <Durability>k__BackingField: 3
   <MaxDurability>k__BackingField: 3

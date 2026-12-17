@@ -50,7 +50,10 @@ MonoBehaviour:
   isBoss: 0
   EnemyRewardCardPool: {fileID: 0}
   EnemyPreset:
-  - {fileID: 11400000, guid: c0e42d1706159374ba5a536f855ed390, type: 2}
+  - {fileID: 11400000, guid: 49debf4bb61af974180df9f03ed3d5b4, type: 2}
+  - {fileID: 11400000, guid: c3c5ae0b9f9e4b24eb817aa6aeaa5e0c, type: 2}
+  - {fileID: 11400000, guid: c3c5ae0b9f9e4b24eb817aa6aeaa5e0c, type: 2}
+  - {fileID: 11400000, guid: 49debf4bb61af974180df9f03ed3d5b4, type: 2}
   WeaponZone: {fileID: 0}
   ShieldZone: {fileID: 0}
   SupportZone: {fileID: 0}

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7673c6f485dfa54c802241195118466, type: 3}
-  m_Name: Invoc Curse Ward
+  m_Name: CURSE WARD 0-2
   m_EditorClassIdentifier: 
   Title: Invoc Curse Ward
   Description: 'Ward: Any'
@@ -196,14 +196,8 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: A
-        DynamicTargeting: 1
-        PriorityList:
-        - priorityType: 6
-          Owner: 2
-          keyWordType: 0
-          Param: 1
-          ParamValue: 0
-          TargetConditions: []
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
         DurationType:
           Events: 0

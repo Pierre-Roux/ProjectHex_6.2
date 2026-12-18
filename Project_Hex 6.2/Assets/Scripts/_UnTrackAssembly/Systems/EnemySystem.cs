@@ -158,10 +158,7 @@ public class EnemySystem : Singleton<EnemySystem>
             else
             {
                 QueueEnemyTurnEffect(intent.Clone(), EffectToExec);
-            }
-
-            if (CombatSystem.Instance.Enemy_Permanents.Contains(enemySlotView))
-                enemySlotView.UpdateIntent();
+            }                
         }
 
         ExecEnemyTurnActionOnceGA execEnemyTurnActionOnceGA = new(EffectToExec);

@@ -478,6 +478,7 @@ public class EnemySlotView : MonoBehaviour
                 return;
             }
 
+            Debug.Log(this.PermanentData.Title + " est à la sequence " + sequenceIndex + " il y a " + IntentSequence.Count + " sequence");
             if (sequenceIndex >= IntentSequence.Count)
             {
                 if (LoopingSequence)
@@ -550,6 +551,10 @@ public class EnemySlotView : MonoBehaviour
                     UpdateIntentLogo(null); 
                 }
             }                
+        }
+        else
+        {
+            IntentAction = null;
         }
     }
 

@@ -624,6 +624,8 @@ public class CombatSystem : Singleton<CombatSystem>
             enemySlotView.TargetLocked = false;
             enemySlotView.VirtualTarget = null;
             enemySlotView.currentRiposte = enemySlotView.MaxRiposte;
+
+            enemySlotView.UpdateIntent();
         }
 
         foreach (PermanentView permanentView in Player_Permanents)

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4760418849425757309}
   - component: {fileID: 5771984269780792978}
   m_Layer: 0
-  m_Name: Elite_Aristocrat_t1
+  m_Name: Elite_Aristocrat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -63,20 +63,15 @@ MonoBehaviour:
   SupportZone: {fileID: 0}
   CoreSlot: {fileID: 4315666141863612670}
   EnemySlotGroupsGO: {fileID: 8030731713526826366}
-<<<<<<< HEAD:Project_Hex 6.2/Assets/Enemies/ELITE/Tier 1/Elite_Aristocrat_t1.prefab
-  IntentConstructDisplayGO: {fileID: 0}
-=======
   IntentConstructDisplayGO: {fileID: 7540676149951238432}
->>>>>>> main:Project_Hex 6.2/Assets/Enemies/ELITE/Elite_Aristocrat.prefab
   <IntentConstructs>k__BackingField:
   - rid: 3047188320285622356
   - rid: 1132276486417154126
   - rid: 3047188320285622357
   - rid: 1132276668488482896
   - rid: 8634821449625108574
-  - rid: 8634821483230920777
   ConstructSequence:
-  - F
+  - 
   - A
   - B
   - C
@@ -128,13 +123,6 @@ MonoBehaviour:
         EnemyData:
         - {fileID: 11400000, guid: 67e43bbdb8f72314dbcc70fca500db9e, type: 2}
         - {fileID: 11400000, guid: 67e43bbdb8f72314dbcc70fca500db9e, type: 2}
-<<<<<<< HEAD:Project_Hex 6.2/Assets/Enemies/ELITE/Tier 1/Elite_Aristocrat_t1.prefab
-    - rid: 8634821483230920777
-      type: {class: GenericIntentConstruct, ns: , asm: _UnTrackAssembly}
-      data:
-        number: F
-        EnemyData: []
-=======
 --- !u!1 &7540676149951238432
 GameObject:
   m_ObjectHideFlags: 0
@@ -181,7 +169,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::FixedSpriteLayout
   Spacing: 0.4
   YPosition: 0
->>>>>>> main:Project_Hex 6.2/Assets/Enemies/ELITE/Elite_Aristocrat.prefab
 --- !u!1 &8030731713526826366
 GameObject:
   m_ObjectHideFlags: 0

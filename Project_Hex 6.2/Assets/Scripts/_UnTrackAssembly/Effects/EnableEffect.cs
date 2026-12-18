@@ -85,12 +85,13 @@ public class EnableEffect : Effect
             }
         }
 
-        if (Actionner == null && actionnerType == ActionnerType.NONE)
+        if (actionnerType == ActionnerType.NONE)
         {
             if (targetModeInfo.targetMode == TargetMode.Manual)
             {
                 EnableGA enableGA = new(null, null);
                 enableGA.CardActionner = CardActionner;
+                enableGA.Actionner = Actionner;
                 enableGA.SourceEffect = this;
                 enableGA.ActivateToolTip = false;
                 enableGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_EnableSound : SFX;
@@ -103,6 +104,7 @@ public class EnableEffect : Effect
             {
                 EnableGA enableGA = new(PreTargetPermanentView, PreTargetEnemySlotView);
                 enableGA.CardActionner = CardActionner;
+                enableGA.Actionner = Actionner;
                 enableGA.SourceEffect = this;
                 enableGA.ActivateToolTip = ActivateToolTip;
                 enableGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_EnableSound : SFX;
@@ -112,6 +114,7 @@ public class EnableEffect : Effect
             {
                 EnableGA enableGA = new(ParentEffect.TargetForLinked_Player, ParentEffect.TargetForLinked_Enemy);
                 enableGA.CardActionner = CardActionner;
+                enableGA.Actionner = Actionner;
                 enableGA.SourceEffect = this;
                 enableGA.ActivateToolTip = ActivateToolTip;
                 enableGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_EnableSound : SFX;
@@ -125,6 +128,7 @@ public class EnableEffect : Effect
 
                 EnableGA enableGA = new(playerTargets, enemyTargets);
                 enableGA.CardActionner = CardActionner;
+                enableGA.Actionner = Actionner;
                 enableGA.SourceEffect = this;
                 enableGA.ActivateToolTip = ActivateToolTip;
                 enableGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_EnableSound : SFX;

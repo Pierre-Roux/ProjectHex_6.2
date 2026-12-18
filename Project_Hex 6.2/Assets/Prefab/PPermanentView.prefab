@@ -394,6 +394,7 @@ Transform:
   - {fileID: 6568221345035980212}
   - {fileID: 2490292341861307922}
   - {fileID: 4014619658707855213}
+  - {fileID: 210735064737205582}
   m_Father: {fileID: 5512188775583461209}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4584687650056087244
@@ -446,6 +447,7 @@ MonoBehaviour:
   PermanentSpriteRenderer: {fileID: 5728508307362772071}
   UniVisualEffect: {fileID: 8042010667029592042}
   WrapperGM: {fileID: 2137741748336007858}
+  PropertiesLogoDisplay: {fileID: 8884939091773893513}
   AuraSpriteRenderer: {fileID: 2924154871817865630}
   HealthText: {fileID: 6262918214128263930}
   PowerText: {fileID: 3195104239217419893}
@@ -1173,6 +1175,52 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &8884939091773893513
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 210735064737205582}
+  - component: {fileID: 6166181848094716640}
+  m_Layer: 0
+  m_Name: PropertiesLogoDisplay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &210735064737205582
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8884939091773893513}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -2.5, z: 0}
+  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5138291233004732974}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6166181848094716640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8884939091773893513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8743536308dff8b489759042a49373e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::FixedSpriteLayout
+  Spacing: 0.4
+  YPosition: 0
 --- !u!1 &8902370146718058708
 GameObject:
   m_ObjectHideFlags: 0
@@ -1277,3 +1325,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: _UnTrackAssembly::UniversalVisualEffects
   spriteRenderer: {fileID: 5728508307362772071}
+  UIImage: {fileID: 0}
+  uiMaterialTemplate: {fileID: 0}

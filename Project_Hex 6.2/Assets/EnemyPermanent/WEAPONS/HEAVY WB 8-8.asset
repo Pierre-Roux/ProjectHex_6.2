@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Title: Weapon
   Description: 'Deal 8 DMG | Ward: Core | Wardbreak | On Death: Invokes 2 4/4'
-  PermanentImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
-  SpriteImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
+  PermanentImage: {fileID: 21300000, guid: bb73985b8d22ae043aff5705febaf6de, type: 3}
+  SpriteImage: {fileID: 21300000, guid: bb73985b8d22ae043aff5705febaf6de, type: 3}
+  IntentConstructImage: {fileID: 21300000, guid: 9dbbf7345db79514f88ac058c4a1c9f1, type: 3}
   Life: 8
   Power: 8
   Armor: 0

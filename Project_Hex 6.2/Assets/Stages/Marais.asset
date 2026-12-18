@@ -16,7 +16,7 @@ MonoBehaviour:
   Tier: 1
   StageNavCardPool: {fileID: 11400000, guid: 4d658e19b99f9964c9ea3c6ebdc9e55d, type: 2}
   EnemiesTier1:
-  - {fileID: 5728494894741626448, guid: d73168e624cc0cb46a173e2d20f0c309, type: 3}
+  - {fileID: 5728494894741626448, guid: 181f23d2bf664af4dbc61d024abe2f19, type: 3}
   EnemiesTier2:
   - {fileID: 5728494894741626448, guid: 61f1bc49a51249146b0d4f540019a398, type: 3}
   - {fileID: 5728494894741626448, guid: d73168e624cc0cb46a173e2d20f0c309, type: 3}

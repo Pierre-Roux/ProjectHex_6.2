@@ -16,6 +16,7 @@ MonoBehaviour:
   Description: Deal 2 DMG | Multihit 2
   PermanentImage: {fileID: 21300000, guid: bb73985b8d22ae043aff5705febaf6de, type: 3}
   SpriteImage: {fileID: 21300000, guid: bb73985b8d22ae043aff5705febaf6de, type: 3}
+  IntentConstructImage: {fileID: 21300000, guid: f48eb06b35bb68b4e9ac0591e101cf46, type: 3}
   Life: 6
   Power: 2
   Armor: 0

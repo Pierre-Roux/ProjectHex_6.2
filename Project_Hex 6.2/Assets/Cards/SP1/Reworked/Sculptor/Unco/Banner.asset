@@ -15,13 +15,13 @@ MonoBehaviour:
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Banner
   <Description>k__BackingField: Whenever a Vessel you control deal DMG to an Enemy
-    Core, Draw 1 and your Weapons gain +1 PWR until end of turn
+    Core, your Weapons gain +1 PWR until end of turn
   <Rarity>k__BackingField: 1
-  <cost>k__BackingField: 2
+  <cost>k__BackingField: 1
   <GridCost>k__BackingField: 1
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: 7e612236957d81c4a8f4c03ea65cbfb4, type: 3}
-  <Money_Cost>k__BackingField: 50
+  <Money_Cost>k__BackingField: 30
   KeyWords:
   - rid: 4855037151783682098
   <Banish>k__BackingField: 0
@@ -315,7 +315,6 @@ MonoBehaviour:
         Disabled: 0
         EffectID: aca2ecbe-1016-4acb-a8e0-6aa76dd07628
         EffectGroups:
-        - rid: 2238251843555426382
         - rid: 2238251843555426383
     - rid: 2238251843555426381
       type: {class: DynamicConditionInfo, ns: , asm: Enums}
@@ -344,77 +343,6 @@ MonoBehaviour:
           CurrentParam: 0
         basicParam: 0
         currentParam: 0
-    - rid: 2238251843555426382
-      type: {class: DrawCardsEffect, ns: , asm: _UnTrackAssembly}
-      data:
-        ActivateToolTip: 1
-        Priority: 0
-        actionnerType: 0
-        EventInfos:
-        - Events: 0
-          TestType: 0
-          Owner: 0
-          BasicParam: 0
-        TypeOfCounter:
-          CounterType: 0
-          TestType: 0
-          Owner: 0
-          SinceLoad: 0
-          Intern: 0
-        CounterValue: 0
-        ModuloValue: 0
-        HollowEffect: 0
-        PayXEffect: 0
-        MultiHit: 0
-        SFX:
-          Guid:
-            Data1: 0
-            Data2: 0
-            Data3: 0
-            Data4: 0
-          Path: 
-        ActivateNumber: 1
-        ORChoice: 0
-        Intent_Title: 
-        number: 
-        DynamicTargeting: 0
-        PriorityList: []
-        Duration: 0
-        DurationType:
-          Events: 0
-          TestType: 0
-          Owner: 0
-          BasicParam: 0
-        TriggerOnDurationEnd: 0
-        CancelOnDeath: 1
-        DynamicConditionInfos: []
-        LinkedEffect:
-          rid: -2
-        Actionner: {fileID: 0}
-        TargetForLinked_Player: []
-        TargetForLinked_Enemy: []
-        PayXValue: 0
-        ActivateLeft: 0
-        PreTargetPermanentView: []
-        PreTargetEnemySlotView: []
-        BypassEntryCondition: 0
-        Disabled: 0
-        EffectID: 66d83bd8-743a-4f56-8742-b8f4b5378b36
-        drawAmount: 1
-        multiplyAmount: 1
-        DynamicAmountInfo:
-          DynamicAmount: 0
-          CounterType:
-            CounterType: 0
-            TestType: 0
-            Owner: 0
-            SinceLoad: 0
-            Intern: 0
-          TestType: 0
-          Enemy_Player: 0
-          BasicParam: 0
-          CardLocation: 0
-          CurrentParam: 0
     - rid: 2238251843555426383
       type: {class: AlterPowerEffect, ns: , asm: _UnTrackAssembly}
       data:

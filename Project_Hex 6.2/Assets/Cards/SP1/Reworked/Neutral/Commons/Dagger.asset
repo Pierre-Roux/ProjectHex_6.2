@@ -23,6 +23,7 @@ MonoBehaviour:
   <Money_Cost>k__BackingField: 0
   KeyWords:
   - rid: 4855037171066994795
+  - rid: 8634821449625108568
   <Banish>k__BackingField: 0
   <Life>k__BackingField: 3
   <Power>k__BackingField: 4
@@ -283,7 +284,7 @@ MonoBehaviour:
         PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
-        EffectID: 
+        EffectID: c2029d82-976a-4dfd-89f2-aed034d49fa8
         powerBased: 1
         damageAmount: 0
         multiplyAmount: 1
@@ -311,4 +312,9 @@ MonoBehaviour:
       type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
       data:
         keyWordType: 17
+        keyWordValue: 0
+    - rid: 8634821449625108568
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 19
         keyWordValue: 0

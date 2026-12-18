@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: PARASITE PRISON COCOON
   m_EditorClassIdentifier: 
   Title: Parasite Cocoon
-  Description: 
+  Description: When Paraiste Cocoon is sacrified, it Invokes a Cursed Prison | Decay
+    2
   PermanentImage: {fileID: 21300000, guid: 5608e7b1611ec334280ccbaca9cfc61a, type: 3}
   SpriteImage: {fileID: 21300000, guid: 5608e7b1611ec334280ccbaca9cfc61a, type: 3}
   Life: 5

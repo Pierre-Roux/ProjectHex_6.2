@@ -21,7 +21,7 @@ MonoBehaviour:
   <GridCost>k__BackingField: 2
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: a417aadf22939fc448801274e4cd8664, type: 3}
-  <Money_Cost>k__BackingField: 20
+  <Money_Cost>k__BackingField: 15
   KeyWords:
   - rid: 8634821206179840088
   - rid: 8634821206179840073
@@ -558,7 +558,7 @@ MonoBehaviour:
         Disabled: 0
         EffectID: 
         targetModeInfo:
-          targetMode: 0
+          targetMode: 1
           PlayerOrEnemy: 0
           keyWordType: 0
         TargetUpTo: 1

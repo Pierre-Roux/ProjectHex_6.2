@@ -15,13 +15,13 @@ MonoBehaviour:
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Silver Urn
   <Description>k__BackingField: Vessels you control gain +1 PWR if they have Armor
-    | When ~ EtB, Add 2 Armor to an Object
+    | When ~ EtB, Add 1 Armor to up to two Object
   <Rarity>k__BackingField: 1
   <cost>k__BackingField: 2
   <GridCost>k__BackingField: 1
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: 7e612236957d81c4a8f4c03ea65cbfb4, type: 3}
-  <Money_Cost>k__BackingField: 20
+  <Money_Cost>k__BackingField: 30
   KeyWords:
   - rid: 8634821250838429886
   <Banish>k__BackingField: 0
@@ -286,7 +286,7 @@ MonoBehaviour:
         BypassEntryCondition: 0
         Disabled: 0
         EffectID: dfc0a2fc-da6b-43fa-93f0-02b397e00c6d
-        amount: 2
+        amount: 1
         multiplyAmount: 1
         DynamicAmountInfo:
           DynamicAmount: 0
@@ -306,7 +306,7 @@ MonoBehaviour:
           PlayerOrEnemy: 1
           keyWordType: 0
         TargetUpTo: 1
-        targetNumber: 1
+        targetNumber: 2
         targetLimitations:
         - rid: 2787020481617199198
     - rid: 2787020481617199198

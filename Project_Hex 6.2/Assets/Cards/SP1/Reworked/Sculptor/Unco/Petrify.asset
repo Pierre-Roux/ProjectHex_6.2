@@ -20,7 +20,7 @@ MonoBehaviour:
   <GridCost>k__BackingField: 0
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: c19246b2cd83c09409e2a3ca326c7582, type: 3}
-  <Money_Cost>k__BackingField: 20
+  <Money_Cost>k__BackingField: 30
   KeyWords:
   - rid: 8634821267124912294
   <Banish>k__BackingField: 0
@@ -249,7 +249,7 @@ MonoBehaviour:
         ModuloValue: 0
         HollowEffect: 0
         PayXEffect: 0
-        MultiHit: 0
+        MultiHit: 1
         SFX:
           Guid:
             Data1: 0

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: BASIC 4-4 DYN
   m_EditorClassIdentifier: 
   Title: Weapon
-  Description: Deal 3 DMG
+  Description: Deal 4 DMG
   PermanentImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
   SpriteImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
-  Life: 3
-  Power: 3
+  Life: 4
+  Power: 4
   Armor: 0
   NbRiposte: 1
   IsCore: 0

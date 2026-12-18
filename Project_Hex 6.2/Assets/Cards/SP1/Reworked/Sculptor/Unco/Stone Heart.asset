@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: _UnTrackAssembly::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Stone Heart
-  <Description>k__BackingField: '-1 Energy | A: Add 3 Armor to an Object'
+  <Description>k__BackingField: '-1 Energy | A: Add 4 Armor to an Object'
   <Rarity>k__BackingField: 1
   <cost>k__BackingField: 0
   <GridCost>k__BackingField: 2
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: 7e612236957d81c4a8f4c03ea65cbfb4, type: 3}
-  <Money_Cost>k__BackingField: 20
+  <Money_Cost>k__BackingField: 30
   KeyWords:
   - rid: 8634821250838429901
   <Banish>k__BackingField: 0
@@ -388,7 +388,7 @@ MonoBehaviour:
         BypassEntryCondition: 0
         Disabled: 0
         EffectID: e4eb903e-fdfc-4566-8605-4c751a8671a6
-        amount: 3
+        amount: 4
         multiplyAmount: 1
         DynamicAmountInfo:
           DynamicAmount: 0

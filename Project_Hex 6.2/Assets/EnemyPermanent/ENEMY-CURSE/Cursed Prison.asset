@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: _UnTrackAssembly::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Cursed Prison
-  <Description>k__BackingField: When ~ EtB, an Object becomes Inert as long as ~
-    is on the Board
+  <Description>k__BackingField: When ~ EtB, a Vessel you control  becomes Inert as
+    long as ~ is on the Board
   <Rarity>k__BackingField: 0
   <cost>k__BackingField: 0
   <GridCost>k__BackingField: 0

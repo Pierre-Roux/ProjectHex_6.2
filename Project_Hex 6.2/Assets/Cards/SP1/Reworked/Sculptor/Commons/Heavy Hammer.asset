@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: _UnTrackAssembly::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Heavy Hammer
-  <Description>k__BackingField: 'A: Deal 7 DMG | Retain | Collateral'
+  <Description>k__BackingField: 'A: Deal 7 DMG | Retain | Wardbreak'
   <Rarity>k__BackingField: 0
   <cost>k__BackingField: 4
   <GridCost>k__BackingField: 3
@@ -22,6 +22,7 @@ MonoBehaviour:
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: a417aadf22939fc448801274e4cd8664, type: 3}
   <Money_Cost>k__BackingField: 15
   KeyWords:
+  - rid: 8634821472544096340
   - rid: 8634821206179840090
   - rid: 6565497959204257873
   - rid: 8634821206179840081
@@ -323,4 +324,9 @@ MonoBehaviour:
       type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
       data:
         keyWordType: 19
+        keyWordValue: 0
+    - rid: 8634821472544096340
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 20
         keyWordValue: 0

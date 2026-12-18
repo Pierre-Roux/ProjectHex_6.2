@@ -22,6 +22,7 @@ MonoBehaviour:
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: 4abe199c38bbffd4c8819da12bdb3c6c, type: 3}
   <Money_Cost>k__BackingField: 0
   KeyWords:
+  - rid: 8634821472544096401
   - rid: 8634821250838429821
   - rid: 3047188320285622422
   - rid: 3047188320285622423
@@ -491,3 +492,8 @@ MonoBehaviour:
           CurrentParam: 0
         basicParam: 0
         currentParam: 0
+    - rid: 8634821472544096401
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 20
+        keyWordValue: 0

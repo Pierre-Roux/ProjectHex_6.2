@@ -14,14 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Soul Reaver
-  <Description>k__BackingField: 'A: Deal 3 DMG | Sac another Object: Gain +1 PWR'
+  <Description>k__BackingField: 'A: Deal 2 DMG | Sacrifice another Object: ~ gains
+    +1PWR'
   <Rarity>k__BackingField: 0
   <cost>k__BackingField: 1
   <GridCost>k__BackingField: 2
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: 4abe199c38bbffd4c8819da12bdb3c6c, type: 3}
-  <Money_Cost>k__BackingField: 20
+  <Money_Cost>k__BackingField: 15
   KeyWords:
+  - rid: 8634821472544096351
+  - rid: 8634821472544096352
   - rid: 2787020254359322700
   <Banish>k__BackingField: 0
   <Life>k__BackingField: 3
@@ -536,3 +539,13 @@ MonoBehaviour:
         TargetUpTo: 1
         targetNumber: 1
         targetLimitations: []
+    - rid: 8634821472544096351
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 20
+        keyWordValue: 0
+    - rid: 8634821472544096352
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 19
+        keyWordValue: 0

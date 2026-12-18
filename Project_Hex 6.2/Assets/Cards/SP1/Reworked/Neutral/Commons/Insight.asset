@@ -14,14 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Insight
-  <Description>k__BackingField: Draw 1, Deal 1 DMG
+  <Description>k__BackingField: Draw 1, then deal 1 DMG
   <Rarity>k__BackingField: 0
   <cost>k__BackingField: 0
   <GridCost>k__BackingField: 0
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 0}
-  <Money_Cost>k__BackingField: 0
-  KeyWords: []
+  <Money_Cost>k__BackingField: 15
+  KeyWords:
+  - rid: 8634821472544096349
   <Banish>k__BackingField: 0
   <Life>k__BackingField: 0
   <Power>k__BackingField: 0
@@ -378,3 +379,8 @@ MonoBehaviour:
         TargetUpTo: 1
         targetNumber: 1
         targetLimitations: []
+    - rid: 8634821472544096349
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 14
+        keyWordValue: 0

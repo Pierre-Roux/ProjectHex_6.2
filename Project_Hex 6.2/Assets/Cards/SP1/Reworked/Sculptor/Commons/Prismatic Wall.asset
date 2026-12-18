@@ -23,6 +23,8 @@ MonoBehaviour:
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: 409d24fc0898ed64497bb3ef366576e0, type: 3}
   <Money_Cost>k__BackingField: 15
   KeyWords:
+  - rid: 8634821472544096341
+  - rid: 8634821472544096342
   - rid: 3878124350565777598
   <Banish>k__BackingField: 0
   <Life>k__BackingField: 10
@@ -373,3 +375,13 @@ MonoBehaviour:
         CardsToInvoc:
         - {fileID: 11400000, guid: a70d0c7edc7f7cb4c84fa0634b4f4168, type: 2}
         EnemyToInvoc: []
+    - rid: 8634821472544096341
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 20
+        keyWordValue: 0
+    - rid: 8634821472544096342
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 19
+        keyWordValue: 0

@@ -22,8 +22,8 @@ MonoBehaviour:
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: efb1c7e40235c2a42b0198bdbc4f93cc, type: 3}
   <Money_Cost>k__BackingField: 0
   KeyWords:
-  - rid: 3047188320285622440
   - rid: 8634821250838429827
+  - rid: 3047188320285622440
   <Banish>k__BackingField: 0
   <Life>k__BackingField: 1
   <Power>k__BackingField: 0

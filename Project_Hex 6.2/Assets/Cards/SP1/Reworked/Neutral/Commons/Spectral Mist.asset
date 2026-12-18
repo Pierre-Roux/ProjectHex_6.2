@@ -20,7 +20,7 @@ MonoBehaviour:
   <GridCost>k__BackingField: 0
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 0}
-  <Money_Cost>k__BackingField: 0
+  <Money_Cost>k__BackingField: 15
   KeyWords:
   - rid: 8634821267124912287
   <Banish>k__BackingField: 0

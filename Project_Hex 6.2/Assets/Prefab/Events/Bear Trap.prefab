@@ -543,4 +543,4 @@ MonoBehaviour:
   Enemy1: {fileID: 0}
   EnemyPool: []
   AlsoGainLifeOnGainMax: 0
-  PercentageofGainLife: 1
+  PercentageofGainLife: 0

@@ -574,12 +574,29 @@ public class EnemySlotView : MonoBehaviour
     {
         if (Lock)
         {
-
-            //IntentLogo.color = Color.red;
+            List<SpriteRenderer> Logos = new List<SpriteRenderer>();
+            Transform parent = IntentLogoDisplay.transform;
+            for (int i = parent.childCount - 1; i >= 0; i--)
+            {
+                Logos.Add(parent.GetChild(i).gameObject.GetComponent<SpriteRenderer>());
+            }
+            foreach (SpriteRenderer Logo in Logos)
+            {
+                Logo.color = Color.red;
+            }
         }
         else
         {
-            //IntentLogo.color = Color.orange;
+            List<SpriteRenderer> Logos = new List<SpriteRenderer>();
+            Transform parent = IntentLogoDisplay.transform;
+            for (int i = parent.childCount - 1; i >= 0; i--)
+            {
+                Logos.Add(parent.GetChild(i).gameObject.GetComponent<SpriteRenderer>());
+            }
+            foreach (SpriteRenderer Logo in Logos)
+            {
+                Logo.color = Color.orange;
+            }
         }
     }
 

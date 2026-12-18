@@ -26,9 +26,7 @@ MonoBehaviour:
   <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField: []
   RDMSequence: 0
-  <IntentSequence>k__BackingField:
-  - 
-  - A
+  <IntentSequence>k__BackingField: []
   LoopingSequence: 1
   SummonEPermanentSound:
     Guid:

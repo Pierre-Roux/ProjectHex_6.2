@@ -20,16 +20,17 @@ MonoBehaviour:
   <GridCost>k__BackingField: 0
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: bb7b6ce2f1a61144083daba5680fbcfe, type: 3}
-  <Money_Cost>k__BackingField: 20
+  <Money_Cost>k__BackingField: 30
   KeyWords:
   - rid: 2787020434817155160
+  <Banish>k__BackingField: 0
   <Life>k__BackingField: 0
   <Power>k__BackingField: 0
   <Armor>k__BackingField: 0
+  <NbRiposte>k__BackingField: 1
   <Durability>k__BackingField: 0
   <MaxDurability>k__BackingField: 1
   <PermanentImage>k__BackingField: {fileID: 0}
-  <permanentArea>k__BackingField: 0
   <IsSpell>k__BackingField: 1
   <Effects>k__BackingField:
   - rid: 2787020434817155161
@@ -265,6 +266,8 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: 
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
         DurationType:
           Events: 0
@@ -281,6 +284,8 @@ MonoBehaviour:
         TargetForLinked_Enemy: []
         PayXValue: 0
         ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
         EffectID: 
@@ -303,7 +308,6 @@ MonoBehaviour:
         targetModeInfo:
           targetMode: 3
           PlayerOrEnemy: 2
-          permanentArea: 0
           keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1

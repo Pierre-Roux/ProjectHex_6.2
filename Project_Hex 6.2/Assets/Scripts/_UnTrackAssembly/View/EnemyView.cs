@@ -14,6 +14,7 @@ public class EnemyView : MonoBehaviour
     [SerializeField] public EnemySlotView CoreSlot;
     [HideInInspector] public List<Effect> SetupEffects = new();
     [SerializeField] public GameObject EnemySlotGroupsGO;
+    [SerializeField] public GameObject IntentConstructDisplayGO;
 
     [field : SerializeReference, SR] public List<IntentConstruct> IntentConstructs { get; private set; }
     [SerializeField] public List<string> ConstructSequence = new();
@@ -29,5 +30,7 @@ public class EnemyView : MonoBehaviour
         {
             EnemySlotViewCreator.Instance.CreateEnemySlotViewCreator(enemy, true);
         }
+
+        EnemySystem.Instance.DisplayNextIntentConstruct();
     }
 }

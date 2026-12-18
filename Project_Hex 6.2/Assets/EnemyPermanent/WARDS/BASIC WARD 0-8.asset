@@ -16,6 +16,7 @@ MonoBehaviour:
   Description: 'Ward: Core'
   PermanentImage: {fileID: 21300000, guid: 0454dd059bab30744b3148c3490633ef, type: 3}
   SpriteImage: {fileID: 21300000, guid: 0454dd059bab30744b3148c3490633ef, type: 3}
+  IntentConstructImage: {fileID: 21300000, guid: 4a34cfc1346a79d429baf02b2eb12424, type: 3}
   Life: 8
   Power: 0
   Armor: 0

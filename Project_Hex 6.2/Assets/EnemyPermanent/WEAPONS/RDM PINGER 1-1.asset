@@ -16,6 +16,7 @@ MonoBehaviour:
   Description: 'Deal 1 DMG | On Death: Deal 1 DMG to a random Player Object'
   PermanentImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
   SpriteImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
+  IntentConstructImage: {fileID: 21300000, guid: f48eb06b35bb68b4e9ac0591e101cf46, type: 3}
   Life: 1
   Power: 1
   Armor: 0

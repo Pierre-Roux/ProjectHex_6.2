@@ -16,10 +16,11 @@ MonoBehaviour:
   Description: Ward:Core | Restore 2 at EoT
   PermanentImage: {fileID: 21300000, guid: 0454dd059bab30744b3148c3490633ef, type: 3}
   SpriteImage: {fileID: 21300000, guid: 0454dd059bab30744b3148c3490633ef, type: 3}
+  IntentConstructImage: {fileID: 21300000, guid: 4a34cfc1346a79d429baf02b2eb12424, type: 3}
   Life: 6
   Power: 0
   Armor: 0
-  NbRiposte: 0
+  NbRiposte: 1
   IsCore: 0
   KeyWords:
   - rid: 3047188320285622364

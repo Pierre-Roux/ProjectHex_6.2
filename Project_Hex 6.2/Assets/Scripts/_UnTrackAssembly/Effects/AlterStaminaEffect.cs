@@ -108,12 +108,13 @@ public class AlterStaminaEffect : Effect
             alterAmount = PayXValue;
         }
 
-        if (Actionner == null && actionnerType == ActionnerType.NONE)
+        if (actionnerType == ActionnerType.NONE)
         {
             if (targetModeInfo.targetMode == TargetMode.Manual)
             {
                 AlterStaminaGA alterStaminaGA = new(alterAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, null, null, null, targetModeInfo);
                 alterStaminaGA.CardActionner = CardActionner;
+                alterStaminaGA.Actionner = Actionner;
                 alterStaminaGA.SourceEffect = this;
                 alterStaminaGA.ActivateToolTip = false;
                 alterStaminaGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterDurabilitySound : SFX;
@@ -137,6 +138,7 @@ public class AlterStaminaEffect : Effect
             {
                 AlterStaminaGA alterStaminaGA = new(alterAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, PreTargetPermanentView, PreTargetEnemySlotView, ParentEffect.TargetForLinked_Card, targetModeInfo);
                 alterStaminaGA.CardActionner = CardActionner;
+                alterStaminaGA.Actionner = Actionner;
                 alterStaminaGA.SourceEffect = this;
                 alterStaminaGA.ActivateToolTip = ActivateToolTip;
                 alterStaminaGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterDurabilitySound : SFX;
@@ -146,6 +148,7 @@ public class AlterStaminaEffect : Effect
             {
                 AlterStaminaGA alterStaminaGA = new(alterAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, ParentEffect.TargetForLinked_Player, ParentEffect.TargetForLinked_Enemy, ParentEffect.TargetForLinked_Card, targetModeInfo);
                 alterStaminaGA.CardActionner = CardActionner;
+                alterStaminaGA.Actionner = Actionner;
                 alterStaminaGA.SourceEffect = this;
                 alterStaminaGA.ActivateToolTip = ActivateToolTip;
                 alterStaminaGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterDurabilitySound : SFX;
@@ -161,6 +164,7 @@ public class AlterStaminaEffect : Effect
 
                     AlterStaminaGA alterStaminaGA = new(alterAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, null, null, cardTargets, targetModeInfo);
                     alterStaminaGA.CardActionner = CardActionner;
+                    alterStaminaGA.Actionner = Actionner;
                     alterStaminaGA.SourceEffect = this;
                     alterStaminaGA.ActivateToolTip = ActivateToolTip;
                     alterStaminaGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterDurabilitySound : SFX;
@@ -168,13 +172,14 @@ public class AlterStaminaEffect : Effect
                 }
                 else
                 {
-                    var (playerTargets, enemyTargets) = TargetSystem.GetTargets(targetModeInfo, null, this);
+                    var (playerTargets, enemyTargets) = TargetSystem.GetTargets(targetModeInfo, Actionner, this);
 
                     TargetForLinked_Player = playerTargets;
                     TargetForLinked_Enemy = enemyTargets;
 
                     AlterStaminaGA alterStaminaGA = new(alterAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, playerTargets, enemyTargets, null, targetModeInfo);
                     alterStaminaGA.CardActionner = CardActionner;
+                    alterStaminaGA.Actionner = Actionner;
                     alterStaminaGA.SourceEffect = this;
                     alterStaminaGA.ActivateToolTip = ActivateToolTip;
                     alterStaminaGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterDurabilitySound : SFX;

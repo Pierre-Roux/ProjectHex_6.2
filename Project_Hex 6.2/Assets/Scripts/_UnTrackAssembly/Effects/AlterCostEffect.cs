@@ -104,12 +104,13 @@ public class AlterCostEffect : Effect
 
         Disabled = false;
 
-        if (Actionner == null && actionnerType == ActionnerType.NONE)
+        if (actionnerType == ActionnerType.NONE)
         {
             if (targetModeInfo.targetMode == TargetMode.Manual && targetModeInfo.PlayerOrEnemy == Enemy_Player_ENUM.Card)
             {
                 AlterCardCostGA alterCardCostGA = new(alterAmount, multiplyAmount, DynamicAmountInfo, passive, null, targetModeInfo);
                 alterCardCostGA.CardActionner = CardActionner;
+                alterCardCostGA.Actionner = Actionner;
                 alterCardCostGA.SourceEffect = this;
                 alterCardCostGA.ActivateToolTip = false;
                 alterCardCostGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterCostSound : SFX;
@@ -122,6 +123,7 @@ public class AlterCostEffect : Effect
             {
                 AlterCardCostGA alterCardCostGA = new(alterAmount, multiplyAmount, DynamicAmountInfo, passive, ParentEffect.TargetForLinked_Card, targetModeInfo);
                 alterCardCostGA.CardActionner = CardActionner;
+                alterCardCostGA.Actionner = Actionner;
                 alterCardCostGA.SourceEffect = this;
                 alterCardCostGA.ActivateToolTip = ActivateToolTip;
                 alterCardCostGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterCostSound : SFX;
@@ -129,12 +131,13 @@ public class AlterCostEffect : Effect
             }
             else
             {
-                var cardsTargets = TargetSystem.GetCardsTargets(targetModeInfo, null, IncludeCardsInDeck);
+                var cardsTargets = TargetSystem.GetCardsTargets(targetModeInfo, CardActionner, IncludeCardsInDeck);
 
                 TargetForLinked_Card = cardsTargets;
 
                 AlterCardCostGA alterCardCostGA = new(alterAmount, multiplyAmount, DynamicAmountInfo, passive, cardsTargets, targetModeInfo);
                 alterCardCostGA.CardActionner = CardActionner;
+                alterCardCostGA.Actionner = Actionner;
                 alterCardCostGA.SourceEffect = this;
                 alterCardCostGA.ActivateToolTip = ActivateToolTip;
                 alterCardCostGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterCostSound : SFX;

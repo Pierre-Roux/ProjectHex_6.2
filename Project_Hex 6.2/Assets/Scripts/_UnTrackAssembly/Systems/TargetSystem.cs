@@ -1508,23 +1508,13 @@ public class TargetSystem : Singleton<TargetSystem>
             }
             else
             {
-                if (Input.GetMouseButtonDown(0)) // 0 = clic gauche 1 = clic droit
+                if (Input.GetMouseButtonDown(0))
                 {
                     Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-                    RaycastHit[] hits = Physics.RaycastAll(ray, 15f, CardviewTargetingLayerMask);
 
-                    bool hitTargetingLayerMask = false;
-                    RaycastHit raycastHit = new RaycastHit();
-
-                    foreach (var hit in hits)
-                    {
-                        if (hit.collider != null)
-                        {
-                            hitTargetingLayerMask = true;
-                            raycastHit = hit;
-                        }
-                    }
-                    if (hitTargetingLayerMask && raycastHit.collider != null && raycastHit.transform.TryGetComponent(out CardView cardView))
+                    if (Physics.Raycast(ray, out RaycastHit raycastHit, 15f, CardviewTargetingLayerMask)
+                        && raycastHit.collider != null
+                        && raycastHit.transform.TryGetComponent(out CardView cardView))
                     {
                         if (PassesAllLimitations(CurrentLimitations, cardView.Card, null, null))
                         {
@@ -1550,7 +1540,7 @@ public class TargetSystem : Singleton<TargetSystem>
                             }
                         }
                     }
-                }                
+                }             
             }
         }
         else

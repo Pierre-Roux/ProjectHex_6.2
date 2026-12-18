@@ -32,17 +32,6 @@ public class CombatSystem : Singleton<CombatSystem>
 
     [SerializeField] public PowerGridUI PowerGridUI;
 
-    [SerializeField] public Sprite DamageMonoSprite;
-    [SerializeField] public Sprite DamageMultiSprite;
-    [SerializeField] public Sprite DamageAOESprite;
-    [SerializeField] public Sprite LifeLossSprite;
-    [SerializeField] public Sprite HealSprite;
-    [SerializeField] public Sprite BuffSprite;
-    [SerializeField] public Sprite DebuffSprite;
-    [SerializeField] public Sprite WardSprite;
-    [SerializeField] public Sprite InvocSprite;
-    [SerializeField] public Sprite DeathTriggerSprite;
-    [SerializeField] public Sprite WardbreakSprite;
 
     [HideInInspector] public int MaxPowerGrid;
     [HideInInspector] public int CurrentPowerGrid;
@@ -284,8 +273,11 @@ public class CombatSystem : Singleton<CombatSystem>
 
     public void RemovePassive(GameObject Owner)
     {
-        Passives.RemoveAll(x => x.owner == Owner);
-        PassivesChanged?.Invoke();
+        if (Passives.Exists(x => x.owner == Owner))
+        {
+            Passives.RemoveAll(x => x.owner == Owner);
+            PassivesChanged?.Invoke();            
+        }
     }
 
     //Utils
@@ -354,7 +346,6 @@ public class CombatSystem : Singleton<CombatSystem>
 
                     if (InvocKeyword == null)
                     {
-                        Debug.Log("StatReset");
                         diePermanentGA.PermanentView.CardReferenceArchive.ResetBonusStat();
                         CardSystem.Instance.ExhaustPile.Add(diePermanentGA.PermanentView.CardReferenceArchive);
                     }
@@ -406,7 +397,7 @@ public class CombatSystem : Singleton<CombatSystem>
                         RuntimeManager.PlayOneShot(destroyPermanentGA.PermanentView.CardReferenceArchive.DieSound);
                     }
 
-                    Debug.Log("StatReset");
+                    Debug.Log("TagX");
                     diePermanentGA.PermanentView.CardReferenceArchive.ResetBonusStat();
 
                     newCardView.transform.DOScale(0, 0.01f);
@@ -633,6 +624,8 @@ public class CombatSystem : Singleton<CombatSystem>
             enemySlotView.TargetLocked = false;
             enemySlotView.VirtualTarget = null;
             enemySlotView.currentRiposte = enemySlotView.MaxRiposte;
+
+            enemySlotView.UpdateIntent();
         }
 
         foreach (PermanentView permanentView in Player_Permanents)

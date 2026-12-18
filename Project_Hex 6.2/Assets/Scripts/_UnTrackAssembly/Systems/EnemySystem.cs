@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
+using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 using UnityEngine;
 
 public enum TargetingMode
@@ -157,10 +158,7 @@ public class EnemySystem : Singleton<EnemySystem>
             else
             {
                 QueueEnemyTurnEffect(intent.Clone(), EffectToExec);
-            }
-
-            if (CombatSystem.Instance.Enemy_Permanents.Contains(enemySlotView))
-                enemySlotView.UpdateIntent();
+            }                
         }
 
         ExecEnemyTurnActionOnceGA execEnemyTurnActionOnceGA = new(EffectToExec);
@@ -979,6 +977,83 @@ public class EnemySystem : Singleton<EnemySystem>
         yield return null;
     }
 
+    public void DisplayNextIntentConstruct()
+    {
+        bool hasConstructs = enemyView.IntentConstructs != null && enemyView.IntentConstructs.Count != 0;
+        bool hasSequence = enemyView.ConstructSequence != null && enemyView.ConstructSequence.Count != 0;
+        if (!CombatSystem.Instance.Win && hasConstructs && hasSequence)
+        {
+            bool sequenceFinished = false;
+            int IndexPlusUn = 0;
+            if (enemyView.sequenceIndex >= enemyView.ConstructSequence.Count)
+            {
+                if (enemyView.LoopingSequence)
+                    IndexPlusUn = 0;
+                else
+                    sequenceFinished = true;
+            }
+            else
+            {
+                IndexPlusUn = enemyView.sequenceIndex;
+            }
+
+            if (!sequenceFinished)
+            {
+                string currentKey = enemyView.ConstructSequence[IndexPlusUn];
+                if (currentKey != "")
+                {
+                    Transform parent = enemyView.IntentConstructDisplayGO.transform;
+                    for (int i = parent.childCount - 1; i >= 0; i--)
+                    {
+                        Destroy(parent.GetChild(i).gameObject);
+                    }
+                    IntentConstruct selected = enemyView.IntentConstructs.Find(ic => ic.number == currentKey);
+                    if (selected == null)
+                    {
+                        Debug.LogWarning($"No IntentConstruct found for key '{currentKey}'");
+                    }
+                    else
+                    {
+                        List<Sprite> spritesToDisplay = new List<Sprite>();
+                        foreach (EnemyPermanentData data in selected.EnemyData)
+                        {
+                            if (!spritesToDisplay.Contains(data.IntentConstructImage))
+                            {
+                                spritesToDisplay.Add(data.IntentConstructImage);
+                            }
+                        }
+                        foreach (Sprite sprite in spritesToDisplay)
+                        {
+                            IconCreator.Instance.CreateIconIntent(sprite,enemyView.IntentConstructDisplayGO.transform);
+                        }
+                    }
+                }
+                else
+                {
+                    Transform parent = enemyView.IntentConstructDisplayGO.transform;
+                    for (int i = parent.childCount - 1; i >= 0; i--)
+                    {
+                        Destroy(parent.GetChild(i).gameObject);
+                    }
+                }           
+            }
+            else
+            {
+                Transform parent = enemyView.IntentConstructDisplayGO.transform;
+                for (int i = parent.childCount - 1; i >= 0; i--)
+                {
+                    Destroy(parent.GetChild(i).gameObject);
+                }              
+            }
+        }
+
+        FixedSpriteLayout fixedSpriteLayout = enemyView.IntentConstructDisplayGO.GetComponent<FixedSpriteLayout>();
+        if (fixedSpriteLayout != null)
+        {
+            StartCoroutine(fixedSpriteLayout.RefreshLayout());
+        }
+    }
+
     private IEnumerator PerformIntentConstructPerformer(SpawnConstructGA spawnConstructGA)
     {
         bool hasConstructs = enemyView.IntentConstructs != null && enemyView.IntentConstructs.Count != 0;
@@ -1018,6 +1093,8 @@ public class EnemySystem : Singleton<EnemySystem>
         }
 
         enemyView.sequenceIndex++;
+        DisplayNextIntentConstruct();
+        
         yield return null;
     }
 

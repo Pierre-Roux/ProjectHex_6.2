@@ -16,6 +16,7 @@ MonoBehaviour:
   Description: Decay 3 | When ~is Sac, deal 3 DMG to all your Objects
   PermanentImage: {fileID: 21300000, guid: 88d9081bc9478c145aff347c037381cb, type: 3}
   SpriteImage: {fileID: 21300000, guid: 88d9081bc9478c145aff347c037381cb, type: 3}
+  IntentConstructImage: {fileID: 21300000, guid: b7141dc0363c032468af2a261c8ae632, type: 3}
   Life: 8
   Power: 0
   Armor: 0
@@ -25,6 +26,7 @@ MonoBehaviour:
   - rid: 7417296053948383312
   - rid: 7417296053948383313
   - rid: 1132276486417154132
+  <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
   - rid: 1132276486417154131
   - rid: 7417296053948383316

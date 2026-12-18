@@ -416,6 +416,101 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &80832745
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 80832746}
+  - component: {fileID: 80832747}
+  m_Layer: 0
+  m_Name: IconsCreator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &80832746
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 80832745}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1318395328}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &80832747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 80832745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f3e45db856f737498d6f38b4dd2c4c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: _UnTrackAssembly::IconCreator
+  IconPrefab: {fileID: 7556776122307987993, guid: b0235145fdac714418542b090b6e2bfb, type: 3}
+  DeathTriggerSprite: {fileID: 21300000, guid: 33482b9de64d6ed43aa2c113baa4e9bd, type: 3}
+  SacTriggerSprite: {fileID: 21300000, guid: 09e59005228f84b4da0fa3eb92820b90, type: 3}
+  OnSelfDamagedTriggerSprite: {fileID: 0}
+  WardBreakSprite: {fileID: 21300000, guid: c25b7d9ae8236ca44880ec6b85a2591b, type: 3}
+  Inert1Sprite: {fileID: 21300000, guid: ba5aaad7d06e01742b56e17b52132d65, type: 3}
+  Inert2Sprite: {fileID: 21300000, guid: 6a037b0b8e5b3d0469811d2338594475, type: 3}
+  Inert3Sprite: {fileID: 21300000, guid: f75e4954b74131c4cbfe183ad991f28f, type: 3}
+  Inert4Sprite: {fileID: 21300000, guid: c99fc026d04fabe48ab2405ea54105dd, type: 3}
+  Inert5Sprite: {fileID: 21300000, guid: 03c81200245281a4fb3102068d9adfd8, type: 3}
+  InertSprite: {fileID: 21300000, guid: 9f635db878f3da642b02b64035e6f4b0, type: 3}
+  HealSelfSprite: {fileID: 21300000, guid: 8ef7d789845d5a84198eb1496060800c, type: 3}
+  DynamicTargetingSprite: {fileID: 21300000, guid: 9ccf15be0f5841740892186402a68da7, type: 3}
+  BanishOnKillSprite: {fileID: 21300000, guid: 43f0a13cfec7d0e4fa2b8659b57579ed, type: 3}
+  Charging1Sprite: {fileID: 21300000, guid: f370603017aa0d040b374b560adadf4e, type: 3}
+  Charging2Sprite: {fileID: 21300000, guid: 340c41e26bbbd9b4b95303b7b58dc517, type: 3}
+  Charging3Sprite: {fileID: 21300000, guid: 2d4936728430eab4d896da505a4d57fb, type: 3}
+  Charging4Sprite: {fileID: 0}
+  Charging5Sprite: {fileID: 0}
+  WardingSprite: {fileID: 21300000, guid: 67cdf402e663c9c47af0de880d78c67d, type: 3}
+  DecaySprite1: {fileID: 21300000, guid: 01e4231db5eaf9f49bcfa3007ac68fbb, type: 3}
+  DecaySprite2: {fileID: 21300000, guid: 8a7c5ff7a0641924092e1a831ce50cf8, type: 3}
+  DecaySprite3: {fileID: 21300000, guid: 82f764e4d16a45642b581e7604d79f76, type: 3}
+  DecaySprite4: {fileID: 21300000, guid: 5653ebba879e2134e93a6164cacd56f2, type: 3}
+  DecaySprite5: {fileID: 21300000, guid: 7d89363144e237b44893953fd1e367a8, type: 3}
+  TaxSprite: {fileID: 21300000, guid: b20d52ad8ab810d499fc733bd77d6c4f, type: 3}
+  PingSprite: {fileID: 21300000, guid: 67b614b9b12477f4c8d4e82f69707b44, type: 3}
+  Ripost2Sprite: {fileID: 21300000, guid: 95254be8b7d67854689fb0df04cd9c80, type: 3}
+  Ripost3Sprite: {fileID: 21300000, guid: 1518ae1569c45c644ae1a753586663e1, type: 3}
+  RipostInfSprite: {fileID: 21300000, guid: ead9bd04bea6aee48a1e1ee03b2a259c, type: 3}
+  RipostStaticSprite: {fileID: 21300000, guid: 6df4dd5dfb114de4382047a61571c969, type: 3}
+  ScalingSprite: {fileID: 21300000, guid: 181f41173476c914687ca667edea47ea, type: 3}
+  ThornsSprite: {fileID: 21300000, guid: 7e13663e3ec3a82428d66ff8b0253727, type: 3}
+  RangedSprite: {fileID: 21300000, guid: db764f7294267ef458b20b4e5c6547e6, type: 3}
+  Buffed1Sprite: {fileID: 21300000, guid: 6d5ea6c184d646b40bb4104601087c2e, type: 3}
+  Buffed2Sprite: {fileID: 21300000, guid: 239b46d0c25c1ca47810741a34db7a91, type: 3}
+  Buffed3Sprite: {fileID: 21300000, guid: d052e9df8c13684409793518b7d6b4ac, type: 3}
+  Debuffed1Sprite: {fileID: 21300000, guid: 9f9a3917348eacf4a8eb5bb7a97308b7, type: 3}
+  Debuffed2Sprite: {fileID: 21300000, guid: 2b5e44050f9716c44ad25346e11426e2, type: 3}
+  Debuffed3Sprite: {fileID: 21300000, guid: 391dded314b62f542bf79f6767846314, type: 3}
+  DamageMonoSprite: {fileID: 21300000, guid: a7a04876a064ae04fb5c4f90410e3885, type: 3}
+  DamageMultiSprite: {fileID: 21300000, guid: 5f76ed9de91af4748b51d51c47d36d0b, type: 3}
+  DamageAOESprite: {fileID: 21300000, guid: 48c69e4351e45ff4f90f65bd2eea1403, type: 3}
+  LifeLossSprite: {fileID: 21300000, guid: a35ec8a31bdb88847b541dc018243a22, type: 3}
+  HealOtherSprite: {fileID: 21300000, guid: 9fd361d9e33b2b04c85f6483b881e5fe, type: 3}
+  BuffSprite: {fileID: 21300000, guid: 74037c9acf8a6b8429088ee94d1d5116, type: 3}
+  DebuffSprite: {fileID: 21300000, guid: 51f638b7b8283f348b7e0e53c29938ff, type: 3}
+  WardSprite: {fileID: 21300000, guid: b41183009003fda4caae85c62d91d9b4, type: 3}
+  InvocSprite: {fileID: 21300000, guid: d445673c5e316cb49b44d8e48e3c97a9, type: 3}
+  InvocCurseSprite: {fileID: 21300000, guid: c8a588c54837b7b4b8efe8cbe2072b69, type: 3}
+  DiscardSprite: {fileID: 21300000, guid: 3b9804ffa19ffe3408cb89f2b0faa9e6, type: 3}
 --- !u!1 &94282844
 GameObject:
   m_ObjectHideFlags: 0
@@ -2618,7 +2713,7 @@ MonoBehaviour:
   - m_EditModeType: 1
     m_Knots:
     - Position:
-        x: 3
+        x: 4.5
         y: 0.25
         z: 0
       TangentIn:
@@ -2654,7 +2749,7 @@ MonoBehaviour:
           z: -0
           w: 0.7071072
     - Position:
-        x: -3
+        x: -4.5
         y: 0.25
         z: 0
       TangentIn:
@@ -6687,17 +6782,6 @@ MonoBehaviour:
   HidePanelVictoryBtn: {fileID: 788306236}
   TurnCounter: {fileID: 1026812563}
   PowerGridUI: {fileID: 170836939}
-  DamageMonoSprite: {fileID: 21300000, guid: 5667da58d2d51e0479da2857396472f9, type: 3}
-  DamageMultiSprite: {fileID: 21300000, guid: 83c947baf151c444b9e578aafc67e712, type: 3}
-  DamageAOESprite: {fileID: 21300000, guid: 386d091ee9233a44a9dbb7e43ba51e46, type: 3}
-  LifeLossSprite: {fileID: 21300000, guid: a35ec8a31bdb88847b541dc018243a22, type: 3}
-  HealSprite: {fileID: 21300000, guid: d375a924bd00f9147b2f15723e6405ae, type: 3}
-  BuffSprite: {fileID: 21300000, guid: 9fd7aca7e6f1b0c41a58dfd230e0a091, type: 3}
-  DebuffSprite: {fileID: 21300000, guid: b57ecac11926f0743a7f65940e400a05, type: 3}
-  WardSprite: {fileID: 21300000, guid: 71928cf0195f70040950b7721cdbc4ee, type: 3}
-  InvocSprite: {fileID: 21300000, guid: aa943588e4a87d74a9c1fd832848fbde, type: 3}
-  DeathTriggerSprite: {fileID: 21300000, guid: 33482b9de64d6ed43aa2c113baa4e9bd, type: 3}
-  WardbreakSprite: {fileID: 21300000, guid: cb62d67475addba4499585be5491dd26, type: 3}
   MaxPowerGrid: 0
   CurrentPowerGrid: 0
   Passives: []
@@ -7278,6 +7362,7 @@ Transform:
   - {fileID: 1996629011}
   - {fileID: 987870175}
   - {fileID: 839244692}
+  - {fileID: 80832746}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1325316472
@@ -11293,6 +11378,7 @@ MonoBehaviour:
   SupportZone: {fileID: 0}
   CoreSlot: {fileID: 0}
   EnemySlotGroupsGO: {fileID: 0}
+  IntentConstructDisplayGO: {fileID: 0}
   <IntentConstructs>k__BackingField: []
   ConstructSequence: []
   LoopingSequence: 0
@@ -13090,6 +13176,7 @@ MonoBehaviour:
   SupportZone: {fileID: 0}
   CoreSlot: {fileID: 0}
   EnemySlotGroupsGO: {fileID: 0}
+  IntentConstructDisplayGO: {fileID: 0}
   <IntentConstructs>k__BackingField: []
   ConstructSequence: []
   LoopingSequence: 0

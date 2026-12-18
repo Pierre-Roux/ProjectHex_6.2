@@ -14,13 +14,16 @@ public class EnemySlotView : MonoBehaviour
     [SerializeField] public TMP_Text LifeText;
     [SerializeField] public TMP_Text PowerText;
     [SerializeField] TMP_Text ArmorText;
-    [SerializeField] public SpriteRenderer IntentLogo;
-    [SerializeField] public SpriteRenderer DownLogo;
     [SerializeField] public SpriteRenderer LockLogo;
     [SerializeField] public SpriteRenderer spriteRenderer;
     [SerializeField] public UniversalVisualEffects UniVisualEffect;
     [SerializeField] SpriteRenderer AuraSpriteRenderer;
     [SerializeField] public GameObject ShieldVisual;
+    [SerializeField] public GameObject PropertiesLogoDisplay;
+    [HideInInspector] public FixedSpriteLayout PropertiesFixedSpriteLayout;
+    [SerializeField] public GameObject IntentLogoDisplay;
+    [HideInInspector] public FixedSpriteLayout IntentFixedSpriteLayout;
+    
     [SerializeField] public bool UnShieldable;
 
     [SerializeField] public EventReference DieSound;
@@ -112,64 +115,6 @@ public class EnemySlotView : MonoBehaviour
         LoopingSequence = PermanentData.LoopingSequence;
         deactivateAuraVisual();
 
-        // Gestion des logos
-        DownLogo.sprite = null;
-        foreach (Effect effect in PossibleIntent)
-        {
-            if (ContainsDeathTrigger(effect))
-            {
-                DownLogo.sprite = combatSystem.DeathTriggerSprite;
-                break;
-            }
-        }
-
-        var WardbreakKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Collateral);
-        if (WardbreakKeyword != null)
-        {
-            DownLogo.sprite = combatSystem.WardbreakSprite;
-        }
-
-        if (DownLogo.sprite == null)
-        {
-            DownLogo.gameObject.SetActive(false);
-        }
-
-        UpdateLockLogo(false);
-        UpdateInertVisual();
-
-        // Gestion de l'affichage des textes
-        bool HasPower = true;
-        var SupportKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support);
-        if (SupportKeyword != null)
-        {
-            HasPower = false;
-        }
-        /*foreach (Effect effect in PossibleIntent)
-        {
-            if (ContainsPowerBasedDamage(effect))
-            {
-                HasPower = true;
-                break;
-            }
-        }*/
-        if (HasPower)
-        {
-            PowerText.gameObject.SetActive(true);
-        }
-        else
-        {
-            PowerText.gameObject.SetActive(false);
-            LifeText.transform.localPosition = new Vector3(0, -0.2f, 0);
-        }
-        if (currentArmor > 0)
-        {
-            ArmorText.gameObject.SetActive(true);
-        }
-        else
-        {
-            ArmorText.gameObject.SetActive(false);
-        }
-
         var WardKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Ward);
         if (WardKeyword != null)
         {
@@ -186,10 +131,173 @@ public class EnemySlotView : MonoBehaviour
 
         if (IsCore)
         {
-            DownLogo.gameObject.SetActive(false);
-            IntentLogo.gameObject.SetActive(false);
             KeyWord keyWord = new(KeyWordType.Core, 0);
             KeyWords.Add(keyWord);
+        }
+
+        // Gestion des logos
+        PropertiesFixedSpriteLayout = PropertiesLogoDisplay.GetComponent<FixedSpriteLayout>();
+        IntentFixedSpriteLayout = IntentLogoDisplay.GetComponent<FixedSpriteLayout>();
+
+        Transform parent = PropertiesLogoDisplay.transform;
+        for (int i = parent.childCount - 1; i >= 0; i--)
+        {
+            Destroy(parent.GetChild(i).gameObject);
+        }
+        parent = IntentLogoDisplay.transform;
+        for (int i = parent.childCount - 1; i >= 0; i--)
+        {
+            Destroy(parent.GetChild(i).gameObject);
+        }
+
+
+        foreach (Effect effect in PossibleIntent)
+        {
+            if (effect.ContainsDeathTrigger())
+            {
+                IconCreator.Instance.CreateIcon(0,"DeathTrigger", PropertiesLogoDisplay.transform);
+                break;
+            }
+        }
+
+        foreach (Effect effect in PossibleIntent)
+        {
+            if (effect.ContainsSacTrigger())
+            {
+                IconCreator.Instance.CreateIcon(0,"SacTrigger", PropertiesLogoDisplay.transform);
+                break;
+            }
+        }
+
+        foreach (Effect effect in PossibleIntent)
+        {
+            if (effect.ContainsOnSelfDamagedTrigger())
+            {
+                //IconCreator.Instance.CreateIcon(0,"OnSelfDamageTrigger", PropertiesLogoDisplay.transform);
+                break;
+            }
+        }
+
+        foreach (Effect effect in PossibleIntent)
+        {
+            if (effect.ContainsDynamicTargeting())
+            {
+                IconCreator.Instance.CreateIcon(0,"DynamicTargeting", PropertiesLogoDisplay.transform);
+            }
+        }
+
+        foreach (Effect effect in PossibleIntent)
+        {
+            if (effect.ContainsHealSelf())
+            {
+                IconCreator.Instance.CreateIcon(0,"HealSelf", PropertiesLogoDisplay.transform);
+            }
+        }
+
+        foreach (Effect effect in PossibleIntent)
+        {
+            if (effect.ContainsThornsEffect())
+            {
+                IconCreator.Instance.CreateIcon(0,"Thorns", PropertiesLogoDisplay.transform);
+            }
+        }
+
+        foreach (Effect effect in PossibleIntent)
+        {
+            if (effect.ContainsPingEffect())
+            {
+                IconCreator.Instance.CreateIcon(0,"Ping", PropertiesLogoDisplay.transform);
+            }
+        }
+
+        foreach (Effect effect in PossibleIntent)
+        {
+            if (effect.ContainsTaxEffect())
+            {
+                IconCreator.Instance.CreateIcon(0,"Tax", PropertiesLogoDisplay.transform);
+            }
+        }
+
+        foreach (Effect effect in PossibleIntent)
+        {
+            if (effect.ContainsScalingEffect())
+            {
+                IconCreator.Instance.CreateIcon(0,"Scaling", PropertiesLogoDisplay.transform);
+            }
+        }
+
+        if (PlayerShielded.Count > 0 || EnemyShielded.Count > 0)
+        {
+            IconCreator.Instance.CreateIcon(0,"Warding", PropertiesLogoDisplay.transform);
+        }
+
+        var WardbreakKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Collateral);
+        if (WardbreakKeyword != null)
+        {
+            IconCreator.Instance.CreateIcon(0,"WardBreak", PropertiesLogoDisplay.transform);
+        }
+
+        var RangeKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Range);
+        if (RangeKeyword != null)
+        {
+            IconCreator.Instance.CreateIcon(0,"Ranged", PropertiesLogoDisplay.transform);
+        }
+
+        var DecayKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Decay);
+        if (DecayKeyword != null)
+        {
+            IconCreator.Instance.CreateIcon(DecayKeyword.keyWordValue,"Decay", PropertiesLogoDisplay.transform);
+        }
+
+        var SupportKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support);
+        if (MaxRiposte != 1 && !IsCore && SupportKeyword == null)
+        {
+            IconCreator.Instance.CreateIcon(MaxRiposte,"Ripost", PropertiesLogoDisplay.transform);
+        }
+
+        if (IntentFixedSpriteLayout != null)
+        {
+            StartCoroutine(IntentFixedSpriteLayout.RefreshLayout());
+        }
+        if (PropertiesFixedSpriteLayout != null)
+        {
+            StartCoroutine(PropertiesFixedSpriteLayout.RefreshLayout());
+        }
+
+        UpdateLockLogo(false);
+        UpdateInertVisual();
+
+        // Gestion de l'affichage des textes
+        bool HasPower = true;
+        SupportKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support);
+        if (SupportKeyword != null)
+        {
+            HasPower = false;
+        }
+        /*foreach (Effect effect in PossibleIntent)
+        {
+            if (ContainsPowerBasedDamage(effect))
+            {
+                HasPower = true;
+                break;
+            }
+        }*/
+        if (HasPower && !IsCore)
+        {
+            PowerText.gameObject.SetActive(true);
+        }
+        else
+        {
+            PowerText.gameObject.SetActive(false);
+            LifeText.transform.localPosition = new Vector3(0, -0.2f, 0);
+        }
+        if (currentArmor > 0)
+        {
+            ArmorText.gameObject.SetActive(true);
+        }
+        else
+        {
+            ArmorText.gameObject.SetActive(false);
         }
 
         //Audio
@@ -248,37 +356,6 @@ public class EnemySlotView : MonoBehaviour
             foreach (Effect childEffect in choiceEffect.EffectsForPlayerChoice)
             {
                 if (ContainsPowerBasedDamage(childEffect))
-                    return true;
-            }
-        }
-
-        return false;
-    }
-
-    private bool ContainsDeathTrigger(Effect effect)
-    {
-        foreach (EventInfo eventInfo in effect.EventInfos)
-        {
-            if (eventInfo.Events == Events.OnSelfDeath)
-            {
-                return true;
-            }
-        }
-
-        if (effect is EffectGroup effectGroup)
-        {
-            foreach (Effect childEffect in effectGroup.EffectGroups)
-            {
-                if (ContainsDeathTrigger(childEffect))
-                    return true;
-            }
-        }
-
-        if (effect is ChoiceEffect choiceEffect)
-        {
-            foreach (Effect childEffect in choiceEffect.EffectsForPlayerChoice)
-            {
-                if (ContainsDeathTrigger(childEffect))
                     return true;
             }
         }
@@ -367,9 +444,16 @@ public class EnemySlotView : MonoBehaviour
     {
         if (PossibleIntent.Count <= 0)
         {
-            IntentLogo.gameObject.SetActive(false);
             return;
         } 
+
+        // Suppress logo
+        Transform parent = IntentLogoDisplay.transform;
+        for (int i = parent.childCount - 1; i >= 0; i--)
+        {
+            Destroy(parent.GetChild(i).gameObject);
+        }
+
         Effect selectedEffect = null;
 
         if (RDMSequence)
@@ -385,17 +469,28 @@ public class EnemySlotView : MonoBehaviour
         {
             if (IntentSequence.Count == 0)
             {
-                IntentLogo.gameObject.SetActive(false);
+                // Suppress logo
+                parent = IntentLogoDisplay.transform;
+                for (int i = parent.childCount - 1; i >= 0; i--)
+                {
+                    Destroy(parent.GetChild(i).gameObject);
+                }
                 return;
             }
 
+            Debug.Log(this.PermanentData.Title + " est à la sequence " + sequenceIndex + " il y a " + IntentSequence.Count + " sequence");
             if (sequenceIndex >= IntentSequence.Count)
             {
                 if (LoopingSequence)
                     sequenceIndex = 0;
                 else
                 {
-                    IntentLogo.gameObject.SetActive(false);
+                    // Suppress logo
+                    parent = IntentLogoDisplay.transform;
+                    for (int i = parent.childCount - 1; i >= 0; i--)
+                    {
+                        Destroy(parent.GetChild(i).gameObject);
+                    }
                     return;
                 }
             }
@@ -407,7 +502,7 @@ public class EnemySlotView : MonoBehaviour
                 {
                     for (int y = 0; y < PossibleIntent[i].EventInfos.Count; y++)
                     {
-                        if (PossibleIntent[i].EventInfos[y].Events == Events.EnemyTurn && PossibleIntent[i].number == currentKey)
+                        if (PossibleIntent[i].EventInfos[y].Events == Events.EnemyTurn ||PossibleIntent[i].EventInfos[y].Events == Events.EndTurn ||  PossibleIntent[i].EventInfos[y].Events == Events.StartTurn && PossibleIntent[i].number == currentKey)
                         {
                             selectedEffect = PossibleIntent[i];
                         }                        
@@ -457,6 +552,10 @@ public class EnemySlotView : MonoBehaviour
                 }
             }                
         }
+        else
+        {
+            IntentAction = null;
+        }
     }
 
     public void UpdateLockLogo(bool active)
@@ -475,12 +574,29 @@ public class EnemySlotView : MonoBehaviour
     {
         if (Lock)
         {
-
-            IntentLogo.color = Color.red;
+            List<SpriteRenderer> Logos = new List<SpriteRenderer>();
+            Transform parent = IntentLogoDisplay.transform;
+            for (int i = parent.childCount - 1; i >= 0; i--)
+            {
+                Logos.Add(parent.GetChild(i).gameObject.GetComponent<SpriteRenderer>());
+            }
+            foreach (SpriteRenderer Logo in Logos)
+            {
+                Logo.color = Color.red;
+            }
         }
         else
         {
-            IntentLogo.color = Color.orange;
+            List<SpriteRenderer> Logos = new List<SpriteRenderer>();
+            Transform parent = IntentLogoDisplay.transform;
+            for (int i = parent.childCount - 1; i >= 0; i--)
+            {
+                Logos.Add(parent.GetChild(i).gameObject.GetComponent<SpriteRenderer>());
+            }
+            foreach (SpriteRenderer Logo in Logos)
+            {
+                Logo.color = Color.orange;
+            }
         }
     }
 
@@ -488,115 +604,127 @@ public class EnemySlotView : MonoBehaviour
     {
         if (selectedEffect == null)
         {
-            IntentLogo.gameObject.SetActive(false);
+            // Suppress logo
+            Transform parent = IntentLogoDisplay.transform;
+            for (int i = parent.childCount - 1; i >= 0; i--)
+            {
+                Destroy(parent.GetChild(i).gameObject);
+            }
             return;
         } 
 
-        Sprite sprite = null;
+        string stringkey = "";
         switch (selectedEffect)
         {
             case DealDamageEffect dmg:
                 if (dmg.targetModeInfo.targetMode == TargetMode.All)
                 {
-                    sprite = combatSystem.DamageAOESprite;
+                    stringkey = "DamageAOE";
                 }
                 else if (dmg.MultiHit > 1)
                 {
-                    sprite = combatSystem.DamageMultiSprite;
+                    stringkey = "DamageMulti";
                 }
                 else
                 {
-                    sprite = combatSystem.DamageMonoSprite;
+                    stringkey = "DamageMono";
                 }
                 break;
 
             case HealEffect heal:
-                sprite = combatSystem.HealSprite;
+                stringkey = "HealOther";
                 break;
 
             case ArmorEffect Armor:
-                sprite = combatSystem.BuffSprite;
+                stringkey = "Buff";
                 break;
 
             case ShieldEffect shield:
-                sprite = combatSystem.WardSprite;
+                stringkey = "Ward";
                 break;
 
             case AlterPowerEffect alter:
                 if (alter.alterAmount > 0)
                 {
-                    sprite = combatSystem.BuffSprite;
+                    stringkey = "Buff";
                 }
                 else
                 {
-                    sprite = combatSystem.DebuffSprite;
+                    stringkey = "Debuff";
                 }
                 break;
             case AlterPowerGridEffect alter:
                 if (alter.Amount > 0)
                 {
-                    sprite = combatSystem.BuffSprite;
+                    stringkey = "Buff";
                 }
                 else
                 {
-                    sprite = combatSystem.DebuffSprite;
+                    stringkey = "Debuff";
                 }
                 break;
             case AlterCostEffect alter:
                 if (alter.alterAmount > 0)
                 {
-                    sprite = combatSystem.BuffSprite;
+                    stringkey = "Debuff";
                 }
                 else
                 {
-                    sprite = combatSystem.DebuffSprite;
+                    stringkey = "Buff";
                 }
                 break;
             case AlterStaminaEffect alter:
                 if (alter.alterAmount > 0)
                 {
-                    sprite = combatSystem.BuffSprite;
+                    stringkey = "Buff";
                 }
                 else
                 {
-                    sprite = combatSystem.DebuffSprite;
+                    stringkey = "Debuff";
                 }
                 break;
             case GainHPEffect alter:
                 if (alter.GainAmount > 0)
                 {
-                    sprite = combatSystem.BuffSprite;
+                    stringkey = "Buff";
                 }
                 else
                 {
-                    sprite = combatSystem.DebuffSprite;
+                    stringkey = "Debuff";
                 }
                 break;
             case DisableEffect disable:
-                sprite = combatSystem.DebuffSprite;
+                stringkey = "Debuff";
                 break;
             case EnableEffect enable:
-                sprite = combatSystem.BuffSprite;
+                stringkey = "Buff";
                 break;
             case InvocEffect invoc:
-                sprite = combatSystem.InvocSprite;
+                stringkey = "Invoc";
                 break;
             case LifeLossEffect LifeLoss:
-                sprite = combatSystem.LifeLossSprite;
+                stringkey = "LifeLoss";
                 break;
             case SacEffect Sac:
-                sprite = combatSystem.DebuffSprite;
+                stringkey = "Debuff";
+                break;
+            case DiscardEffect discard:
+                stringkey = "Discard";
                 break;
         }
 
-        if (sprite == null)
+        if (stringkey == "")
         {
-            IntentLogo.gameObject.SetActive(false);
+            // Suppress logo
+            Transform parent = IntentLogoDisplay.transform;
+            for (int i = parent.childCount - 1; i >= 0; i--)
+            {
+                Destroy(parent.GetChild(i).gameObject);
+            }
         }
         else
         {
-            IntentLogo.gameObject.SetActive(true);
-            IntentLogo.sprite = sprite;
+            IconCreator.Instance.CreateIcon(0,stringkey, IntentLogoDisplay.transform);
             UpdateIntentLogoColor(false);
         }
     }
@@ -619,39 +747,18 @@ public class EnemySlotView : MonoBehaviour
     public void UpdateMaxLife()
     {
         if (PermanentData == null) return;
+
         int oldMaxLife = MaxLife;
-        int passiveBonus = CalculateBonusLife();
-        MaxLife = PermanentData.Life + passiveBonus;
+        MaxLife = Mathf.Max(0, PermanentData.Life + CalculateBonusLife());
 
-        if (MaxLife <= 0)
-        {
-            MaxLife = 0;
-        }
+        int delta = MaxLife - oldMaxLife;
 
-        if (currentLife > MaxLife)
+        if (delta > 0)
         {
-            currentLife = MaxLife;
-        }
-        else
-        {
-            if (currentLife + passiveBonus > MaxLife)
-            {
-                currentLife = MaxLife;
-            }
-            else
-            {
-                currentLife = currentLife + passiveBonus;
-            }
+            currentLife += delta;
         }
 
-        if (currentLife < 0)
-        {
-            currentLife = 0;
-        }
-        else if (currentLife > MaxLife)
-        {
-            currentLife = MaxLife;
-        }
+        currentLife = Mathf.Clamp(currentLife, 0, MaxLife);
 
         if (currentLife <= 0 && !IsDead)
         {
@@ -678,7 +785,7 @@ public class EnemySlotView : MonoBehaviour
 
             eventInfo = new EventInfo(Events.WhenPermaChangeParam, Enemy_Player_ENUM.Enemy, KeyWordType.NULL, BasicParam.Life);
             triggerEventGA = new(eventInfo, null, null, null, this);
-            ActionSystem.Instance.AddReaction(triggerEventGA);            
+            ActionSystem.Instance.AddReaction(triggerEventGA);
         }
 
         UpdateLifeText();
@@ -789,6 +896,7 @@ public class EnemySlotView : MonoBehaviour
         currentLife -= Amount;
         if (currentLife <= 0)
         {
+
             if (!IsDead)
             {
                 RuntimeManager.PlayOneShot(BeingDamageSound);
@@ -831,6 +939,7 @@ public class EnemySlotView : MonoBehaviour
         }
 
         UpdateLifeText();
+        UpdateArmorText();
     }
 
     public void OnKillTrigger(PermanentView Pstriker, EnemySlotView Estriker, Card Cstriker)

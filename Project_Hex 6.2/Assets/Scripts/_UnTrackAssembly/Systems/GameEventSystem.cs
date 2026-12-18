@@ -829,7 +829,7 @@ public class GameEventSystem : Singleton<GameEventSystem>
 
     public void RegisterEffect(Effect effect, bool excludeInstant = false, bool useSetupActions = false, Effect parentEffect = null)
     {
-        if (effect == null) return;
+        if (effect == null || effect is ZZZ_EmptyEffect) return;
 
         if (string.IsNullOrEmpty(effect.EffectID))
             effect.EffectID = System.Guid.NewGuid().ToString();

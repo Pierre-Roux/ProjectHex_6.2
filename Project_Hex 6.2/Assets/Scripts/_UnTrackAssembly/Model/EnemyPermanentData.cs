@@ -11,6 +11,7 @@ public class EnemyPermanentData : ScriptableObject
     [field: SerializeField] public string Description;
     [field: SerializeField] public Sprite PermanentImage;
     [field: SerializeField] public Sprite SpriteImage;
+    [field: SerializeField] public Sprite IntentConstructImage;
     [field: SerializeField] public int Life;
     [field: SerializeField] public int Power;
     [field: SerializeField] public int Armor;

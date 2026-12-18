@@ -33,6 +33,7 @@ Transform:
   - {fileID: 240098546008508208}
   - {fileID: 6140515840040272003}
   - {fileID: 729942814431435636}
+  - {fileID: 6461644694788040494}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5771984269780792978
@@ -57,6 +58,7 @@ MonoBehaviour:
   SupportZone: {fileID: 0}
   CoreSlot: {fileID: 4315666141863612670}
   EnemySlotGroupsGO: {fileID: 8030731713526826366}
+  IntentConstructDisplayGO: {fileID: 6197641759422884615}
   <IntentConstructs>k__BackingField:
   - rid: 8634821429873868885
   - rid: 7417296212487831629
@@ -97,6 +99,52 @@ MonoBehaviour:
         EnemyData:
         - {fileID: 11400000, guid: 19b83f0b469f2eb4289bff5718d8e55b, type: 2}
         - {fileID: 11400000, guid: 19b83f0b469f2eb4289bff5718d8e55b, type: 2}
+--- !u!1 &6197641759422884615
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6461644694788040494}
+  - component: {fileID: 2086774694885222669}
+  m_Layer: 0
+  m_Name: IntentConstructDisplay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6461644694788040494
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6197641759422884615}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.5, z: 0}
+  m_LocalScale: {x: 1.8, y: 1.8, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4760418849425757309}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2086774694885222669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6197641759422884615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8743536308dff8b489759042a49373e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::FixedSpriteLayout
+  Spacing: 0.4
+  YPosition: 0
 --- !u!1 &8030731713526826366
 GameObject:
   m_ObjectHideFlags: 0

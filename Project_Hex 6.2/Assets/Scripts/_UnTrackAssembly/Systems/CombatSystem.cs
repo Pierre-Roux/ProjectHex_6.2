@@ -32,17 +32,6 @@ public class CombatSystem : Singleton<CombatSystem>
 
     [SerializeField] public PowerGridUI PowerGridUI;
 
-    [SerializeField] public Sprite DamageMonoSprite;
-    [SerializeField] public Sprite DamageMultiSprite;
-    [SerializeField] public Sprite DamageAOESprite;
-    [SerializeField] public Sprite LifeLossSprite;
-    [SerializeField] public Sprite HealSprite;
-    [SerializeField] public Sprite BuffSprite;
-    [SerializeField] public Sprite DebuffSprite;
-    [SerializeField] public Sprite WardSprite;
-    [SerializeField] public Sprite InvocSprite;
-    [SerializeField] public Sprite DeathTriggerSprite;
-    [SerializeField] public Sprite WardbreakSprite;
 
     [HideInInspector] public int MaxPowerGrid;
     [HideInInspector] public int CurrentPowerGrid;

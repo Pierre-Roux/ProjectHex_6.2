@@ -15,22 +15,23 @@ MonoBehaviour:
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Dazed & Confused
   <Description>k__BackingField: 'A random Vessel you control gain Inert 1 then Banish
-    ~ | Can''t be Removed | '
+    ~ '
   <Rarity>k__BackingField: 0
-  <cost>k__BackingField: 1
+  <cost>k__BackingField: 0
   <GridCost>k__BackingField: 0
   <PayX>k__BackingField: 0
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: 1a26ce2c369315c4b923b92b6d545c47, type: 3}
   <Money_Cost>k__BackingField: 0
   KeyWords:
   - rid: 2787020774549749760
+  <Banish>k__BackingField: 1
   <Life>k__BackingField: 0
   <Power>k__BackingField: 0
   <Armor>k__BackingField: 0
+  <NbRiposte>k__BackingField: 1
   <Durability>k__BackingField: 0
   <MaxDurability>k__BackingField: 1
   <PermanentImage>k__BackingField: {fileID: 0}
-  <permanentArea>k__BackingField: 0
   <IsSpell>k__BackingField: 1
   <Effects>k__BackingField:
   - rid: 2787020774549749835
@@ -238,7 +239,7 @@ MonoBehaviour:
       data:
         ActivateToolTip: 1
         Priority: 0
-        actionnerType: 0
+        actionnerType: 2
         EventInfos:
         - Events: 0
           TestType: 0
@@ -266,6 +267,8 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: 
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
         DurationType:
           Events: 0
@@ -282,25 +285,26 @@ MonoBehaviour:
         TargetForLinked_Enemy: []
         PayXValue: 0
         ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
         EffectID: 
         targetModeInfo:
           targetMode: 4
-          PlayerOrEnemy: 0
-          permanentArea: 0
-          keyWordType: 0
+          PlayerOrEnemy: 1
+          keyWordType: 19
         TargetUpTo: 1
         targetNumber: 1
         targetLimitations:
-        - rid: 2787020774549749840
-        - rid: 2787020774549749841
+        - rid: 6610474333592617034
+        - rid: 6610474333592617035
     - rid: 2787020774549749838
       type: {class: EnableEffect, ns: , asm: _UnTrackAssembly}
       data:
         ActivateToolTip: 1
         Priority: 0
-        actionnerType: 0
+        actionnerType: 2
         EventInfos:
         - Events: 35
           TestType: 0
@@ -328,6 +332,8 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: 
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 1
         DurationType:
           Events: 35
@@ -344,18 +350,19 @@ MonoBehaviour:
         TargetForLinked_Enemy: []
         PayXValue: 0
         ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
         EffectID: 
         targetModeInfo:
           targetMode: 9
           PlayerOrEnemy: 0
-          permanentArea: 0
           keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1
         targetLimitations: []
-    - rid: 2787020774549749840
+    - rid: 6610474333592617034
       type: {class: TargetLimitationInfo, ns: , asm: Enums}
       data:
         targetLimitations: 2
@@ -363,8 +370,8 @@ MonoBehaviour:
         keyWordType: 6
         Param: 0
         ParamValue: -1
-        MandatoryLimitation: 1
-    - rid: 2787020774549749841
+        MandatoryLimitation: 0
+    - rid: 6610474333592617035
       type: {class: TargetLimitationInfo, ns: , asm: Enums}
       data:
         targetLimitations: 1
@@ -372,4 +379,4 @@ MonoBehaviour:
         keyWordType: 0
         Param: 0
         ParamValue: -1
-        MandatoryLimitation: 1
+        MandatoryLimitation: 0

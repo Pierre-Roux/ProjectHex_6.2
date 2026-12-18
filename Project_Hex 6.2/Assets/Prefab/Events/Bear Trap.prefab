@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Move on
+  m_text: Leave (-5 HP)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -331,24 +331,12 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 937528758907772916}
         m_TargetAssemblyTypeName: NavEvent, _UnTrackAssembly
-        m_MethodName: Gain_CardReward
-        m_Mode: 1
+        m_MethodName: GainLife
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 937528758907772916}
-        m_TargetAssemblyTypeName: NavEvent, _UnTrackAssembly
-        m_MethodName: CloseSLide
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: -5
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -387,8 +375,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 312.5, y: 77.57672}
-  m_SizeDelta: {x: 625, y: 215.7672}
+  m_AnchoredPosition: {x: 315, y: 76}
+  m_SizeDelta: {x: 600, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7282949393799605098
 CanvasRenderer:
@@ -418,12 +406,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: You grab one of the object when all of a sudden, your hear ominous screams
-    echoing from below. It seems that this place is way more vast than you thought.
-    What horrible things may be going up ? Not wanting to discover it, you grab the
-    torch quickly and run away at full speed. Once finally outside, breathless, you
-    wonder if this really happened. But when you look at your hand, you see this
-    weird object that makes your head spin.
+  m_text: While you are traversing a deep forest, the sun sets quickly. The path
+    becomes less and less visible as the dark takes advantage. You end to be completely
+    lost, wandering blind throught branches, stumps and holes. Suddenly a pain submerge
+    you as you realise your foot is taken by a bear trap. unexpectedly the dark fades
+    away and the sunlight cleaves the treetops again. You unset the trap cursing
+    the entity that played you this trick.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ec154da6d5f858341acbf14d879a0061, type: 2}
   m_sharedMaterial: {fileID: 6167008997650346323, guid: ec154da6d5f858341acbf14d879a0061, type: 2}
@@ -505,7 +493,7 @@ GameObject:
   - component: {fileID: 675775936501360581}
   - component: {fileID: 937528758907772916}
   m_Layer: 0
-  m_Name: Grab the first object
+  m_Name: Bear Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -548,4 +536,11 @@ MonoBehaviour:
   NextSlide: {fileID: 0}
   NextSlide2: {fileID: 0}
   NavCardReward: {fileID: 0}
-  CardReward: {fileID: 11400000, guid: b6aafa7860576284a82d694fb98cf908, type: 2}
+  NavCardDraftPool: []
+  CardReward: {fileID: 0}
+  CardDraftPool: []
+  Enemy: {fileID: 0}
+  Enemy1: {fileID: 0}
+  EnemyPool: []
+  AlsoGainLifeOnGainMax: 0
+  PercentageofGainLife: 1

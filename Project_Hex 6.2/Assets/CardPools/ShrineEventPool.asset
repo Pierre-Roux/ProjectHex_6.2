@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3d5498b077d04b40a782c69162a0dfb, type: 3}
+  m_Name: ShrineEventPool
+  m_EditorClassIdentifier: Assembly-CSharp::CardPool
+  PoolName: ShrineEventPool
+  CardDataList:
+  - {fileID: 11400000, guid: db5c5fb51450d8b499ca9d023de6d08e, type: 2}
+  - {fileID: 11400000, guid: 47966d9b00a944a42b4761e3c869ed8f, type: 2}
+  - {fileID: 11400000, guid: e760c429147d38144b6601a0d6e58281, type: 2}
+  - {fileID: 11400000, guid: 1a5b6ee68f3bf6c4eb63d06e573162bb, type: 2}
+  - {fileID: 11400000, guid: c7a3f9c1c7834864ea5bf60200227798, type: 2}
+  - {fileID: 11400000, guid: a25fe968eedfc4740bb3f3adbf553581, type: 2}
+  - {fileID: 11400000, guid: 23a90f28dddfd3f41ad562cd3f82236e, type: 2}
+  - {fileID: 11400000, guid: 51489260746f8264f8e9815e514f20f7, type: 2}
+  - {fileID: 11400000, guid: 66ccf0f10dfccb24eadec0ed65617ee2, type: 2}
+  - {fileID: 11400000, guid: e313ccc81499b2c428631b1c22c7befe, type: 2}
+  - {fileID: 11400000, guid: 9e7734c3eda625346a3d0d6e05ef024f, type: 2}
+  - {fileID: 11400000, guid: 594ce443f4aeccd46af83ff2e2c8c404, type: 2}
+  - {fileID: 11400000, guid: 9546a6347c13c2d4ab57b118811bffeb, type: 2}
+  - {fileID: 11400000, guid: 46d5a6b7491f9b94f90f389f79cb19b8, type: 2}
+  - {fileID: 11400000, guid: d8c0141d024e32a48a73678b143a8f27, type: 2}
+  - {fileID: 11400000, guid: c4e5d22cc2cd8b640bd484f291ecd972, type: 2}
+  - {fileID: 11400000, guid: 70eab18f3b4ad2840bc680d01a4ce0f0, type: 2}
+  - {fileID: 11400000, guid: a40fd85f14f9b7d42bdfb9f0195c58a7, type: 2}
+  - {fileID: 11400000, guid: 36c6c678c19940d4395e0007d27ac5af, type: 2}
+  - {fileID: 11400000, guid: 0da501e20e913c548b2f53c71045093a, type: 2}
+  - {fileID: 11400000, guid: 4897f0d1e91424b4d981b4726795e658, type: 2}

@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fdc4d860c021a0e4583a273f6d91769b, type: 3}
-  m_Name: The Vault
+  m_Name: The Sacrifice
   m_EditorClassIdentifier: _UnTrackAssembly::NavCardData
-  <Title>k__BackingField: The Vault
+  <Title>k__BackingField: The Sacrfice
   <Description>k__BackingField: 
-  <Image>k__BackingField: {fileID: 21300000, guid: 800304b9a765ae141a6fdab3c355a00f, type: 3}
+  <Image>k__BackingField: {fileID: 21300000, guid: 1a26ce2c369315c4b923b92b6d545c47, type: 3}
   <BackgroundImage>k__BackingField: {fileID: 21300000, guid: 3e638cdf633b96841924f0d08c30e044, type: 3}
   <navCardType>k__BackingField: 4
-  <EventObject>k__BackingField: {fileID: 5568155388329863433, guid: 806734b9e0d7d3e4a89ffe9dadc88b1f, type: 3}
+  <EventObject>k__BackingField: {fileID: 5568155388329863433, guid: c4f7c9e65beb022439a0e9b0e9913449, type: 3}

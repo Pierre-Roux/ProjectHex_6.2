@@ -114,7 +114,7 @@ public class PermanentView : MonoBehaviour
                 break;
             }
         }*/
-        if (HasPower)
+        if (HasPower && !IsCore)
         {
             PowerText.gameObject.SetActive(true);
         }

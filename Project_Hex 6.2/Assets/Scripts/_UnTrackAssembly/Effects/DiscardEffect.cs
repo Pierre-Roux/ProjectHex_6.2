@@ -118,6 +118,7 @@ public class DiscardEffect : Effect
                 DiscardAmount = PayXValue;
             }
 
+            //Debug.Log("Cards in hand : " + CardSystem.Instance.hand.Count);
             if (DiscardAmount * multiplyAmount >= CardSystem.Instance.hand.Count)
             {
                 DiscardEffect DiscardallEffect = (DiscardEffect)Clone();

@@ -15,9 +15,20 @@ MonoBehaviour:
   Name: Marais
   Tier: 1
   StageNavCardPool: {fileID: 11400000, guid: 4d658e19b99f9964c9ea3c6ebdc9e55d, type: 2}
-  Enemies:
+  EnemiesTier1:
+  - {fileID: 5728494894741626448, guid: d73168e624cc0cb46a173e2d20f0c309, type: 3}
+  EnemiesTier2:
+  - {fileID: 5728494894741626448, guid: 61f1bc49a51249146b0d4f540019a398, type: 3}
+  - {fileID: 5728494894741626448, guid: d73168e624cc0cb46a173e2d20f0c309, type: 3}
+  EnemiesTier3:
   - {fileID: 5728494894741626448, guid: 486b3b04a6ea8da47955c3e0e8a0d68b, type: 3}
-  Elite_Enemies:
-  - {fileID: 5728494894741626448, guid: 4e2a80143f42f0e4688ccb7b0bf125dc, type: 3}
+  - {fileID: 5728494894741626448, guid: a5b86cfd207b6ec4d9bd70993881f2c9, type: 3}
+  Elite_EnemiesTier1:
+  - {fileID: 5728494894741626448, guid: 486b3b04a6ea8da47955c3e0e8a0d68b, type: 3}
+  - {fileID: 5728494894741626448, guid: 1cb48e9bd6dc86f4e8125be04f110c53, type: 3}
+  Elite_EnemiesTier2:
+  - {fileID: 5728494894741626448, guid: 486b3b04a6ea8da47955c3e0e8a0d68b, type: 3}
+  Elite_EnemiesTier3:
+  - {fileID: 5728494894741626448, guid: 486b3b04a6ea8da47955c3e0e8a0d68b, type: 3}
   Boss_Enemies:
   - {fileID: 5728494894741626448, guid: fd02ee07742a7754397247496ea5d85d, type: 3}

@@ -979,6 +979,45 @@ public class EnemySystem : Singleton<EnemySystem>
         yield return null;
     }
 
+    public void DisplayNextIntentConstruct()
+    {
+        bool hasConstructs = enemyView.IntentConstructs != null && enemyView.IntentConstructs.Count != 0;
+        bool hasSequence = enemyView.ConstructSequence != null && enemyView.ConstructSequence.Count != 0;
+        if (!CombatSystem.Instance.Win && hasConstructs && hasSequence)
+        {
+            bool sequenceFinished = false;
+            int IndexPlusUn = 0;
+            if (enemyView.sequenceIndex+1 >= enemyView.ConstructSequence.Count)
+            {
+                if (enemyView.LoopingSequence)
+                    IndexPlusUn = 0;
+                else
+                    sequenceFinished = true;
+            }
+            else
+            {
+                IndexPlusUn = enemyView.sequenceIndex+1;
+            }
+
+            if (!sequenceFinished)
+            {
+                string currentKey = enemyView.ConstructSequence[IndexPlusUn];
+                if (currentKey != "")
+                {
+                    
+                }
+                else
+                {
+                    
+                }                
+            }
+            else
+            {
+                
+            }
+        }
+    }
+
     private IEnumerator PerformIntentConstructPerformer(SpawnConstructGA spawnConstructGA)
     {
         bool hasConstructs = enemyView.IntentConstructs != null && enemyView.IntentConstructs.Count != 0;
@@ -1017,6 +1056,7 @@ public class EnemySystem : Singleton<EnemySystem>
             }
         }
 
+        DisplayNextIntentConstruct();
         enemyView.sequenceIndex++;
         yield return null;
     }

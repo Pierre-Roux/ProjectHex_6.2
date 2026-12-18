@@ -152,7 +152,7 @@ public class EnemySlotView : MonoBehaviour
                 break;
             }
         }*/
-        if (HasPower)
+        if (HasPower && !IsCore)
         {
             PowerText.gameObject.SetActive(true);
         }
@@ -619,39 +619,18 @@ public class EnemySlotView : MonoBehaviour
     public void UpdateMaxLife()
     {
         if (PermanentData == null) return;
+
         int oldMaxLife = MaxLife;
-        int passiveBonus = CalculateBonusLife();
-        MaxLife = PermanentData.Life + passiveBonus;
+        MaxLife = Mathf.Max(0, PermanentData.Life + CalculateBonusLife());
 
-        if (MaxLife <= 0)
-        {
-            MaxLife = 0;
-        }
+        int delta = MaxLife - oldMaxLife;
 
-        if (currentLife > MaxLife)
+        if (delta > 0)
         {
-            currentLife = MaxLife;
-        }
-        else
-        {
-            if (currentLife + passiveBonus > MaxLife)
-            {
-                currentLife = MaxLife;
-            }
-            else
-            {
-                currentLife = currentLife + passiveBonus;
-            }
+            currentLife += delta;
         }
 
-        if (currentLife < 0)
-        {
-            currentLife = 0;
-        }
-        else if (currentLife > MaxLife)
-        {
-            currentLife = MaxLife;
-        }
+        currentLife = Mathf.Clamp(currentLife, 0, MaxLife);
 
         if (currentLife <= 0 && !IsDead)
         {
@@ -678,7 +657,7 @@ public class EnemySlotView : MonoBehaviour
 
             eventInfo = new EventInfo(Events.WhenPermaChangeParam, Enemy_Player_ENUM.Enemy, KeyWordType.NULL, BasicParam.Life);
             triggerEventGA = new(eventInfo, null, null, null, this);
-            ActionSystem.Instance.AddReaction(triggerEventGA);            
+            ActionSystem.Instance.AddReaction(triggerEventGA);
         }
 
         UpdateLifeText();
@@ -789,6 +768,7 @@ public class EnemySlotView : MonoBehaviour
         currentLife -= Amount;
         if (currentLife <= 0)
         {
+
             if (!IsDead)
             {
                 RuntimeManager.PlayOneShot(BeingDamageSound);
@@ -831,6 +811,7 @@ public class EnemySlotView : MonoBehaviour
         }
 
         UpdateLifeText();
+        UpdateArmorText();
     }
 
     public void OnKillTrigger(PermanentView Pstriker, EnemySlotView Estriker, Card Cstriker)

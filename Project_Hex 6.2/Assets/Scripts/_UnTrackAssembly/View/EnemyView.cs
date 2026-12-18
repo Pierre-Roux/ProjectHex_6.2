@@ -29,5 +29,7 @@ public class EnemyView : MonoBehaviour
         {
             EnemySlotViewCreator.Instance.CreateEnemySlotViewCreator(enemy, true);
         }
+
+        EnemySystem.Instance.DisplayNextIntentConstruct();
     }
 }

@@ -34,6 +34,7 @@ public class DataBase : Singleton<DataBase>
     [HideInInspector] public List<NavCardData> TemporaryNavDeckListToRemove;
 
     [HideInInspector] public Stage CurrentStage;
+    [HideInInspector] public int NBNavTurn = 0;
 
     //AudioSource
     [HideInInspector] public StudioEventEmitter AudioSource;

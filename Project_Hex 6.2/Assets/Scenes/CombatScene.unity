@@ -2618,7 +2618,7 @@ MonoBehaviour:
   - m_EditModeType: 1
     m_Knots:
     - Position:
-        x: 3
+        x: 4.5
         y: 0.25
         z: 0
       TangentIn:
@@ -2654,7 +2654,7 @@ MonoBehaviour:
           z: -0
           w: 0.7071072
     - Position:
-        x: -3
+        x: -4.5
         y: 0.25
         z: 0
       TangentIn:

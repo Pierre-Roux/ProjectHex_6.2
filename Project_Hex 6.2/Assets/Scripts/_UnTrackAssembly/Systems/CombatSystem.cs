@@ -284,8 +284,11 @@ public class CombatSystem : Singleton<CombatSystem>
 
     public void RemovePassive(GameObject Owner)
     {
-        Passives.RemoveAll(x => x.owner == Owner);
-        PassivesChanged?.Invoke();
+        if (Passives.Exists(x => x.owner == Owner))
+        {
+            Passives.RemoveAll(x => x.owner == Owner);
+            PassivesChanged?.Invoke();            
+        }
     }
 
     //Utils
@@ -354,7 +357,6 @@ public class CombatSystem : Singleton<CombatSystem>
 
                     if (InvocKeyword == null)
                     {
-                        Debug.Log("StatReset");
                         diePermanentGA.PermanentView.CardReferenceArchive.ResetBonusStat();
                         CardSystem.Instance.ExhaustPile.Add(diePermanentGA.PermanentView.CardReferenceArchive);
                     }
@@ -406,7 +408,7 @@ public class CombatSystem : Singleton<CombatSystem>
                         RuntimeManager.PlayOneShot(destroyPermanentGA.PermanentView.CardReferenceArchive.DieSound);
                     }
 
-                    Debug.Log("StatReset");
+                    Debug.Log("TagX");
                     diePermanentGA.PermanentView.CardReferenceArchive.ResetBonusStat();
 
                     newCardView.transform.DOScale(0, 0.01f);

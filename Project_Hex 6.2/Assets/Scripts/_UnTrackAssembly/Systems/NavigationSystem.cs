@@ -189,7 +189,7 @@ public class NavigationSystem : Singleton<NavigationSystem>
         if (EnemyPool.Count > 0)
         {
             dataBase.NavDeckList = NavDeckData;
-            int RDMIndex = Random.Range(0,EnemyPool.Count-1);
+            int RDMIndex = Random.Range(0,EnemyPool.Count);
             dataBase.SelectedEnemy = EnemyPool[RDMIndex];
             yield return null;
             SceneManager.LoadScene("CombatScene");

@@ -16,6 +16,7 @@ MonoBehaviour:
   Description: 'At EoPT: Deal Damage equal to the number of Vessels you control'
   PermanentImage: {fileID: 21300000, guid: 88d9081bc9478c145aff347c037381cb, type: 3}
   SpriteImage: {fileID: 21300000, guid: 88d9081bc9478c145aff347c037381cb, type: 3}
+  IntentConstructImage: {fileID: 21300000, guid: b7141dc0363c032468af2a261c8ae632, type: 3}
   Life: 4
   Power: 0
   Armor: 0

@@ -123,6 +123,384 @@ public abstract class Effect
         return false;
     }
 
+    public bool ContainsDeathTrigger()
+    {
+        foreach (EventInfo eventInfo in EventInfos)
+        {
+            if (eventInfo.Events == Events.OnSelfDeath)
+            {
+                return true;
+            }
+        }
+
+        if (this is EffectGroup effectGroup)
+        {
+            foreach (Effect childEffect in effectGroup.EffectGroups)
+            {
+                if (childEffect.ContainsDeathTrigger())
+                    return true;
+            }
+        }
+
+        if (this is ChoiceEffect choiceEffect)
+        {
+            foreach (Effect childEffect in choiceEffect.EffectsForPlayerChoice)
+            {
+                if (childEffect.ContainsDeathTrigger())
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool ContainsSacTrigger()
+    {
+        foreach (EventInfo eventInfo in EventInfos)
+        {
+            if (eventInfo.Events == Events.OnSelfSacrifice)
+            {
+                return true;
+            }
+        }
+
+        if (this is EffectGroup effectGroup)
+        {
+            foreach (Effect childEffect in effectGroup.EffectGroups)
+            {
+                if (childEffect.ContainsSacTrigger())
+                    return true;
+            }
+        }
+
+        if (this is ChoiceEffect choiceEffect)
+        {
+            foreach (Effect childEffect in choiceEffect.EffectsForPlayerChoice)
+            {
+                if (childEffect.ContainsSacTrigger())
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool ContainsOnSelfDamagedTrigger()
+    {
+        foreach (EventInfo eventInfo in EventInfos)
+        {
+            if (eventInfo.Events == Events.OnSelfDamaged)
+            {
+                return true;
+            }
+        }
+
+        if (this is EffectGroup effectGroup)
+        {
+            foreach (Effect childEffect in effectGroup.EffectGroups)
+            {
+                if (childEffect.ContainsSacTrigger())
+                    return true;
+            }
+        }
+
+        if (this is ChoiceEffect choiceEffect)
+        {
+            foreach (Effect childEffect in choiceEffect.EffectsForPlayerChoice)
+            {
+                if (childEffect.ContainsSacTrigger())
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool ContainsDiscardEffect()
+    {
+        if (this is DiscardEffect)
+        {
+            return true;
+        }
+
+        if (this is EffectGroup effectGroup)
+        {
+            foreach (Effect childEffect in effectGroup.EffectGroups)
+            {
+                if (childEffect.ContainsDiscardEffect())
+                    return true;
+            }
+        }
+
+        if (this is ChoiceEffect choiceEffect)
+        {
+            foreach (Effect childEffect in choiceEffect.EffectsForPlayerChoice)
+            {
+                if (childEffect.ContainsDiscardEffect())
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool ContainsDynamicTargeting()
+    {
+        if (this is DealDamageEffect dealDamageEffect)
+        {
+            if (dealDamageEffect.DynamicTargeting)
+                return true;
+        }
+
+        if (this is EffectGroup effectGroup)
+        {
+            foreach (Effect childEffect in effectGroup.EffectGroups)
+            {
+                if (childEffect.ContainsDynamicTargeting())
+                    return true;
+            }
+        }
+
+        if (this is ChoiceEffect choiceEffect)
+        {
+            foreach (Effect childEffect in choiceEffect.EffectsForPlayerChoice)
+            {
+                if (childEffect.ContainsDynamicTargeting())
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool ContainsHealSelf()
+    {
+        if (this is HealEffect healEffect)
+        {
+            if (healEffect.targetModeInfo.targetMode == TargetMode.Self)
+                return true;                
+        }
+
+        if (this is EffectGroup effectGroup)
+        {
+            foreach (Effect childEffect in effectGroup.EffectGroups)
+            {
+                if (childEffect.ContainsDynamicTargeting())
+                    return true;
+            }
+        }
+
+        if (this is ChoiceEffect choiceEffect)
+        {
+            foreach (Effect childEffect in choiceEffect.EffectsForPlayerChoice)
+            {
+                if (childEffect.ContainsDynamicTargeting())
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool ContainsThornsEffect()
+    {
+        if (this is DealDamageEffect dealDamageEffect)
+        {
+            if (dealDamageEffect.targetModeInfo.targetMode == TargetMode.Core)
+            {
+                foreach (EventInfo eventInfo in EventInfos)
+                {
+                    if (eventInfo.Events == Events.OnSelfDamaged)
+                        return true; 
+                }
+            }              
+        }
+
+        if (this is EffectGroup effectGroup)
+        {
+            foreach (Effect childEffect in effectGroup.EffectGroups)
+            {
+                if (childEffect.ContainsDynamicTargeting())
+                    return true;
+            }
+        }
+
+        if (this is ChoiceEffect choiceEffect)
+        {
+            foreach (Effect childEffect in choiceEffect.EffectsForPlayerChoice)
+            {
+                if (childEffect.ContainsDynamicTargeting())
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool ContainsPingEffect()
+    {
+        if (this is DealDamageEffect)
+        {
+            foreach (EventInfo eventInfo in EventInfos)
+            {
+                if (eventInfo.Events != Events.OnSelfDamaged && 
+                (
+                    eventInfo.Events == Events.WhenCardExitExhaust ||
+                    eventInfo.Events == Events.WhenDiscard ||
+                    eventInfo.Events == Events.WhenDraw ||
+                    eventInfo.Events == Events.WhenExaust ||
+                    eventInfo.Events == Events.WhenGlobalCounter ||
+                    eventInfo.Events == Events.WhenInternCounter ||
+                    eventInfo.Events == Events.WhenPermaChangeParam ||
+                    eventInfo.Events == Events.WhenPermaDie ||
+                    eventInfo.Events == Events.WhenPermaETB ||
+                    eventInfo.Events == Events.WhenPermaExaust ||
+                    eventInfo.Events == Events.WhenPermaGainParam ||
+                    eventInfo.Events == Events.WhenPermaGainType ||
+                    eventInfo.Events == Events.WhenPermaLoseParam ||
+                    eventInfo.Events == Events.WhenPermaLoseType ||
+                    eventInfo.Events == Events.WhenPermaSac ||
+                    eventInfo.Events == Events.WhenPlayType ||
+                    eventInfo.Events == Events.WhenShuffle
+                ))
+                    return true; 
+            }        
+        }
+
+        if (this is EffectGroup effectGroup)
+        {
+            foreach (Effect childEffect in effectGroup.EffectGroups)
+            {
+                if (childEffect.ContainsDynamicTargeting())
+                    return true;
+            }
+        }
+
+        if (this is ChoiceEffect choiceEffect)
+        {
+            foreach (Effect childEffect in choiceEffect.EffectsForPlayerChoice)
+            {
+                if (childEffect.ContainsDynamicTargeting())
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool ContainsTaxEffect()
+    {
+        if (this is AlterCostEffect alterCostEffect)
+        {
+            if (alterCostEffect.alterAmount > 0)
+            {
+                return true;
+            } 
+        }
+
+        if (this is EffectGroup effectGroup)
+        {
+            foreach (Effect childEffect in effectGroup.EffectGroups)
+            {
+                if (childEffect.ContainsDynamicTargeting())
+                    return true;
+            }
+        }
+
+        if (this is ChoiceEffect choiceEffect)
+        {
+            foreach (Effect childEffect in choiceEffect.EffectsForPlayerChoice)
+            {
+                if (childEffect.ContainsDynamicTargeting())
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool ContainsScalingEffect()
+    {
+        if (this is AlterPowerEffect alterPowerEffect)
+        {
+            if (alterPowerEffect.alterAmount > 0)
+            {
+                foreach (EventInfo eventInfo in EventInfos)
+                {
+                    if (
+                        eventInfo.Events == Events.WhenCardExitExhaust ||
+                        eventInfo.Events == Events.WhenDiscard ||
+                        eventInfo.Events == Events.WhenDraw ||
+                        eventInfo.Events == Events.WhenExaust ||
+                        eventInfo.Events == Events.WhenGlobalCounter ||
+                        eventInfo.Events == Events.WhenInternCounter ||
+                        eventInfo.Events == Events.WhenPermaChangeParam ||
+                        eventInfo.Events == Events.WhenPermaDie ||
+                        eventInfo.Events == Events.WhenPermaETB ||
+                        eventInfo.Events == Events.WhenPermaExaust ||
+                        eventInfo.Events == Events.WhenPermaGainParam ||
+                        eventInfo.Events == Events.WhenPermaGainType ||
+                        eventInfo.Events == Events.WhenPermaLoseParam ||
+                        eventInfo.Events == Events.WhenPermaLoseType ||
+                        eventInfo.Events == Events.WhenPermaSac ||
+                        eventInfo.Events == Events.WhenPlayType ||
+                        eventInfo.Events == Events.WhenShuffle
+                    )
+                        return true; 
+                } 
+            } 
+        }
+        if (this is GainHPEffect gainHPEffect)
+        {
+            if (gainHPEffect.GainAmount > 0)
+            {
+                foreach (EventInfo eventInfo in EventInfos)
+                {
+                    if (
+                        eventInfo.Events == Events.WhenCardExitExhaust ||
+                        eventInfo.Events == Events.WhenDiscard ||
+                        eventInfo.Events == Events.WhenDraw ||
+                        eventInfo.Events == Events.WhenExaust ||
+                        eventInfo.Events == Events.WhenGlobalCounter ||
+                        eventInfo.Events == Events.WhenInternCounter ||
+                        eventInfo.Events == Events.WhenPermaChangeParam ||
+                        eventInfo.Events == Events.WhenPermaDie ||
+                        eventInfo.Events == Events.WhenPermaETB ||
+                        eventInfo.Events == Events.WhenPermaExaust ||
+                        eventInfo.Events == Events.WhenPermaGainParam ||
+                        eventInfo.Events == Events.WhenPermaGainType ||
+                        eventInfo.Events == Events.WhenPermaLoseParam ||
+                        eventInfo.Events == Events.WhenPermaLoseType ||
+                        eventInfo.Events == Events.WhenPermaSac ||
+                        eventInfo.Events == Events.WhenPlayType ||
+                        eventInfo.Events == Events.WhenShuffle
+                    )
+                        return true; 
+                } 
+            }             
+        }
+
+        if (this is EffectGroup effectGroup)
+        {
+            foreach (Effect childEffect in effectGroup.EffectGroups)
+            {
+                if (childEffect.ContainsDynamicTargeting())
+                    return true;
+            }
+        }
+
+        if (this is ChoiceEffect choiceEffect)
+        {
+            foreach (Effect childEffect in choiceEffect.EffectsForPlayerChoice)
+            {
+                if (childEffect.ContainsDynamicTargeting())
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
     public abstract GameAction GetGameAction();
     public abstract GameAction GetCounterMesure();
     public virtual Effect Clone()

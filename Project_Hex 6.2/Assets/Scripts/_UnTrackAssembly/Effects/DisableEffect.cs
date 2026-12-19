@@ -85,12 +85,13 @@ public class DisableEffect : Effect
             }
         }
 
-        if (Actionner == null && actionnerType == ActionnerType.NONE)
+        if (actionnerType == ActionnerType.NONE)
         {
             if (targetModeInfo.targetMode == TargetMode.Manual)
             {
                 DisableGA disableGA = new(null, null);
                 disableGA.CardActionner = CardActionner;
+                disableGA.Actionner = Actionner;
                 disableGA.SourceEffect = this;
                 disableGA.ActivateToolTip = false;
                 disableGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_DisableSound : SFX;
@@ -103,6 +104,7 @@ public class DisableEffect : Effect
             {
                 DisableGA disableGA = new(PreTargetPermanentView, PreTargetEnemySlotView);
                 disableGA.CardActionner = CardActionner;
+                disableGA.Actionner = Actionner;
                 disableGA.SourceEffect = this;
                 disableGA.ActivateToolTip = ActivateToolTip;
                 disableGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_DisableSound : SFX;
@@ -112,6 +114,7 @@ public class DisableEffect : Effect
             {
                 DisableGA disableGA = new(ParentEffect.TargetForLinked_Player, ParentEffect.TargetForLinked_Enemy);
                 disableGA.CardActionner = CardActionner;
+                disableGA.Actionner = Actionner;
                 disableGA.SourceEffect = this;
                 disableGA.ActivateToolTip = ActivateToolTip;
                 disableGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_DisableSound : SFX;
@@ -125,6 +128,7 @@ public class DisableEffect : Effect
 
                 DisableGA disableGA = new(playerTargets, enemyTargets);
                 disableGA.CardActionner = CardActionner;
+                disableGA.Actionner = Actionner;
                 disableGA.SourceEffect = this;
                 disableGA.ActivateToolTip = ActivateToolTip;
                 disableGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_DisableSound : SFX;

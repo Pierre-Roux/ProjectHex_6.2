@@ -16,7 +16,7 @@ public class GameEventSystem : Singleton<GameEventSystem>
     void OnEnable()
     {
         ActionSystem.AttachPerformer<TriggerEventGA>(TriggerEvent);
-
+        ActionSystem.AttachPerformer<RegisterLinkedEffectGA>(RegisterLinkedEffectPerformer);
         ActionSystem.SubscribeReaction<TriggerEventGA>(UpdateDurationReaction, ReactionTiming.POST);
 
     }
@@ -24,7 +24,7 @@ public class GameEventSystem : Singleton<GameEventSystem>
     void OnDisable()
     {
         ActionSystem.DetachPerformer<TriggerEventGA>();
-
+        ActionSystem.DetachPerformer<RegisterLinkedEffectGA>();
         ActionSystem.UnsubscribeReaction<TriggerEventGA>(UpdateDurationReaction, ReactionTiming.POST);
     }
 
@@ -827,9 +827,9 @@ public class GameEventSystem : Singleton<GameEventSystem>
         }
     }
 
-    public void RegisterEffect(Effect effect, bool excludeInstant = false, bool useSetupActions = false)
+    public void RegisterEffect(Effect effect, bool excludeInstant = false, bool useSetupActions = false, Effect parentEffect = null)
     {
-        if (effect == null) return;
+        if (effect == null || effect is ZZZ_EmptyEffect) return;
 
         if (string.IsNullOrEmpty(effect.EffectID))
             effect.EffectID = System.Guid.NewGuid().ToString();
@@ -839,7 +839,7 @@ public class GameEventSystem : Singleton<GameEventSystem>
         // S'il contient OnSelect → multiHit = 1
         foreach (EventInfo item in effect.EventInfos)
         {
-            if(item.Events == Events.OnSelect)
+            if (item.Events == Events.OnSelect)
             {
                 multiHit = 1;
             }
@@ -851,78 +851,55 @@ public class GameEventSystem : Singleton<GameEventSystem>
         {
             Effect clonedEffect = effect.Clone();
 
-            while (clonedEffect != null)
-            {
-                foreach (var ev in clonedEffect.EventInfos)
-                {
-                    // Init ActivateLeft si OnSelect
-                    if (ev.Events == Events.OnSelect)
-                    {
-                        clonedEffect.ActivateLeft = clonedEffect.ActivateNumber;
-                    }
+            // Clone() ne copie pas ParentEffect : on le repose pour les LinkedEffect.
+            if (parentEffect != null)
+                clonedEffect.ParentEffect = parentEffect;
 
-                    // INSTANT
-                    if (ev.Events == Events.Instant)
+            foreach (var ev in clonedEffect.EventInfos)
+            {
+                // Init ActivateLeft si OnSelect
+                if (ev.Events == Events.OnSelect)
+                {
+                    clonedEffect.ActivateLeft = clonedEffect.ActivateNumber;
+                }
+
+                // INSTANT
+                if (ev.Events == Events.Instant)
+                {
+                    if (!excludeInstant)
                     {
-                        if (!excludeInstant)
+                        if (useSetupActions)
                         {
-                            if (useSetupActions)
-                            {
-                                CombatSystem.Instance.currentEnemy.SetupEffects
-                                    .Add(clonedEffect);
-                            }
-                            else
-                            {
-                                if (!CheckDisabledState(clonedEffect))
-                                {
-                                    if (effect is EffectGroup effectGroup)
-                                    {
-                                        foreach (Effect subEffect in effectGroup.EffectGroups)
-                                        {
-                                            subEffect.Actionner = effectGroup.Actionner;
-                                            subEffect.CardActionner = effectGroup.CardActionner;
-                                            RegisterEffect(subEffect);
-                                        }
-                                    }
-                                    else
-                                    {
-                                        DoAction(clonedEffect);
-                                    }  
-                                }
-                            }
+                            CombatSystem.Instance.currentEnemy.SetupEffects.Add(clonedEffect);
                         }
                         else
                         {
-                            clonedEffect.LinkedEffect = null;
+                            if (!CheckDisabledState(clonedEffect))
+                            {
+                                if (effect is EffectGroup effectGroup)
+                                {
+                                    foreach (Effect subEffect in effectGroup.EffectGroups)
+                                    {
+                                        subEffect.Actionner = effectGroup.Actionner;
+                                        subEffect.CardActionner = effectGroup.CardActionner;
+                                        RegisterEffect(subEffect);
+                                    }
+                                }
+                                else
+                                {
+                                    DoAction(clonedEffect);
+                                }
+                            }
                         }
-                        continue;
                     }
-
-                    // NON-INSTANT
-                    if (!useSetupActions)
-                    {
-                        Instance.AddEffectToEvent(ev, clonedEffect);
-                    }
+                    continue;
                 }
 
-                // LinkedEffect propagation
-                if (clonedEffect.LinkedEffect != null)
+                // NON-INSTANT
+                if (!useSetupActions)
                 {
-                    clonedEffect.LinkedEffect.ParentEffect = clonedEffect;
-                    clonedEffect.LinkedEffect.Actionner = clonedEffect.Actionner;
-                    clonedEffect.LinkedEffect.CardActionner = clonedEffect.CardActionner;
+                    Instance.AddEffectToEvent(ev, clonedEffect);
                 }
-
-                // OnSelect = ne suit pas la chaîne
-                foreach (EventInfo item in effect.EventInfos)
-                {
-                    if (item.Events == Events.OnSelect)
-                    {
-                        break;
-                    }                    
-                }
-
-                clonedEffect = clonedEffect.LinkedEffect;
             }
         }
     }
@@ -944,7 +921,28 @@ public class GameEventSystem : Singleton<GameEventSystem>
         if (ga != null)
         {
             ActionSystem.Instance.AddReaction(ga);
+
+            // Le lié ne s'enregistre qu'une fois le parent entièrement joué (cibles incluses).
+            if (effect.LinkedEffect != null)
+            {
+                ActionSystem.Instance.AddReaction(new RegisterLinkedEffectGA(effect));
+            }
         }
+    }
+
+    private IEnumerator RegisterLinkedEffectPerformer(RegisterLinkedEffectGA ga)
+    {
+        Effect parent = ga.ParentEffect;
+        Effect linked = parent != null ? parent.LinkedEffect : null;
+
+        if (linked != null)
+        {
+            linked.Actionner = parent.Actionner;
+            linked.CardActionner = parent.CardActionner;
+            RegisterEffect(linked, parentEffect: parent);
+        }
+
+        yield return null;
     }
 
     // REACTIONS

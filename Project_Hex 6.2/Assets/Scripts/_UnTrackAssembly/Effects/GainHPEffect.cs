@@ -107,12 +107,13 @@ public class GainHPEffect : Effect
             GainAmount = PayXValue;
         }
 
-        if (Actionner == null && actionnerType == ActionnerType.NONE)
+        if (actionnerType == ActionnerType.NONE)
         {
             if (passive)
             {
                 GainLifeGA gainLifeGA = new(GainAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, null, null, targetModeInfo);
                 gainLifeGA.CardActionner = CardActionner;
+                gainLifeGA.Actionner = Actionner;
                 gainLifeGA.SourceEffect = this;
                 gainLifeGA.ActivateToolTip = ActivateToolTip;
                 gainLifeGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterIntegritySound : SFX;
@@ -124,6 +125,7 @@ public class GainHPEffect : Effect
                 {
                     GainLifeGA gainLifeGA = new(GainAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, null, null, null);
                     gainLifeGA.CardActionner = CardActionner;
+                    gainLifeGA.Actionner = Actionner;
                     gainLifeGA.SourceEffect = this;
                     gainLifeGA.ActivateToolTip = false;
                     gainLifeGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterIntegritySound : SFX;
@@ -136,6 +138,7 @@ public class GainHPEffect : Effect
                 {
                     GainLifeGA gainLifeGA = new(GainAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, PreTargetPermanentView, PreTargetEnemySlotView, null);
                     gainLifeGA.CardActionner = CardActionner;
+                    gainLifeGA.Actionner = Actionner;
                     gainLifeGA.SourceEffect = this;
                     gainLifeGA.ActivateToolTip = ActivateToolTip;
                     gainLifeGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterIntegritySound : SFX;
@@ -145,6 +148,7 @@ public class GainHPEffect : Effect
                 {
                     GainLifeGA gainLifeGA = new(GainAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, ParentEffect.TargetForLinked_Player, ParentEffect.TargetForLinked_Enemy, null);
                     gainLifeGA.CardActionner = CardActionner;
+                    gainLifeGA.Actionner = Actionner;
                     gainLifeGA.SourceEffect = this;
                     gainLifeGA.ActivateToolTip = ActivateToolTip;
                     gainLifeGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterIntegritySound : SFX;
@@ -152,13 +156,14 @@ public class GainHPEffect : Effect
                 }
                 else
                 {
-                    var (playerTargets, enemyTargets) = TargetSystem.GetTargets(targetModeInfo, null, this);
+                    var (playerTargets, enemyTargets) = TargetSystem.GetTargets(targetModeInfo, Actionner, this);
 
                     TargetForLinked_Player = playerTargets;
                     TargetForLinked_Enemy = enemyTargets;
 
                     GainLifeGA gainLifeGA = new(GainAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, playerTargets, enemyTargets, null);
                     gainLifeGA.CardActionner = CardActionner;
+                    gainLifeGA.Actionner = Actionner;
                     gainLifeGA.SourceEffect = this;
                     gainLifeGA.ActivateToolTip = ActivateToolTip;
                     gainLifeGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterIntegritySound : SFX;

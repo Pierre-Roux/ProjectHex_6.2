@@ -60,7 +60,6 @@ public class NavCardView : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         }
         else
         {
-            
             if (NavSys.Interractable == false) return;
 
             if (NavCard.navCardType == NavCardType.fight)

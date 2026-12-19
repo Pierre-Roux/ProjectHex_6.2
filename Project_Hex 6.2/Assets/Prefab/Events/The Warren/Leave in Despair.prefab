@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Accept the weight
+  m_text: OK (+1 Dazed & Confused Card)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -418,9 +418,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Overwhelmed by panic attack, you run away from this cursed place, shaking
-    and sweating. You will remember this experience in the deepest corners of your
-    soul. '
+  m_text: 'Overwhelmed, you run away from this cursed place, shaking and sweating.
+    You will remember this experience in the deepest corners of your soul. '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ec154da6d5f858341acbf14d879a0061, type: 2}
   m_sharedMaterial: {fileID: 6167008997650346323, guid: ec154da6d5f858341acbf14d879a0061, type: 2}
@@ -545,4 +544,11 @@ MonoBehaviour:
   NextSlide: {fileID: 0}
   NextSlide2: {fileID: 0}
   NavCardReward: {fileID: 0}
-  CardReward: {fileID: 0}
+  NavCardDraftPool: []
+  CardReward: {fileID: 11400000, guid: 14413c83b9971604ab2c944b7cfe8bf9, type: 2}
+  CardDraftPool: []
+  Enemy: {fileID: 0}
+  Enemy1: {fileID: 0}
+  EnemyPool: []
+  AlsoGainLifeOnGainMax: 1
+  PercentageofGainLife: 0

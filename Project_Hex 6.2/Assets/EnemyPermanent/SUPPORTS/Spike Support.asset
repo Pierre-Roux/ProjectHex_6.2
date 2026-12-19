@@ -17,6 +17,7 @@ MonoBehaviour:
     to your Core
   PermanentImage: {fileID: 21300000, guid: 88d9081bc9478c145aff347c037381cb, type: 3}
   SpriteImage: {fileID: 21300000, guid: 88d9081bc9478c145aff347c037381cb, type: 3}
+  IntentConstructImage: {fileID: 21300000, guid: b7141dc0363c032468af2a261c8ae632, type: 3}
   Life: 10
   Power: 0
   Armor: 0
@@ -27,6 +28,7 @@ MonoBehaviour:
   - rid: 7417296053948383311
   - rid: 7417296103997177935
   - rid: 7417296103997177937
+  <Banish>k__BackingField: 0
   <PossibleIntent>k__BackingField:
   - rid: 46883613396172959
   RDMSequence: 1

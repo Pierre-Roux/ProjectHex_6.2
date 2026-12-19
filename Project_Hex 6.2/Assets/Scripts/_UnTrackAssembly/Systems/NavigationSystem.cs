@@ -13,6 +13,7 @@ public class NavigationSystem : Singleton<NavigationSystem>
     [SerializeField] public GameObject HidePanelDefeatBtn;
     [SerializeField] public TMP_Text CardCounterText;
     [SerializeField] public TMP_Text StageTitleText;
+    [SerializeField] public TMP_Text NavLevelText;
 
     [HideInInspector] public List<NavCardData> NavDeckData;
     [HideInInspector] private DataBase dataBase;
@@ -45,6 +46,7 @@ public class NavigationSystem : Singleton<NavigationSystem>
 
         UpdateCardCounterText();
         UpdateStageTitleText();
+        UpdateNavLevelText();
 
         //DataBase.Instance.CurrentStageTier = CombatSystem.Instance.CurrentStageTier + 1;
         NavOptionNumber = dataBase.NavOptionNumber;
@@ -62,10 +64,17 @@ public class NavigationSystem : Singleton<NavigationSystem>
         StageTitleText.text = dataBase.CurrentStage.name;
     }
 
+    public void UpdateNavLevelText()
+    {
+        NavLevelText.text = dataBase.NBNavTurn.ToString();
+    }
+
     public IEnumerator DrawNavigation()
     {
         NavCardChoice.Clear();
         NavCardChoice = new List<NavCardData>();
+
+        dataBase.NBNavTurn++;
 
         if (NavDeckData.Count == 0)
         {
@@ -89,6 +98,8 @@ public class NavigationSystem : Singleton<NavigationSystem>
             UpdateCardCounterText();
             yield return new WaitForSeconds(0.2f);
         }
+
+        UpdateNavLevelText();
 
         yield return null;
         Interractable = true;
@@ -154,11 +165,13 @@ public class NavigationSystem : Singleton<NavigationSystem>
         }
         else
         {
-            List<GameObject> EnemyPool = dataBase.CurrentStage.Enemies;
+            List<GameObject> EnemyPool = dataBase.NBNavTurn <= 3 ? dataBase.CurrentStage.EnemiesTier1
+                : dataBase.NBNavTurn <= 6 ? dataBase.CurrentStage.EnemiesTier2
+                : dataBase.CurrentStage.EnemiesTier3;
             if (EnemyPool.Count > 0)
             {
                 dataBase.NavDeckList = NavDeckData;
-                int RDMIndex = Random.Range(0,dataBase.CurrentStage.Enemies.Count);
+                int RDMIndex = Random.Range(0,EnemyPool.Count);
                 dataBase.SelectedEnemy = EnemyPool[RDMIndex];
                 yield return null;
                 SceneManager.LoadScene("CombatScene");
@@ -170,11 +183,13 @@ public class NavigationSystem : Singleton<NavigationSystem>
     {
         Interractable = false;
         yield return null;
-        List<GameObject> EnemyPool = dataBase.CurrentStage.Elite_Enemies;
+        List<GameObject> EnemyPool = dataBase.NBNavTurn <= 3 ? dataBase.CurrentStage.Elite_EnemiesTier1
+            : dataBase.NBNavTurn <= 6 ? dataBase.CurrentStage.Elite_EnemiesTier2
+            : dataBase.CurrentStage.Elite_EnemiesTier3;
         if (EnemyPool.Count > 0)
         {
             dataBase.NavDeckList = NavDeckData;
-            int RDMIndex = Random.Range(0,dataBase.CurrentStage.Elite_Enemies.Count-1);
+            int RDMIndex = Random.Range(0,EnemyPool.Count-1);
             dataBase.SelectedEnemy = EnemyPool[RDMIndex];
             yield return null;
             SceneManager.LoadScene("CombatScene");

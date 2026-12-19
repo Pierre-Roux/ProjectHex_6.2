@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Title: Heavy Charge
   Description: Charges for 3 turns | Deal 20 DMG | Wardbreak | Ripost 0
-  PermanentImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
-  SpriteImage: {fileID: 21300000, guid: 0a06cb942a6a99f429ab41907712d410, type: 3}
+  PermanentImage: {fileID: 21300000, guid: bb73985b8d22ae043aff5705febaf6de, type: 3}
+  SpriteImage: {fileID: 21300000, guid: bb73985b8d22ae043aff5705febaf6de, type: 3}
+  IntentConstructImage: {fileID: 21300000, guid: 9dbbf7345db79514f88ac058c4a1c9f1, type: 3}
   Life: 100
   Power: 20
   Armor: 0

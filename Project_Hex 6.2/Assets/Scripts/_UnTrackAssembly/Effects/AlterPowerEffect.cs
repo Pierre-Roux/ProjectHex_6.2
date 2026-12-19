@@ -107,12 +107,13 @@ public class AlterPowerEffect : Effect
 
         Disabled = false;
 
-        if (Actionner == null && actionnerType == ActionnerType.NONE)
+        if (actionnerType == ActionnerType.NONE)
         {
             if (passive)
             {
                 AlterPowerGA alterPowerGA = new(alterAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, null, null, null, targetModeInfo);
                 alterPowerGA.CardActionner = CardActionner;
+                alterPowerGA.Actionner = Actionner;
                 alterPowerGA.SourceEffect = this;
                 alterPowerGA.ActivateToolTip = ActivateToolTip;
                 alterPowerGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterPowerSound : SFX;
@@ -124,6 +125,7 @@ public class AlterPowerEffect : Effect
                 {
                     AlterPowerGA alterPowerGA = new(alterAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, null, null, null);
                     alterPowerGA.CardActionner = CardActionner;
+                    alterPowerGA.Actionner = Actionner;
                     alterPowerGA.SourceEffect = this;
                     alterPowerGA.ActivateToolTip = false;
                     alterPowerGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterPowerSound : SFX;
@@ -136,6 +138,7 @@ public class AlterPowerEffect : Effect
                 {
                     AlterPowerGA alterPowerGA = new(alterAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, PreTargetPermanentView, PreTargetEnemySlotView, ParentEffect.TargetForLinked_Card);
                     alterPowerGA.CardActionner = CardActionner;
+                    alterPowerGA.Actionner = Actionner;
                     alterPowerGA.SourceEffect = this;
                     alterPowerGA.ActivateToolTip = ActivateToolTip;
                     alterPowerGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterPowerSound : SFX;
@@ -145,6 +148,7 @@ public class AlterPowerEffect : Effect
                 {
                     AlterPowerGA alterPowerGA = new(alterAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, ParentEffect.TargetForLinked_Player, ParentEffect.TargetForLinked_Enemy, ParentEffect.TargetForLinked_Card);
                     alterPowerGA.CardActionner = CardActionner;
+                    alterPowerGA.Actionner = Actionner;
                     alterPowerGA.SourceEffect = this;
                     alterPowerGA.ActivateToolTip = ActivateToolTip;
                     alterPowerGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterPowerSound : SFX;
@@ -152,13 +156,14 @@ public class AlterPowerEffect : Effect
                 }
                 else
                 {
-                    var (playerTargets, enemyTargets) = TargetSystem.GetTargets(targetModeInfo, null, this);
+                    var (playerTargets, enemyTargets) = TargetSystem.GetTargets(targetModeInfo, Actionner, this);
 
                     TargetForLinked_Player = playerTargets;
                     TargetForLinked_Enemy = enemyTargets;
 
                     AlterPowerGA alterPowerGA = new(alterAmount, multiplyAmount, DynamicAmountInfo, passive, aditive, playerTargets, enemyTargets, null);
                     alterPowerGA.CardActionner = CardActionner;
+                    alterPowerGA.Actionner = Actionner;
                     alterPowerGA.SourceEffect = this;
                     alterPowerGA.ActivateToolTip = ActivateToolTip;
                     alterPowerGA.SFX = !AudioManager.Instance.IsValid(SFX) ? AudioManager.Instance.Effect_AlterPowerSound : SFX;

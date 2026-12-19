@@ -10,6 +10,8 @@ public class PermanentView : MonoBehaviour
     [SerializeField] public SpriteRenderer PermanentSpriteRenderer;
     [SerializeField] public UniversalVisualEffects UniVisualEffect;
     [SerializeField] public GameObject WrapperGM;
+    [SerializeField] public GameObject PropertiesLogoDisplay;
+    [HideInInspector] public FixedSpriteLayout PropertiesFixedSpriteLayout;
     [SerializeField] SpriteRenderer AuraSpriteRenderer;
     [SerializeField] TMP_Text HealthText;
     [SerializeField] TMP_Text PowerText;
@@ -99,39 +101,6 @@ public class PermanentView : MonoBehaviour
         deactivateAuraVisual();
         UpdateNameText(cardReference.Title);
 
-        // On cache les Text param inutiles
-        bool HasPower = true;
-        var SupportKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support);
-        if (SupportKeyword != null)
-        {
-            HasPower = false;
-        }
-        /*foreach (Effect effect in CardReferenceArchive.Effects)
-        {
-            if (ContainsPowerBasedDamage(effect))
-            {
-                HasPower = true;
-                break;
-            }
-        }*/
-        if (HasPower)
-        {
-            PowerText.gameObject.SetActive(true);
-        }
-        else
-        {
-            PowerText.gameObject.SetActive(false);
-            HealthText.transform.localPosition = new Vector3(0, -0.5f, 0);
-        }
-        if (currentArmor > 0)
-        {
-            ArmorText.gameObject.SetActive(true);
-        }
-        else
-        {
-            ArmorText.gameObject.SetActive(false);
-        }
-
         var WardKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Ward);
         if (WardKeyword != null)
         {
@@ -152,6 +121,139 @@ public class PermanentView : MonoBehaviour
             IsCore = true;
         }
 
+        // Gestion des icones
+        PropertiesFixedSpriteLayout = PropertiesLogoDisplay.GetComponent<FixedSpriteLayout>();
+        Transform parent = PropertiesLogoDisplay.transform;
+        for (int i = parent.childCount - 1; i >= 0; i--)
+        {
+            Destroy(parent.GetChild(i).gameObject);
+        }
+
+        foreach (Effect effect in CardReferenceArchive.Effects)
+        {
+            if (effect.ContainsDeathTrigger())
+            {
+                IconCreator.Instance.CreateIcon(0,"DeathTrigger", PropertiesLogoDisplay.transform);
+                break;
+            }
+        }
+
+        foreach (Effect effect in CardReferenceArchive.Effects)
+        {
+            if (effect.ContainsSacTrigger())
+            {
+                IconCreator.Instance.CreateIcon(0,"SacTrigger", PropertiesLogoDisplay.transform);
+                break;
+            }
+        }
+
+        foreach (Effect effect in CardReferenceArchive.Effects)
+        {
+            if (effect.ContainsOnSelfDamagedTrigger())
+            {
+                //IconCreator.Instance.CreateIcon(0,"OnSelfDamageTrigger", PropertiesLogoDisplay.transform);
+                break;
+            }
+        }
+
+        foreach (Effect effect in CardReferenceArchive.Effects)
+        {
+            if (effect.ContainsHealSelf())
+            {
+                IconCreator.Instance.CreateIcon(0,"HealSelf", PropertiesLogoDisplay.transform);
+            }
+        }
+
+        foreach (Effect effect in CardReferenceArchive.Effects)
+        {
+            if (effect.ContainsThornsEffect())
+            {
+                IconCreator.Instance.CreateIcon(0,"Thorns", PropertiesLogoDisplay.transform);
+            }
+        }
+
+        foreach (Effect effect in CardReferenceArchive.Effects)
+        {
+            if (effect.ContainsPingEffect())
+            {
+                IconCreator.Instance.CreateIcon(0,"Ping", PropertiesLogoDisplay.transform);
+            }
+        }
+
+        foreach (Effect effect in CardReferenceArchive.Effects)
+        {
+            if (effect.ContainsScalingEffect())
+            {
+                IconCreator.Instance.CreateIcon(0,"Scaling", PropertiesLogoDisplay.transform);
+            }
+        }
+
+        if (PlayerShielded.Count > 0 || EnemyShielded.Count > 0)
+        {
+            IconCreator.Instance.CreateIcon(0,"Warding", PropertiesLogoDisplay.transform);
+        }
+
+        var WardbreakKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Collateral);
+        if (WardbreakKeyword != null)
+        {
+            IconCreator.Instance.CreateIcon(0,"WardBreak", PropertiesLogoDisplay.transform);
+        }
+
+        var RangeKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Range);
+        if (RangeKeyword != null)
+        {
+            IconCreator.Instance.CreateIcon(0,"Ranged", PropertiesLogoDisplay.transform);
+        }
+
+        var SupportKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support);
+        if (MaxRiposte != 1 && !IsCore && SupportKeyword == null)
+        {
+            IconCreator.Instance.CreateIcon(MaxRiposte,"Ripost", PropertiesLogoDisplay.transform);
+        }
+
+        var DecayKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Decay);
+        if (DecayKeyword != null)
+        {
+            IconCreator.Instance.CreateIcon(DecayKeyword.keyWordValue,"Decay", PropertiesLogoDisplay.transform);
+        }
+
+        if (PropertiesFixedSpriteLayout != null)
+        {
+            StartCoroutine(PropertiesFixedSpriteLayout.RefreshLayout());
+        }
+
+        // On cache les Text param inutiles
+        bool HasPower = true;
+        SupportKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.support);
+        if (SupportKeyword != null)
+        {
+            HasPower = false;
+        }
+        /*foreach (Effect effect in CardReferenceArchive.Effects)
+        {
+            if (ContainsPowerBasedDamage(effect))
+            {
+                HasPower = true;
+                break;
+            }
+        }*/
+        if (HasPower && !IsCore)
+        {
+            PowerText.gameObject.SetActive(true);
+        }
+        else
+        {
+            PowerText.gameObject.SetActive(false);
+            HealthText.transform.localPosition = new Vector3(0, -0.5f, 0);
+        }
+        if (currentArmor > 0)
+        {
+            ArmorText.gameObject.SetActive(true);
+        }
+        else
+        {
+            ArmorText.gameObject.SetActive(false);
+        }
 
         // Gère les Changement de Counter // Hollow géré par UpdateMaxStam
         TriggerEventGA triggerEventGA = null;
@@ -169,7 +271,7 @@ public class PermanentView : MonoBehaviour
             triggerEventGA = new(eventInfo, null, null, null, null);
             ActionSystem.Instance.AddReaction(triggerEventGA);
         }
-        var DecayKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Decay);
+        DecayKeyword = KeyWords.FirstOrDefault(k => k.keyWordType == KeyWordType.Decay);
         if (DecayKeyword != null && DecayKeyword.keyWordValue > 0)
         {
             EventInfo eventInfo = new EventInfo(Events.TypeCountChanged, Enemy_Player_ENUM.Player, KeyWordType.Decay);

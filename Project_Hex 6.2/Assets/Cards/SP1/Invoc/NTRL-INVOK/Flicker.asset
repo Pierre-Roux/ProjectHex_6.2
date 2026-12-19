@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardData
   <ID_Code>k__BackingField: 
   <Title>k__BackingField: Flicker
-  <Description>k__BackingField: Shield Core | Decay 1 | Whenever you Sacrifice Flicker,
-    Draw 1
+  <Description>k__BackingField: 'Ward: Core | Decay 1 | Whenever you Sacrifice Flicker,
+    Draw 1'
   <Rarity>k__BackingField: 0
   <cost>k__BackingField: 0
   <GridCost>k__BackingField: 1
@@ -23,16 +23,19 @@ MonoBehaviour:
   <SpriteImage>k__BackingField: {fileID: 21300000, guid: def737b7c5ef4c34f9135b7590d24c5f, type: 3}
   <Money_Cost>k__BackingField: 0
   KeyWords:
+  - rid: 8634821472544096394
+  - rid: 8634821472544096395
   - rid: 3047188320285622427
   - rid: 3047188320285622428
   - rid: 3047188320285622429
+  <Banish>k__BackingField: 0
   <Life>k__BackingField: 1
   <Power>k__BackingField: 0
   <Armor>k__BackingField: 0
+  <NbRiposte>k__BackingField: 1
   <Durability>k__BackingField: 1
   <MaxDurability>k__BackingField: 1
   <PermanentImage>k__BackingField: {fileID: 21300000, guid: def737b7c5ef4c34f9135b7590d24c5f, type: 3}
-  <permanentArea>k__BackingField: 2
   <IsSpell>k__BackingField: 0
   <Effects>k__BackingField:
   - rid: 3047188320285622430
@@ -279,6 +282,8 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: 
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
         DurationType:
           Events: 0
@@ -295,6 +300,8 @@ MonoBehaviour:
         TargetForLinked_Enemy: []
         PayXValue: 0
         ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
         EffectID: 8a2e245e-1b0d-4b94-8e24-e6ed182ae1c5
@@ -302,7 +309,6 @@ MonoBehaviour:
         targetModeInfo:
           targetMode: 2
           PlayerOrEnemy: 1
-          permanentArea: 0
           keyWordType: 0
         TargetUpTo: 1
         targetNumber: 1
@@ -340,6 +346,8 @@ MonoBehaviour:
         ORChoice: 0
         Intent_Title: 
         number: 
+        DynamicTargeting: 0
+        PriorityList: []
         Duration: 0
         DurationType:
           Events: 0
@@ -356,6 +364,8 @@ MonoBehaviour:
         TargetForLinked_Enemy: []
         PayXValue: 0
         ActivateLeft: 0
+        PreTargetPermanentView: []
+        PreTargetEnemySlotView: []
         BypassEntryCondition: 0
         Disabled: 0
         EffectID: 13e863b8-cafe-41ca-9c0b-d42ebe54c51b
@@ -374,3 +384,13 @@ MonoBehaviour:
           BasicParam: 0
           CardLocation: 0
           CurrentParam: 0
+    - rid: 8634821472544096394
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 20
+        keyWordValue: 0
+    - rid: 8634821472544096395
+      type: {class: KeyWord, ns: , asm: _UnTrackAssembly}
+      data:
+        keyWordType: 19
+        keyWordValue: 0

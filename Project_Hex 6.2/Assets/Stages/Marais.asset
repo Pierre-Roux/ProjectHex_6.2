@@ -16,19 +16,27 @@ MonoBehaviour:
   Tier: 1
   StageNavCardPool: {fileID: 11400000, guid: 4d658e19b99f9964c9ea3c6ebdc9e55d, type: 2}
   EnemiesTier1:
-  - {fileID: 5728494894741626448, guid: 181f23d2bf664af4dbc61d024abe2f19, type: 3}
-  EnemiesTier2:
-  - {fileID: 5728494894741626448, guid: 61f1bc49a51249146b0d4f540019a398, type: 3}
+  - {fileID: 5728494894741626448, guid: a3edb60ba5469e24da0fef83122723b6, type: 3}
+  - {fileID: 5728494894741626448, guid: 774227a205a0eb2499a5c14c725cc5e2, type: 3}
   - {fileID: 5728494894741626448, guid: d73168e624cc0cb46a173e2d20f0c309, type: 3}
-  EnemiesTier3:
-  - {fileID: 5728494894741626448, guid: 486b3b04a6ea8da47955c3e0e8a0d68b, type: 3}
-  - {fileID: 5728494894741626448, guid: a5b86cfd207b6ec4d9bd70993881f2c9, type: 3}
-  Elite_EnemiesTier1:
-  - {fileID: 5728494894741626448, guid: 486b3b04a6ea8da47955c3e0e8a0d68b, type: 3}
+  EnemiesTier2:
   - {fileID: 5728494894741626448, guid: 1cb48e9bd6dc86f4e8125be04f110c53, type: 3}
+  - {fileID: 5728494894741626448, guid: 9248f118268ea564484028660551faee, type: 3}
+  EnemiesTier3:
+  - {fileID: 5728494894741626448, guid: a5b86cfd207b6ec4d9bd70993881f2c9, type: 3}
+  - {fileID: 5728494894741626448, guid: 9248f118268ea564484028660551faee, type: 3}
+  - {fileID: 5728494894741626448, guid: 486b3b04a6ea8da47955c3e0e8a0d68b, type: 3}
+  Elite_EnemiesTier1:
+  - {fileID: 5728494894741626448, guid: bc91783ff6990f54bb37f63cd223d7f3, type: 3}
+  - {fileID: 5728494894741626448, guid: 310a6f0d29fb2b543b149d2a62280e91, type: 3}
+  - {fileID: 5728494894741626448, guid: 38190d136354cc64cb5ddd369ed22e04, type: 3}
   Elite_EnemiesTier2:
-  - {fileID: 5728494894741626448, guid: 486b3b04a6ea8da47955c3e0e8a0d68b, type: 3}
+  - {fileID: 5728494894741626448, guid: 0fbb4e2919862e447a220c6c05a15460, type: 3}
+  - {fileID: 5728494894741626448, guid: 310a6f0d29fb2b543b149d2a62280e91, type: 3}
+  - {fileID: 5728494894741626448, guid: bc91783ff6990f54bb37f63cd223d7f3, type: 3}
   Elite_EnemiesTier3:
-  - {fileID: 5728494894741626448, guid: 486b3b04a6ea8da47955c3e0e8a0d68b, type: 3}
+  - {fileID: 5728494894741626448, guid: bc91783ff6990f54bb37f63cd223d7f3, type: 3}
+  - {fileID: 5728494894741626448, guid: 310a6f0d29fb2b543b149d2a62280e91, type: 3}
+  - {fileID: 5728494894741626448, guid: 0fbb4e2919862e447a220c6c05a15460, type: 3}
   Boss_Enemies:
-  - {fileID: 5728494894741626448, guid: fd02ee07742a7754397247496ea5d85d, type: 3}
+  - {fileID: 5728494894741626448, guid: 41f316a8c76863e4491f6959dec96b96, type: 3}

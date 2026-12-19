@@ -205,7 +205,7 @@ public class NavigationSystem : Singleton<NavigationSystem>
         if (EnemyPool.Count > 0)
         {
             dataBase.NavDeckList = NavDeckData;
-            int RDMIndex = Random.Range(0,dataBase.CurrentStage.Boss_Enemies.Count-1);
+            int RDMIndex = Random.Range(0,dataBase.CurrentStage.Boss_Enemies.Count);
             dataBase.SelectedEnemy = EnemyPool[RDMIndex];
             dataBase.BossFight = true;
 

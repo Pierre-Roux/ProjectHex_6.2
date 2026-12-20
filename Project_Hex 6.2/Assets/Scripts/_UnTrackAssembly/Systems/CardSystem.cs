@@ -93,6 +93,9 @@ public class CardSystem : Singleton<CardSystem>
 
     private IEnumerator DeckShuffleGA(DeckShuffleGA deckShuffleGA)
     {
+        EventInfo eventInfo = new EventInfo(Events.WhenShuffle);
+        TriggerEventGA triggerEventGA = new(eventInfo, null, null, null);
+        ActionSystem.Instance.AddReaction(triggerEventGA);
         drawPile.Shuffle();
         yield return null;
     }
@@ -105,6 +108,11 @@ public class CardSystem : Singleton<CardSystem>
         {
             RefillDeck();
             drawPile.Shuffle();
+
+            EventInfo eventInfo = new EventInfo(Events.WhenShuffle);
+            TriggerEventGA triggerEventGA = new(eventInfo, null, null, null);
+            ActionSystem.Instance.AddReaction(triggerEventGA);
+
             if (drawPile.Count == 0)
                 yield break;
         }
@@ -201,17 +209,15 @@ public class CardSystem : Singleton<CardSystem>
                 eventInfo = new EventInfo(Events.WhenInternCounter);
                 triggerEventGA = new(eventInfo, counterTypeInfo, null, null, null);
                 ActionSystem.Instance.AddReaction(triggerEventGA);
-
-                eventInfo = new EventInfo(Events.WhenDraw);
-                triggerEventGA = new(eventInfo, null, cardView.Card);
-                ActionSystem.Instance.AddReaction(triggerEventGA);
-
-                eventInfo = new EventInfo(Events.OnSelfDraw);
-                triggerEventGA = new(eventInfo, null, cardView.Card);
-                ActionSystem.Instance.AddReaction(triggerEventGA);
             }
             
+            eventInfo = new EventInfo(Events.WhenDraw);
+            triggerEventGA = new(eventInfo, null, cardView.Card);
+            ActionSystem.Instance.AddReaction(triggerEventGA);
 
+            eventInfo = new EventInfo(Events.OnSelfDraw);
+            triggerEventGA = new(eventInfo, null, cardView.Card);
+            ActionSystem.Instance.AddReaction(triggerEventGA);
 
 
             if (!AudioManager.Instance.IsValid(card.DrawCardSound))

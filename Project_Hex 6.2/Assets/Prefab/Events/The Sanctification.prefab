@@ -273,7 +273,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Refuse
+  m_text: Leave
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -555,9 +555,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: You enter the Temple of the Observance. The priest comes to you offering
-    to unlink an object attached to your core. The ritual is free, but the pain it
-    causes is awful.
+  m_text: At the entrance of a small town you find an austere pillared edifice called
+    the Temple of the Observance. Inside, a hooded priest wearing an owl mask welcomes
+    you in their sacred place devoted to Radash, Prince of the Void. They propose
+    to summon the Hand of the god to unlink a needless object attached to your core.
+    But to satisfy the deity, only your blood will be accepted.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ec154da6d5f858341acbf14d879a0061, type: 2}
   m_sharedMaterial: {fileID: 6167008997650346323, guid: ec154da6d5f858341acbf14d879a0061, type: 2}
@@ -639,7 +641,7 @@ GameObject:
   - component: {fileID: 675775936501360581}
   - component: {fileID: 937528758907772916}
   m_Layer: 0
-  m_Name: The Sacrifice
+  m_Name: The Sanctification
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

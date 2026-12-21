@@ -409,9 +409,9 @@ MonoBehaviour:
   m_text: While you are traversing a deep forest, the sun sets quickly. The path
     becomes less and less visible as the dark takes advantage. You end to be completely
     lost, wandering blind throught branches, stumps and holes. Suddenly a pain submerge
-    you as you realise your foot is taken by a bear trap. unexpectedly the dark fades
-    away and the sunlight cleaves the treetops again. You unset the trap cursing
-    the entity that played you this trick.
+    you as you realise your foot is taken by a bear trap. Then, unexpectedly, the
+    dark fades away and the sunlight cleaves the treetops again. You unset the trap
+    cursing the entity that played you this trick.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ec154da6d5f858341acbf14d879a0061, type: 2}
   m_sharedMaterial: {fileID: 6167008997650346323, guid: ec154da6d5f858341acbf14d879a0061, type: 2}

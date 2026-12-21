@@ -348,7 +348,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 2
+          m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -553,6 +553,8 @@ MonoBehaviour:
   CardDraftPool:
   - {fileID: 11400000, guid: b6aafa7860576284a82d694fb98cf908, type: 2}
   - {fileID: 11400000, guid: f925b499ec9b7924380e5aff2205e97b, type: 2}
+  - {fileID: 11400000, guid: 6ea22f6203e1169429c698bfee19480b, type: 2}
+  - {fileID: 11400000, guid: 72a7bf890e39aec4395c1aaefad61987, type: 2}
   Enemy: {fileID: 0}
   Enemy1: {fileID: 0}
   EnemyPool: []

@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d085891afe8800f40a7640c0f75f8972, type: 3}
-  m_Name: Dazed & Confused
+  m_Name: Daze
   m_EditorClassIdentifier: _UnTrackAssembly::CardData
   <ID_Code>k__BackingField: 
-  <Title>k__BackingField: Dazed & Confused
+  <Title>k__BackingField: Daze
   <Description>k__BackingField: 'A random Vessel you control gain Inert 1 then Banish
     ~ '
   <Rarity>k__BackingField: 0

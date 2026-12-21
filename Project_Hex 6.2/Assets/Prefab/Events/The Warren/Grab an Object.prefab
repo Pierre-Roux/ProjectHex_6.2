@@ -412,7 +412,7 @@ MonoBehaviour:
 
     You respawn in another realm, a glimpse of cosmos where the
     ground is an ethereal mist. Ahead you stands an otherworldly creature, a nightmare
-    from the eons coming for you.'
+    from the eons craving for your soul.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ec154da6d5f858341acbf14d879a0061, type: 2}
   m_sharedMaterial: {fileID: 6167008997650346323, guid: ec154da6d5f858341acbf14d879a0061, type: 2}
@@ -545,6 +545,6 @@ MonoBehaviour:
   EnemyPool:
   - {fileID: 5728494894741626448, guid: 310a6f0d29fb2b543b149d2a62280e91, type: 3}
   - {fileID: 5728494894741626448, guid: 38190d136354cc64cb5ddd369ed22e04, type: 3}
-  - {fileID: 5728494894741626448, guid: 41f316a8c76863e4491f6959dec96b96, type: 3}
-  AlsoGainLifeOnGainMax: 1
+  - {fileID: 5728494894741626448, guid: bc91783ff6990f54bb37f63cd223d7f3, type: 3}
+  AlsoGainLifeOnGainMax: 0
   PercentageofGainLife: 0

@@ -501,6 +501,37 @@ public abstract class Effect
         return false;
     }
 
+    public bool ContainsOnSelfDrawTrigger()
+    {
+        foreach (EventInfo eventInfo in EventInfos)
+        {
+            if (eventInfo.Events == Events.OnSelfDraw)
+            {
+                return true;
+            }
+        }
+
+        if (this is EffectGroup effectGroup)
+        {
+            foreach (Effect childEffect in effectGroup.EffectGroups)
+            {
+                if (childEffect.ContainsDeathTrigger())
+                    return true;
+            }
+        }
+
+        if (this is ChoiceEffect choiceEffect)
+        {
+            foreach (Effect childEffect in choiceEffect.EffectsForPlayerChoice)
+            {
+                if (childEffect.ContainsDeathTrigger())
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
     public abstract GameAction GetGameAction();
     public abstract GameAction GetCounterMesure();
     public virtual Effect Clone()

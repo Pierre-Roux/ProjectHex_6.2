@@ -898,6 +898,7 @@ public class GameEventSystem : Singleton<GameEventSystem>
                 // NON-INSTANT
                 if (!useSetupActions)
                 {
+                    Debug.Log("Effect added :  " + clonedEffect);
                     Instance.AddEffectToEvent(ev, clonedEffect);
                 }
             }

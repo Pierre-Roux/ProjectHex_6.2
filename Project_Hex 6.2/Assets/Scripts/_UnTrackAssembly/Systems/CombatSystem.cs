@@ -545,6 +545,18 @@ public class CombatSystem : Singleton<CombatSystem>
             GameEventSystem.Instance.DoAction(effect);
         }
 
+        foreach (Card card in CardSystem.Instance.drawPile)
+        {
+            foreach (Effect effect in card.Effects)
+            {
+                if (effect.ContainsOnSelfDrawTrigger())
+                {
+                    effect.CardActionner = card;
+                    GameEventSystem.Instance.RegisterEffect(effect);
+                }
+            }
+        }
+
         DeckShuffleGA deckShuffleGA = new();
         ActionSystem.Instance.AddReaction(deckShuffleGA);
         PlayerTurnGA playerTurnGA = new();
